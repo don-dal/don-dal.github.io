@@ -6,23 +6,23 @@
   <meta name="naver-site-verification" content="1ef4ce2079fd35d07db13fecdde8351253b2902b" />
   <meta name="google-site-verification" content="6McIoehPv1OCUE8ws_-EFNCHKU06kmGzQzenGaw0t1c" />
   <meta name="robots" content="index, follow" />
-  <title>2027 돈·세금·지원금 달력 4종 · 사장님·직장인·생활·육아</title>
-  <meta name="description" content="2027년 꼭 챙겨야 할 돈·세금·지원금 달력 4종. 사장님달력(소상공인 지원금), 직장인·청년 돈달력(연말정산·청년지원), 생활·세금 달력(자동차세·재산세·건강검진), 신혼·육아 지원 달력(부모급여·육아휴직)." />
+  <title>돈되는달력 · 2027 지원금·세무·생활 일정 모음</title>
+  <meta name="description" content="2027년 꼭 챙겨야 할 돈 되는 일정만 모은 달력 4종. 사장님달력(소상공인 지원금), 직장인·청년 돈달력(연말정산·청년지원), 생활·세금 달력(자동차세·재산세·건강검진), 신혼·육아 지원 달력(부모급여·육아휴직) — 각 달력에 AI 툴 탭까지." />
   <link rel="canonical" href="https://hiokk2026-cloud.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:site_name" content="2027 돈·세금·지원금 달력" />
-  <meta property="og:title" content="2027 돈·세금·지원금 달력 4종 · 사장님·직장인·생활·육아" />
-  <meta property="og:description" content="2027년 꼭 챙겨야 할 돈·세금·지원금 달력 4종. 필요한 달력 하나만 골라 홈 화면에 추가하세요." />
+  <meta property="og:site_name" content="돈되는달력" />
+  <meta property="og:title" content="돈되는달력 · 2027 지원금·세무·생활 일정 모음" />
+  <meta property="og:description" content="2027년 꼭 챙겨야 할 돈 되는 일정만 모은 달력 4종. 필요한 달력 하나만 골라 홈 화면에 추가하세요." />
   <meta property="og:url" content="https://hiokk2026-cloud.github.io/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="2027 돈·세금·지원금 달력 4종" />
-  <meta name="twitter:description" content="사장님·직장인·생활·육아 — 2027년 꼭 챙겨야 할 돈·세금·지원금 달력 4종." />
+  <meta name="twitter:title" content="돈되는달력 · 2027 지원금·세무·생활 일정 모음" />
+  <meta name="twitter:description" content="사장님·직장인·생활·육아 — 2027년 꼭 챙겨야 할 돈 되는 일정만 모은 달력 4종." />
   <meta name="theme-color" content="#ffffff" />
   <meta name="color-scheme" content="light" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="2027 달력 4종" />
+  <meta name="apple-mobile-web-app-title" content="돈되는달력" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -35,6 +35,8 @@
       --line: #e5e7eb;
       --line-2: #f3f4f6;
       --bg: #ffffff;
+      --money: #059669;
+      --money-soft: #E8F7F1;
       --sans: 'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
     * { box-sizing: border-box; }
@@ -51,18 +53,23 @@
     }
     a { color: inherit; }
     .wrap { max-width: 480px; margin: 0 auto; padding: 0 20px; }
-    header { padding: 40px 0 8px; }
+    header { padding: 36px 0 8px; }
+    .top { display: flex; align-items: center; gap: 8px; }
     .mark {
-      display: inline-flex; align-items: center; justify-content: center;
-      height: 28px; padding: 0 11px; border-radius: 999px;
-      background: #111827; color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em;
+      display: inline-flex; align-items: center; gap: 5px;
+      height: 30px; padding: 0 12px 0 10px; border-radius: 999px;
+      background: #111827; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 0.01em;
     }
+    .mark i { font-style: normal; font-size: 13px; line-height: 1; }
+    .top-note { margin-left: auto; font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
     h1 {
-      font-size: 30px; font-weight: 900; line-height: 1.28; letter-spacing: -0.045em;
-      margin: 18px 0 10px; color: var(--ink);
+      font-size: 42px; font-weight: 900; line-height: 1.18; letter-spacing: -0.055em;
+      margin: 16px 0 8px; color: var(--ink);
     }
-    h1 .hl { color: #059669; }
-    .lead { margin: 0; font-size: 14px; color: var(--sub); line-height: 1.65; font-weight: 500; }
+    h1 .hl { color: var(--money); }
+    .sub { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.035em; color: var(--ink-2); line-height: 1.45; }
+    .sub b { color: var(--money); font-weight: 800; }
+    .lead { margin: 10px 0 0; font-size: 13.5px; color: var(--sub); line-height: 1.68; font-weight: 500; }
     main { padding: 22px 0 8px; }
     .cards { display: flex; flex-direction: column; gap: 10px; }
     .cal {
@@ -89,6 +96,11 @@
       font-variant-numeric: tabular-nums;
     }
     .cal-sum { display: block; margin-top: 3px; font-size: 12.5px; color: var(--sub); line-height: 1.5; font-weight: 500; }
+    .cal-ai {
+      display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 999px;
+      border: 1px solid var(--c-line); background: #fff; color: var(--c-dark);
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0; white-space: nowrap; line-height: 1;
+    }
     .cal-arrow { font-size: 16px; color: var(--muted); text-align: right; line-height: 1; }
     .cal:hover .cal-arrow { color: var(--c-dark); }
     .tb { padding: 18px 0 0; }
@@ -103,15 +115,18 @@
     .foot-links { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 10px; }
     .foot-links a { color: var(--sub); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--line); }
     .foot-links a:hover { color: var(--ink); }
+    @media (max-width: 360px) { h1 { font-size: 37px; } .sub { font-size: 15px; } }
   </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "2027 돈·세금·지원금 달력 4종",
+    "@id": "https://hiokk2026-cloud.github.io/#website",
+    "name": "돈되는달력",
+    "alternateName": "2027 돈·세금·지원금 달력 4종",
     "url": "https://hiokk2026-cloud.github.io/",
     "inLanguage": "ko-KR",
-    "description": "2027년 꼭 챙겨야 할 돈·세금·지원금 달력 4종 — 사장님달력, 직장인·청년 돈달력, 생활·세금 달력, 신혼·육아 지원 달력.",
+    "description": "2027년 꼭 챙겨야 할 돈 되는 일정만 모은 달력 4종 — 사장님달력, 직장인·청년 돈달력, 생활·세금 달력, 신혼·육아 지원 달력. 각 달력에 AI 툴 탭 포함.",
     "hasPart": [
       { "@type": "WebApplication", "name": "사장님달력", "url": "https://hiokk2026-cloud.github.io/sbiz-radar/", "applicationCategory": "BusinessApplication", "operatingSystem": "웹 브라우저", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
       { "@type": "WebApplication", "name": "직장인·청년 돈달력", "url": "https://hiokk2026-cloud.github.io/work/", "applicationCategory": "FinanceApplication", "operatingSystem": "웹 브라우저", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
@@ -127,8 +142,12 @@
 <body>
   <div class="wrap">
     <header>
-      <span class="mark">2027 · FAMILY CALENDARS</span>
-      <h1>2027 꼭 챙겨야 할<br /><span class="hl">돈·세금·지원금</span> 달력</h1>
+      <div class="top">
+        <span class="mark"><i aria-hidden="true">💰</i>돈되는달력</span>
+        <span class="top-note">무료 · 설치 없음</span>
+      </div>
+      <h1><span class="hl">돈</span>되는달력</h1>
+      <p class="sub">2027 꼭 챙겨야 할 <b>지원금 · 세금 · 일정</b> 모음</p>
       <p class="lead">사장님·직장인·생활·육아 — 네 개의 미니멀 달력 중<br />내게 필요한 달력 하나만 골라 홈 화면에 추가하세요.</p>
     </header>
 
@@ -137,7 +156,7 @@
         <a class="cal" href="https://hiokk2026-cloud.github.io/sbiz-radar/" style="--c-soft:#E8F7F1;--c-dark:#047857;--c-line:#C6EBDD">
           <span class="cal-ico" aria-hidden="true">🏪</span>
           <span class="cal-body">
-            <span class="cal-top"><span class="cal-name">사장님달력</span><span class="cal-count">8건</span></span>
+            <span class="cal-top"><span class="cal-name">사장님달력</span><span class="cal-count">8건</span><span class="cal-ai">AI 툴</span></span>
             <span class="cal-sum">소상공인 지원금 · 세무 · 4대보험 일정</span>
           </span>
           <span class="cal-arrow" aria-hidden="true">→</span>
@@ -146,7 +165,7 @@
         <a class="cal" href="https://hiokk2026-cloud.github.io/work/" style="--c-soft:#EAF1FF;--c-dark:#1D4ED8;--c-line:#C9DAFB">
           <span class="cal-ico" aria-hidden="true">💼</span>
           <span class="cal-body">
-            <span class="cal-top"><span class="cal-name">직장인·청년 돈달력</span><span class="cal-count">8건</span></span>
+            <span class="cal-top"><span class="cal-name">직장인·청년 돈달력</span><span class="cal-count">8건</span><span class="cal-ai">AI 툴</span></span>
             <span class="cal-sum">연말정산 · 청년 지원금 · 교통비 환급</span>
           </span>
           <span class="cal-arrow" aria-hidden="true">→</span>
@@ -155,7 +174,7 @@
         <a class="cal" href="https://hiokk2026-cloud.github.io/life/" style="--c-soft:#FEF3E2;--c-dark:#B45309;--c-line:#F6DCB4">
           <span class="cal-ico" aria-hidden="true">🧾</span>
           <span class="cal-body">
-            <span class="cal-top"><span class="cal-name">생활·세금 달력</span><span class="cal-count">8건</span></span>
+            <span class="cal-top"><span class="cal-name">생활·세금 달력</span><span class="cal-count">8건</span><span class="cal-ai">AI 툴</span></span>
             <span class="cal-sum">자동차세 · 재산세 · 건강검진 · 종합소득세</span>
           </span>
           <span class="cal-arrow" aria-hidden="true">→</span>
@@ -164,7 +183,7 @@
         <a class="cal" href="https://hiokk2026-cloud.github.io/baby/" style="--c-soft:#FFE9EE;--c-dark:#BE123C;--c-line:#FBCBD7">
           <span class="cal-ico" aria-hidden="true">👶</span>
           <span class="cal-body">
-            <span class="cal-top"><span class="cal-name">신혼·육아 지원 달력</span><span class="cal-count">8건</span></span>
+            <span class="cal-top"><span class="cal-name">신혼·육아 지원 달력</span><span class="cal-count">8건</span><span class="cal-ai">AI 툴</span></span>
             <span class="cal-sum">부모급여 · 첫만남이용권 · 육아휴직 · 주거 지원</span>
           </span>
           <span class="cal-arrow" aria-hidden="true">→</span>
@@ -172,7 +191,7 @@
       </div>
 
       <div class="tb">
-        <p><strong>매일 오전 8시 업데이트</strong> · 2027.01.01 기준 · 모든 달력 무료, 앱 설치 없이 브라우저로 바로 열려요.</p>
+        <p><strong>매일 오전 8시 업데이트</strong> · 2027.01.01 기준 · 모든 달력 무료, 앱 설치 없이 브라우저로 바로 열려요. 네 달력 모두 아래쪽 <strong>AI 툴</strong> 탭에서 공식 포털과 복사해서 쓰는 프롬프트를 만나요.</p>
       </div>
     </main>
 

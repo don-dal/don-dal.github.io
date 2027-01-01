@@ -181,6 +181,7 @@
     font-size:12.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;cursor:pointer;white-space:nowrap;
   }
   .btn-ics{border:0;background:var(--accent);color:#fff}
+  .btn-ics span[aria-hidden]{margin-left:4px}
   .btn-ics:hover{background:var(--accent-dark)}
   .btn-ghost{border:1px solid var(--line);background:var(--paper);color:var(--ink-2);flex:0 0 auto;padding:0 14px}
   .btn-ghost:hover{border-color:var(--accent-line);color:var(--accent-dark)}
@@ -233,6 +234,20 @@
   .ag-sep{font-size:11px;font-weight:700;color:var(--muted);margin:12px 2px 2px}
   .ag-empty{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:16px;font-size:12.5px;color:var(--sub);text-align:center}
 
+  /* ── AI tools tab ──────────────────────────── */
+  .ai-wrap{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .badge.portal{background:var(--accent-soft);color:var(--accent-dark)}
+  .badge.prompt{background:var(--accent);color:#fff}
+  .tool-desc{font-size:12.5px;color:var(--ink-2);line-height:1.68;letter-spacing:-.015em;margin:9px 0 0}
+  .prompt-box{
+    margin:0;background:var(--fill);border-radius:12px;padding:11px 12px;
+    font-size:12px;line-height:1.7;color:var(--ink-2);white-space:pre-wrap;
+    letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .btn-ics.is-copied{background:var(--accent-deep)}
+  .tool-note{margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;letter-spacing:-.01em}
+  .ai-foot{margin:4px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.65}
+
   /* ── Saved tab ─────────────────────────────── */
   .saved-empty{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px 20px;text-align:center}
   .empty-ico{font-size:26px;color:#C3C9D1;line-height:1}
@@ -251,11 +266,13 @@
   .foot-links a{display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:11.5px;font-weight:700;color:var(--sub);text-decoration:none}
   .foot-links a:hover{border-color:var(--accent-line);color:var(--accent-dark)}
   .foot-sign{margin:14px 0 0;font-size:11px;color:var(--muted);line-height:1.6;text-align:center}
+  .foot-sign a{color:var(--sub);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+  .foot-sign a:hover{color:var(--accent-dark);border-color:var(--accent-line)}
 
   /* ── Tab bar ───────────────────────────────── */
   .tabbar{
     position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:30;width:100%;max-width:480px;
-    display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.97);
+    display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.97);
     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);
     padding:4px 6px calc(4px + env(safe-area-inset-bottom));
   }
@@ -375,6 +392,17 @@
       </div>
     </section>
 
+    <!-- ══════════ AI TOOLS ══════════ -->
+    <section class="panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
+      <header class="page-head">
+        <p class="page-kicker">AI TOOLS · 2027</p>
+        <h1>신혼·육아 바로 쓰는 AI 툴</h1>
+        <p class="desc">공식 포털 2곳 + 복사해서 바로 쓰는 AI 프롬프트 2개예요. 링크와 무료 여부는 2027.01.01 기준으로 확인했어요.</p>
+      </header>
+      <div class="ai-wrap" id="aiWrap"></div>
+      <p class="ai-foot">무료 범위와 운영 방식은 각 사이트에서 바뀔 수 있어요. AI 답변은 참고용이니 금액·마감일은 공식 원문으로 한 번 더 확인하세요.</p>
+    </section>
+
     <!-- ══════════ SAVED ══════════ -->
     <section class="panel" id="panel-saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
       <header class="page-head">
@@ -402,7 +430,7 @@
         <a href="https://hiokk2026-cloud.github.io/work/">💼 직장인·청년달력</a>
         <a href="https://hiokk2026-cloud.github.io/life/">🧾 생활·세금달력</a>
       </nav>
-      <p class="foot-sign">신혼·육아 지원 달력 · 2027.01.01 · 방문 통계는 개인을 식별하지 않는 GoatCounter만 사용합니다</p>
+      <p class="foot-sign"><a href="https://hiokk2026-cloud.github.io/">돈되는달력</a> · 신혼·육아 지원 달력 · 2027.01.01 · 방문 통계는 개인을 식별하지 않는 GoatCounter만 사용합니다</p>
     </div>
   </footer>
 
@@ -416,6 +444,10 @@
       <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/></svg></span>
       <span>캘린더</span>
     </button>
+    <button type="button" class="tab" role="tab" id="tab-ai" data-tab="ai" aria-controls="panel-ai" aria-selected="false">
+      <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.7 4.6 4.6 1.7-4.6 1.7L11 16.1l-1.7-4.6-4.6-1.7 4.6-1.7z"/><path d="M18.3 15l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg></span>
+      <span>AI 툴</span>
+    </button>
     <button type="button" class="tab" role="tab" id="tab-saved" data-tab="saved" aria-controls="panel-saved" aria-selected="false">
       <span class="tab-ico">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11a1 1 0 0 1 1 1v16l-6.5-4.2L5.5 21V5a1 1 0 0 1 1-1z"/></svg>
@@ -428,7 +460,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-window.__CAL__ = {"id": "baby", "name": "신혼·육아 지원 달력", "asOf": "2027-01-01", "categories": ["수당", "출산·양육", "주거", "보육·휴직"], "items": [{"id": "parental-benefit-2027", "cat": "수당", "title": "2027년 부모급여 — 0세 월 100만원 · 1세 월 50만원", "line": "2026년과 동일 · 2026년생까지 현행 부모급여 유지, 어린이집 이용 시 차액만 현금", "kind": "period", "start": "2027-01-01", "end": "2027-12-31", "period": "2027년 매월 지급(가정양육 매월 25일) · 출생일 포함 60일 내 신청 시 출생월부터 소급", "target": "만 2세 미만(0~23개월) 모든 아동 · 소득·재산 기준 없음 (2026.12.31 이전 출생아는 개편과 무관하게 현행 유지)", "how": "복지로·주민센터에서 출생신고 시 신청 · 어린이집 이용 시 보육료 차감 후 차액 현금 지급", "url": "https://www.bokjiro.go.kr", "urlLabel": "복지로 (bokjiro.go.kr)", "checkMode": "auto", "statusNote": "보건복지부 2027년 예산 보도참고자료(2026.12.3)·복지로 기준. 2027.1.1 이후 출생아는 부모급여 대신 아동기본수당·아이맞이지원금으로 개편 예정이며, 근거 법안(아동수당법 개정안)은 2026.12.31 기준 국회 본회의 미의결입니다."}, {"id": "child-allowance-2027", "cat": "수당", "title": "아동수당 — 2027년 10세 미만까지 확대", "line": "월 10만원 (비수도권·인구감소지역은 최대 12만원) · 9세 미만에서 한 살 확대", "kind": "period", "start": "2027-01-01", "end": "2027-12-31", "period": "2027년 매월 · 2026.12.31 이전 출생아 대상", "target": "2027년 기준 10세 미만 아동(2017년생 포함, 아동수당법 부칙) · 2026년생까지 적용", "how": "복지로·주민센터에서 신청 (이미 받던 아동은 1월분부터 자동 적용, 신규 출생 시 신청)", "url": "https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=284619", "urlLabel": "국가법령정보센터 아동수당법 (법률 제21489호)", "checkMode": "auto", "statusNote": "아동수당법 부칙: 2026년 9세, 2027년 10세, 2028년 11세, 2029년 12세 미만까지 단계 확대. 2027.1.1 이후 출생아는 월 20~30만원 아동기본수당으로 개편 예정입니다."}, {"id": "first-meeting-voucher", "cat": "출산·양육", "title": "첫만남이용권 — 첫째 200만원 · 둘째 이상 300만원", "line": "출생일부터 2년 안에 사용 · 2027.6.30까지 출생아는 현행 유지", "kind": "period", "start": "2027-01-01", "end": "2027-06-30", "period": "2027.1.1~6.30 출생아까지 현행 적용 · 사용기한은 출생일부터 2년", "target": "출생신고를 마친 출생아 (2024.1.1 이후 출생아 첫째 200만·둘째 이상 300만원)", "how": "출생신고 시 행정복지센터·복지로에서 신청 → 국민행복카드에 바우처 지급", "url": "http://www.voucher.go.kr/voucher/firstEncounter.do", "urlLabel": "국민행복카드 첫만남이용권 안내", "checkMode": "auto", "statusNote": "아동수당법 시행령 제10조의3 기준. 사용기한이 지난 잔액은 소멸하므로 기저귀·분유 등 꾸준한 지출에 먼저 쓰세요. 2027.7.1 이후 출생아는 부모급여와 통합된 아이맞이지원금으로 전환 예정입니다."}, {"id": "ai-majigi-grant", "cat": "출산·양육", "title": "아이맞이지원금 (2027년 1.1생부터) — 첫째 1,000만원", "line": "첫째 1,000만·둘째 1,200만·셋째 이상 1,500만원(우대지역 +500만원) · 분기 4회 현금", "kind": "tbd", "start": null, "end": null, "period": "2027.7월 시행 예정 · 2027.1.1 이후 출생아 소급(1~6월생은 차액 정산)", "target": "2027.1.1 이후 출생아 (부모급여·첫만남이용권 통합) · 기본지역 / 우대지역", "how": "출생신고 후 복지로·행정복지센터에서 신청 (세부 절차는 시행령·안내 공고 예정)", "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148977274&pkgId=49500845", "urlLabel": "보건복지부 2027년 예산 보도참고자료 (정책브리핑)", "checkMode": "manual", "statusNote": "2027년 예산은 확정(2026.12.2 국회 의결). 근거 법인 아동수당법 개정안은 2026.12.31 기준 본회의 미의결(임시국회 1.8까지)이라 금액·시행 세칙은 법 통과 후 시행령으로 확정됩니다."}, {"id": "child-basic-allowance", "cat": "수당", "title": "아동기본수당 (2027년 1.1생부터) — 월 20만~30만원", "line": "기본지역 월 20만원·우대지역 30만원(절반 현금·절반 상품권) + 0~1세 가정보육 가산 30만원", "kind": "tbd", "start": null, "end": null, "period": "2027.7월 시행 예정 · 2027.1.1 이후 출생아 소급 · 13세 미만까지", "target": "2027.1.1 이후 출생아 · 지급 연령은 2027년 10세 미만까지 단계 확대", "how": "복지로·행정복지센터에서 신청 (법 통과 후 시행령·복지로 공지 확인)", "url": "https://www.betterfuture.go.kr/home/kor/M916047858/board.do?act=detail&idx=3131", "urlLabel": "인구전략위원회 아이맞이지원금·아동기본수당 Q&A", "checkMode": "manual", "statusNote": "예산·정부 개편안 기준입니다. 아동수당법 개정안이 2027.1.1 기준 미의결이라 법적 확정 전이며, 법안에는 '월 20만원 이상' 하한만 적혀 있어 세부 금액·신청 절차는 시행령으로 정해집니다."}, {"id": "newborn-special-loan", "cat": "주거", "loan": true, "title": "신생아 특례대출 — 2027년 순자산 기준 상향", "line": "구입 최대 4억·전세 최대 2.4억 · 금리 연 1.30~4.50% · 1.1 접수분부터 순자산 기준 상향", "kind": "start", "start": "2027-01-01", "end": null, "period": "2027.1.1 이후 접수분부터 새 순자산 기준 (은행 첫 접수 1.4(월)) · 접수일 기준 2년 내 출산", "target": "접수일 기준 2년 내 출산·입양 가구(2023.1.1 이후 출생아) · 부부합산 소득 1.3억원(맞벌이 2억원) 이하 · 순자산 구입 5.39억·전세 3.74억원 이하", "how": "주택도시기금 기금e든든(enhuf.molit.go.kr) 또는 수탁은행 영업점 (구입은 잔금일 최소 50일 전 접수)", "url": "https://enhuf.molit.go.kr", "urlLabel": "주택도시기금 기금e든든 (enhuf.molit.go.kr)", "checkMode": "auto", "statusNote": "대출 상품 — 갚아야 하는 돈입니다. 주택도시기금 2026.12.15 순자산 기준 변경 공지·2027년 기금운용계획 기준이며, 금리·한도·자격은 수탁은행 심사로 최종 확정됩니다."}, {"id": "childcare-voucher-preapply", "cat": "보육·휴직", "title": "3월 입학 어린이집 보육료·유치원 유아학비 사전신청", "line": "2월에 복지로에서 사전신청 — 예년 기준 2월 첫째 주 월요일~마지막 금요일", "kind": "tbd", "start": null, "end": null, "period": "2027년 3월분 사전신청 기간 미공지 (예년 2월 첫째 주 월~마지막 주 금, 1월 하순 공지)", "target": "2027년 3월부터 어린이집·유치원에 다니거나 다른 기관에서 옮기는 아동의 보호자", "how": "복지로 → 서비스 신청 → 복지급여 신청 → '사전신청' 표시된 영유아보육료 또는 유아학비 선택 (기관 이동 시 자격 변경신청 필수)", "url": "https://www.bokjiro.go.kr", "urlLabel": "복지로 (bokjiro.go.kr)", "checkMode": "manual", "statusNote": "2027학년도 사전신청 일정은 2027.1.1 기준 미공지입니다. 2026년은 2.2~2.27 운영했으니 1월 하순 복지로 공지사항에서 확정 일정을 확인하세요. 어린이집→유치원 이동은 유아학비로 자격 변경신청을 해야 지원이 끊기지 않습니다."}, {"id": "parental-leave-pay", "cat": "보육·휴직", "title": "2027년 육아휴직 급여 — 첫 3개월 월 최대 250만원", "line": "1~3개월 250만·4~6개월 200만·7개월부터 160만원 · 부모 함께 쓰면 최대 450만원", "kind": "period", "start": "2027-01-01", "end": "2027-12-31", "period": "2027.1.1~12.31 (2026.9.18 시행령 그대로 유지) · 하한 월 70만원", "target": "고용보험 피보험자 중 만 8세 이하 또는 초등학교 2학년 이하 자녀를 둔 근로자 (부모 각각)", "how": "휴직 시작일로부터 1개월 이내 고용24에서 신청 (사후지급금 폐지)", "url": "https://www.law.go.kr/lsLinkProc.do?joNo=009503&lsClsCd=L&lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11", "urlLabel": "국가법령정보센터 고용보험법 시행령 제95조의3", "checkMode": "auto", "statusNote": "고용보험법 시행령 제95조·제95조의3(2027.1.1 시행본) 기준. 6+6 부모함께육아휴직제는 출생 후 18개월까지 부모가 모두 휴직하면 부모 각각 3~6개월차 상한이 300만→450만원, 한부모 첫 3개월은 300만원입니다. 2027년 상한 인상은 확정된 바 없습니다."}]};
+window.__CAL__ = {"id": "baby", "name": "신혼·육아 지원 달력", "asOf": "2027-01-01", "categories": ["수당", "출산·양육", "주거", "보육·휴직"], "items": [{"id": "parental-benefit-2027", "cat": "수당", "title": "2027년 부모급여 — 0세 월 100만원 · 1세 월 50만원", "line": "2026년과 동일 · 2026년생까지 현행 부모급여 유지, 어린이집 이용 시 차액만 현금", "kind": "period", "start": "2027-01-01", "end": "2027-12-31", "period": "2027년 매월 지급(가정양육 매월 25일) · 출생일 포함 60일 내 신청 시 출생월부터 소급", "target": "만 2세 미만(0~23개월) 모든 아동 · 소득·재산 기준 없음 (2026.12.31 이전 출생아는 개편과 무관하게 현행 유지)", "how": "복지로·주민센터에서 출생신고 시 신청 · 어린이집 이용 시 보육료 차감 후 차액 현금 지급", "url": "https://www.bokjiro.go.kr", "urlLabel": "복지로 (bokjiro.go.kr)", "checkMode": "auto", "statusNote": "보건복지부 2027년 예산 보도참고자료(2026.12.3)·복지로 기준. 2027.1.1 이후 출생아는 부모급여 대신 아동기본수당·아이맞이지원금으로 개편 예정이며, 근거 법안(아동수당법 개정안)은 2026.12.31 기준 국회 본회의 미의결입니다."}, {"id": "child-allowance-2027", "cat": "수당", "title": "아동수당 — 2027년 10세 미만까지 확대", "line": "월 10만원 (비수도권·인구감소지역은 최대 12만원) · 9세 미만에서 한 살 확대", "kind": "period", "start": "2027-01-01", "end": "2027-12-31", "period": "2027년 매월 · 2026.12.31 이전 출생아 대상", "target": "2027년 기준 10세 미만 아동(2017년생 포함, 아동수당법 부칙) · 2026년생까지 적용", "how": "복지로·주민센터에서 신청 (이미 받던 아동은 1월분부터 자동 적용, 신규 출생 시 신청)", "url": "https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=284619", "urlLabel": "국가법령정보센터 아동수당법 (법률 제21489호)", "checkMode": "auto", "statusNote": "아동수당법 부칙: 2026년 9세, 2027년 10세, 2028년 11세, 2029년 12세 미만까지 단계 확대. 2027.1.1 이후 출생아는 월 20~30만원 아동기본수당으로 개편 예정입니다."}, {"id": "first-meeting-voucher", "cat": "출산·양육", "title": "첫만남이용권 — 첫째 200만원 · 둘째 이상 300만원", "line": "출생일부터 2년 안에 사용 · 2027.6.30까지 출생아는 현행 유지", "kind": "period", "start": "2027-01-01", "end": "2027-06-30", "period": "2027.1.1~6.30 출생아까지 현행 적용 · 사용기한은 출생일부터 2년", "target": "출생신고를 마친 출생아 (2024.1.1 이후 출생아 첫째 200만·둘째 이상 300만원)", "how": "출생신고 시 행정복지센터·복지로에서 신청 → 국민행복카드에 바우처 지급", "url": "http://www.voucher.go.kr/voucher/firstEncounter.do", "urlLabel": "국민행복카드 첫만남이용권 안내", "checkMode": "auto", "statusNote": "아동수당법 시행령 제10조의3 기준. 사용기한이 지난 잔액은 소멸하므로 기저귀·분유 등 꾸준한 지출에 먼저 쓰세요. 2027.7.1 이후 출생아는 부모급여와 통합된 아이맞이지원금으로 전환 예정입니다."}, {"id": "ai-majigi-grant", "cat": "출산·양육", "title": "아이맞이지원금 (2027년 1.1생부터) — 첫째 1,000만원", "line": "첫째 1,000만·둘째 1,200만·셋째 이상 1,500만원(우대지역 +500만원) · 분기 4회 현금", "kind": "tbd", "start": null, "end": null, "period": "2027.7월 시행 예정 · 2027.1.1 이후 출생아 소급(1~6월생은 차액 정산)", "target": "2027.1.1 이후 출생아 (부모급여·첫만남이용권 통합) · 기본지역 / 우대지역", "how": "출생신고 후 복지로·행정복지센터에서 신청 (세부 절차는 시행령·안내 공고 예정)", "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148977274&pkgId=49500845", "urlLabel": "보건복지부 2027년 예산 보도참고자료 (정책브리핑)", "checkMode": "manual", "statusNote": "2027년 예산은 확정(2026.12.2 국회 의결). 근거 법인 아동수당법 개정안은 2026.12.31 기준 본회의 미의결(임시국회 1.8까지)이라 금액·시행 세칙은 법 통과 후 시행령으로 확정됩니다."}, {"id": "child-basic-allowance", "cat": "수당", "title": "아동기본수당 (2027년 1.1생부터) — 월 20만~30만원", "line": "기본지역 월 20만원·우대지역 30만원(절반 현금·절반 상품권) + 0~1세 가정보육 가산 30만원", "kind": "tbd", "start": null, "end": null, "period": "2027.7월 시행 예정 · 2027.1.1 이후 출생아 소급 · 13세 미만까지", "target": "2027.1.1 이후 출생아 · 지급 연령은 2027년 10세 미만까지 단계 확대", "how": "복지로·행정복지센터에서 신청 (법 통과 후 시행령·복지로 공지 확인)", "url": "https://www.betterfuture.go.kr/home/kor/M916047858/board.do?act=detail&idx=3131", "urlLabel": "인구전략위원회 아이맞이지원금·아동기본수당 Q&A", "checkMode": "manual", "statusNote": "예산·정부 개편안 기준입니다. 아동수당법 개정안이 2027.1.1 기준 미의결이라 법적 확정 전이며, 법안에는 '월 20만원 이상' 하한만 적혀 있어 세부 금액·신청 절차는 시행령으로 정해집니다."}, {"id": "newborn-special-loan", "cat": "주거", "loan": true, "title": "신생아 특례대출 — 2027년 순자산 기준 상향", "line": "구입 최대 4억·전세 최대 2.4억 · 금리 연 1.30~4.50% · 1.1 접수분부터 순자산 기준 상향", "kind": "start", "start": "2027-01-01", "end": null, "period": "2027.1.1 이후 접수분부터 새 순자산 기준 (은행 첫 접수 1.4(월)) · 접수일 기준 2년 내 출산", "target": "접수일 기준 2년 내 출산·입양 가구(2023.1.1 이후 출생아) · 부부합산 소득 1.3억원(맞벌이 2억원) 이하 · 순자산 구입 5.39억·전세 3.74억원 이하", "how": "주택도시기금 기금e든든(enhuf.molit.go.kr) 또는 수탁은행 영업점 (구입은 잔금일 최소 50일 전 접수)", "url": "https://enhuf.molit.go.kr", "urlLabel": "주택도시기금 기금e든든 (enhuf.molit.go.kr)", "checkMode": "auto", "statusNote": "대출 상품 — 갚아야 하는 돈입니다. 주택도시기금 2026.12.15 순자산 기준 변경 공지·2027년 기금운용계획 기준이며, 금리·한도·자격은 수탁은행 심사로 최종 확정됩니다."}, {"id": "childcare-voucher-preapply", "cat": "보육·휴직", "title": "3월 입학 어린이집 보육료·유치원 유아학비 사전신청", "line": "2월에 복지로에서 사전신청 — 예년 기준 2월 첫째 주 월요일~마지막 금요일", "kind": "tbd", "start": null, "end": null, "period": "2027년 3월분 사전신청 기간 미공지 (예년 2월 첫째 주 월~마지막 주 금, 1월 하순 공지)", "target": "2027년 3월부터 어린이집·유치원에 다니거나 다른 기관에서 옮기는 아동의 보호자", "how": "복지로 → 서비스 신청 → 복지급여 신청 → '사전신청' 표시된 영유아보육료 또는 유아학비 선택 (기관 이동 시 자격 변경신청 필수)", "url": "https://www.bokjiro.go.kr", "urlLabel": "복지로 (bokjiro.go.kr)", "checkMode": "manual", "statusNote": "2027학년도 사전신청 일정은 2027.1.1 기준 미공지입니다. 2026년은 2.2~2.27 운영했으니 1월 하순 복지로 공지사항에서 확정 일정을 확인하세요. 어린이집→유치원 이동은 유아학비로 자격 변경신청을 해야 지원이 끊기지 않습니다."}, {"id": "parental-leave-pay", "cat": "보육·휴직", "title": "2027년 육아휴직 급여 — 첫 3개월 월 최대 250만원", "line": "1~3개월 250만·4~6개월 200만·7개월부터 160만원 · 부모 함께 쓰면 최대 450만원", "kind": "period", "start": "2027-01-01", "end": "2027-12-31", "period": "2027.1.1~12.31 (2026.9.18 시행령 그대로 유지) · 하한 월 70만원", "target": "고용보험 피보험자 중 만 8세 이하 또는 초등학교 2학년 이하 자녀를 둔 근로자 (부모 각각)", "how": "휴직 시작일로부터 1개월 이내 고용24에서 신청 (사후지급금 폐지)", "url": "https://www.law.go.kr/lsLinkProc.do?joNo=009503&lsClsCd=L&lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11", "urlLabel": "국가법령정보센터 고용보험법 시행령 제95조의3", "checkMode": "auto", "statusNote": "고용보험법 시행령 제95조·제95조의3(2027.1.1 시행본) 기준. 6+6 부모함께육아휴직제는 출생 후 18개월까지 부모가 모두 휴직하면 부모 각각 3~6개월차 상한이 300만→450만원, 한부모 첫 3개월은 300만원입니다. 2027년 상한 인상은 확정된 바 없습니다."}], "tools": [{"id": "portal-bokjiro", "type": "portal", "tag": "무료", "cat": "공식 포털", "title": "복지로", "line": "부모급여·아동수당·첫만남이용권 신청과 모의계산", "desc": "출생신고할 때 부모급여·아동수당·첫만남이용권을 함께 신청하고, 「복지로 모의계산」으로 우리 가구가 받을 수 있는 지원금을 미리 계산해 볼 수 있어요.", "url": "https://www.bokjiro.go.kr/", "action": "복지로 열기", "note": "무료 · 공동인증서·간편인증 로그인 · 2027년 개편(아이맞이지원금·아동기본수당)은 신청 전 공지 확인"}, {"id": "portal-childcare", "type": "portal", "tag": "무료", "cat": "공식 포털", "title": "임신육아종합포털 아이사랑", "line": "어린이집 입소대기·보육료 결제·유아학비 사전신청", "desc": "어린이집 입소 대기 신청과 순번 확인, 보육료 결제, 3월 입학 보육료·유치원 유아학비 사전신청 안내를 여기서 확인해요.", "url": "https://www.childcare.go.kr/", "action": "아이사랑 열기", "note": "무료 · 입소 대기 신청은 본인인증 로그인 필요 · 2027년 3월 입학 사전신청 일정은 공지사항에서 확인"}, {"id": "prompt-baby-support", "type": "prompt", "tag": "AI 프롬프트", "cat": "지원금", "title": "우리 아이 월령별 지원금 체크 프롬프트", "line": "출생 연월·거주 지역만 넣으면 챙길 지원금과 일정표로", "prompt": "너는 대한민국 신혼·육아 가정의 지원금 도우미야. 아래 우리 아이 정보로 2027년에 꼭 챙겨야 할 것만 일정표로 정리해 줘.\n\n[우리 아이 정보]\n- 출생 연월: (예: 2026년 10월)\n- 거주 지역: (예: 경기도 수원시 / 서울 은평구)\n- 가족: (예: 부모 맞벌이, 첫째)\n- 지금 돌보는 곳: (예: 가정양육 / 어린이집 만 0세)\n\n[정리해 줄 것]\n1) 지금 받을 수 있는 지원금: 이름 / 금액 / 신청처 / 이번 달 안에 할 일\n2) 아이가 자라며 새로 신청할 것: \"개월 수 → 무엇을 → 어디서\" 순서로\n3) 이번 달부터 3개월 안에 맞아야 할 국가예방접종\n4) 2027년에 달라지는 아이 지원 제도로 우리 아이가 받게 되는 것\n\n[규칙]\n- 확정되지 않은 내용은 \"2027.01.01 기준 미확정\"이라고 표시해 줘\n- 금액·날짜는 보건복지부·복지로 안내 기준이고, 예방접종은 질병관리청 예방접종도우미에서 확인해야 한다고 알려 줘\n- 마지막에 \"신청 전 복지로·주민센터에서 다시 확인\"이라고 한 줄 붙여 줘", "note": "무료 플랜 OK · 아이 이름·주민등록번호는 빼고 출생 연월만 넣으세요 · 최종 확인은 복지로·주민센터"}, {"id": "prompt-baby-week", "type": "prompt", "tag": "AI 프롬프트", "cat": "이유식·놀이·가계부", "title": "육아 식단·놀이·가계부 1주 정리 프롬프트", "line": "이유식 5일 식단, 집에서 하는 놀이 5개, 이번 주 육아 가계부를 한 번에", "prompt": "나는 (예: 12개월) 아기를 키우는 부모야. 이번 주 육아 준비를 10분 만에 끝내고 싶어. 아래 3가지를 만들어 줘.\n\n[우리 아이] (예: 12개월, 알레르기 없음 / 달걀 주의)\n\n1) 월령에 맞는 이유식·유아식 5일 식단: 냉장고에 있는 재료(예: 감자, 당근, 두부, 계란) 위주로 하루 3끼 + 간식 1개, 필요한 장 보기 목록 포함\n2) 집에서 10~15분에 끝나는 놀이 5가지: 준비물 0~2개, 월령에 맞는 것만\n3) 이번 주 육아 가계부: 내가 적은 지출을 [기저귀·분유 / 식비 / 외출 / 의료 / 기타]로 나눠 합계, 지난주보다 늘어난 항목 1개, 줄일 수 있는 항목 2개\n\n[내 지출]\n여기에 이번 주 지출을 \"항목 금액\"으로 적어 붙여넣기\n\n[주의] 이유식 재료·알레르기·예방접종은 아이 상태에 따라 달라지니 소아과·보건소 안내를 먼저 확인하라고 알려 줘.", "note": "무료 플랜 OK · 지출 내역을 붙여넣을 때 카드번호·계좌번호는 지우세요"}]};
 </script>
 <script>
 (function () {
@@ -676,6 +708,47 @@ window.__CAL__ = {"id": "baby", "name": "신혼·육아 지원 달력", "asOf": 
       '<span class="badge dday tone-' + st.tone + '">' + esc(st.badge) + '</span></button>';
   }
 
+  /* ── Render: AI tools ─────────────────────── */
+  function toolCardHtml(t) {
+    var isPrompt = t.type === 'prompt';
+    var h = '<article class="card tool-card" data-tool="' + esc(t.id) + '" data-tool-type="' + esc(t.type) + '">';
+    h += '<div class="card-top">';
+    h += '<span class="badge ' + (isPrompt ? 'prompt' : 'portal') + '">' + esc(t.tag) + '</span>';
+    h += '<span class="badge cat">' + esc(t.cat) + '</span>';
+    h += '</div>';
+    h += '<h2 class="card-title">' + esc(t.title) + '</h2>';
+    h += '<p class="card-line">' + esc(t.line) + '</p>';
+    if (t.desc) h += '<p class="tool-desc">' + esc(t.desc) + '</p>';
+    h += '<div class="card-actions">';
+    if (isPrompt) {
+      h += '<button type="button" class="btn-ics" data-copy-prompt="' + esc(t.id) + '">프롬프트 복사</button>';
+    } else {
+      h += '<a class="btn-ics" href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.action) + ' <span aria-hidden="true">→</span></a>';
+    }
+    h += '</div>';
+    if (isPrompt) {
+      h += '<details class="more"><summary>프롬프트 전문 보기</summary>';
+      h += '<p class="prompt-box" id="prompt-' + esc(t.id) + '">' + esc(t.prompt) + '</p>';
+      h += '</details>';
+    }
+    if (t.note) h += '<p class="tool-note">' + esc(t.note) + '</p>';
+    h += '</article>';
+    return h;
+  }
+
+  function renderTools() {
+    var wrap = $('aiWrap');
+    if (!wrap) return;
+    var tools = CAL.tools || [];
+    wrap.innerHTML = tools.map(toolCardHtml).join('');
+  }
+
+  function toolById(id) {
+    var tools = CAL.tools || [];
+    for (var i = 0; i < tools.length; i++) if (tools[i].id === id) return tools[i];
+    return null;
+  }
+
   /* ── Render: saved ─────────────────────────── */
   function renderSaved() {
     var list = sortedItems(ITEMS.filter(function (i) { return isSaved(i.id); }));
@@ -689,13 +762,14 @@ window.__CAL__ = {"id": "baby", "name": "신혼·육아 지원 달력", "asOf": 
   /* ── Tabs ──────────────────────────────────── */
   function goTab(tab) {
     state.tab = tab;
-    ['home', 'cal', 'saved'].forEach(function (t) {
-      var map = { home: 'panel-home', cal: 'panel-cal', saved: 'panel-saved' };
+    ['home', 'cal', 'ai', 'saved'].forEach(function (t) {
+      var map = { home: 'panel-home', cal: 'panel-cal', ai: 'panel-ai', saved: 'panel-saved' };
       $(map[t]).hidden = (t !== tab);
       var btn = document.querySelector('.tab[data-tab="' + t + '"]');
       if (btn) btn.setAttribute('aria-selected', t === tab ? 'true' : 'false');
     });
     if (tab === 'cal') renderCalendar();
+    if (tab === 'ai') renderTools();
     if (tab === 'saved') renderSaved();
     if (typeof window.scrollTo === 'function') window.scrollTo(0, 0);
   }
@@ -748,6 +822,37 @@ window.__CAL__ = {"id": "baby", "name": "신혼·육아 지원 달력", "asOf": 
     toast('캘린더 파일(.ics)을 내려받았어요');
   }
 
+  /* ── Clipboard (프롬프트 복사) ──────────────── */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
+    ta.style.width = '1px'; ta.style.height = '1px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, okMsg, onOk) {
+    function done() { toast(okMsg); if (onOk) onOk(); }
+    function fallback() {
+      if (legacyCopy(text)) { done(); return; }
+      toast('복사가 안 됐어요 · 프롬프트 전문을 길게 눌러 직접 복사해 주세요');
+    }
+    if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
   /* ── Toast ─────────────────────────────────── */
   var toastTimer = null;
   function toast(msg) {
@@ -760,8 +865,21 @@ window.__CAL__ = {"id": "baby", "name": "신혼·육아 지원 달력", "asOf": 
 
   /* ── Events ────────────────────────────────── */
   document.addEventListener('click', function (e) {
-    var el = e.target.closest ? e.target.closest('[data-save],[data-ics],[data-cat],[data-goto],[data-day]') : null;
+    var el = e.target.closest ? e.target.closest('[data-save],[data-ics],[data-cat],[data-goto],[data-day],[data-copy-prompt]') : null;
     if (!el) return;
+    if (el.hasAttribute('data-copy-prompt')) {
+      var tid = el.getAttribute('data-copy-prompt');
+      var tool = toolById(tid);
+      if (tool) {
+        copyText(tool.prompt, '복사했어요! 쓰는 AI에 붙여넣으면 돼요', function () {
+          var label = el.textContent;
+          el.textContent = '복사했어요 ✓';
+          el.classList.add('is-copied');
+          setTimeout(function () { el.textContent = label; el.classList.remove('is-copied'); }, 1800);
+        });
+      }
+      return;
+    }
     if (el.hasAttribute('data-save')) {
       var id = el.getAttribute('data-save');
       var i = state.saved.indexOf(id);
@@ -845,6 +963,7 @@ window.__CAL__ = {"id": "baby", "name": "신혼·육아 지원 달력", "asOf": 
   renderChips();
   renderSummary();
   renderHome();
+  renderTools();
   renderSaved();
 })();
 </script>

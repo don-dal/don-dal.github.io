@@ -181,6 +181,7 @@
     font-size:12.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;cursor:pointer;white-space:nowrap;
   }
   .btn-ics{border:0;background:var(--accent);color:#fff}
+  .btn-ics span[aria-hidden]{margin-left:4px}
   .btn-ics:hover{background:var(--accent-dark)}
   .btn-ghost{border:1px solid var(--line);background:var(--paper);color:var(--ink-2);flex:0 0 auto;padding:0 14px}
   .btn-ghost:hover{border-color:var(--accent-line);color:var(--accent-dark)}
@@ -233,6 +234,20 @@
   .ag-sep{font-size:11px;font-weight:700;color:var(--muted);margin:12px 2px 2px}
   .ag-empty{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:16px;font-size:12.5px;color:var(--sub);text-align:center}
 
+  /* ── AI tools tab ──────────────────────────── */
+  .ai-wrap{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .badge.portal{background:var(--accent-soft);color:var(--accent-dark)}
+  .badge.prompt{background:var(--accent);color:#fff}
+  .tool-desc{font-size:12.5px;color:var(--ink-2);line-height:1.68;letter-spacing:-.015em;margin:9px 0 0}
+  .prompt-box{
+    margin:0;background:var(--fill);border-radius:12px;padding:11px 12px;
+    font-size:12px;line-height:1.7;color:var(--ink-2);white-space:pre-wrap;
+    letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .btn-ics.is-copied{background:var(--accent-deep)}
+  .tool-note{margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;letter-spacing:-.01em}
+  .ai-foot{margin:4px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.65}
+
   /* ── Saved tab ─────────────────────────────── */
   .saved-empty{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px 20px;text-align:center}
   .empty-ico{font-size:26px;color:#C3C9D1;line-height:1}
@@ -251,11 +266,13 @@
   .foot-links a{display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:11.5px;font-weight:700;color:var(--sub);text-decoration:none}
   .foot-links a:hover{border-color:var(--accent-line);color:var(--accent-dark)}
   .foot-sign{margin:14px 0 0;font-size:11px;color:var(--muted);line-height:1.6;text-align:center}
+  .foot-sign a{color:var(--sub);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+  .foot-sign a:hover{color:var(--accent-dark);border-color:var(--accent-line)}
 
   /* ── Tab bar ───────────────────────────────── */
   .tabbar{
     position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:30;width:100%;max-width:480px;
-    display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.97);
+    display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.97);
     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);
     padding:4px 6px calc(4px + env(safe-area-inset-bottom));
   }
@@ -375,6 +392,17 @@
       </div>
     </section>
 
+    <!-- ══════════ AI TOOLS ══════════ -->
+    <section class="panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
+      <header class="page-head">
+        <p class="page-kicker">AI TOOLS · 2027</p>
+        <h1>생활·세금 바로 쓰는 AI 툴</h1>
+        <p class="desc">공식 포털 3곳 + 고지서·약관을 3줄로 줄여 주는 AI 프롬프트 1개예요. 링크와 무료 여부는 2027.01.01 기준으로 확인했어요.</p>
+      </header>
+      <div class="ai-wrap" id="aiWrap"></div>
+      <p class="ai-foot">무료 범위와 운영 방식은 각 사이트에서 바뀔 수 있어요. AI 답변은 참고용이니 금액·마감일은 공식 원문으로 한 번 더 확인하세요.</p>
+    </section>
+
     <!-- ══════════ SAVED ══════════ -->
     <section class="panel" id="panel-saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
       <header class="page-head">
@@ -402,7 +430,7 @@
         <a href="https://hiokk2026-cloud.github.io/work/">💼 직장인·청년달력</a>
         <a href="https://hiokk2026-cloud.github.io/baby/">👶 신혼·육아달력</a>
       </nav>
-      <p class="foot-sign">생활·세금 달력 · 2027.01.01 · 방문 통계는 개인을 식별하지 않는 GoatCounter만 사용합니다</p>
+      <p class="foot-sign"><a href="https://hiokk2026-cloud.github.io/">돈되는달력</a> · 생활·세금 달력 · 2027.01.01 · 방문 통계는 개인을 식별하지 않는 GoatCounter만 사용합니다</p>
     </div>
   </footer>
 
@@ -416,6 +444,10 @@
       <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/></svg></span>
       <span>캘린더</span>
     </button>
+    <button type="button" class="tab" role="tab" id="tab-ai" data-tab="ai" aria-controls="panel-ai" aria-selected="false">
+      <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.7 4.6 4.6 1.7-4.6 1.7L11 16.1l-1.7-4.6-4.6-1.7 4.6-1.7z"/><path d="M18.3 15l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg></span>
+      <span>AI 툴</span>
+    </button>
     <button type="button" class="tab" role="tab" id="tab-saved" data-tab="saved" aria-controls="panel-saved" aria-selected="false">
       <span class="tab-ico">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11a1 1 0 0 1 1 1v16l-6.5-4.2L5.5 21V5a1 1 0 0 1 1-1z"/></svg>
@@ -428,7 +460,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-window.__CAL__ = {"id": "life", "name": "생활·세금 달력", "asOf": "2027-01-01", "categories": ["세금", "자동차", "건강", "복지"], "items": [{"id": "car-tax-jan", "cat": "자동차", "title": "2027년 자동차세 1월 연납 (연세액 약 4.58% 절약)", "line": "한 번에 내면 연세액의 약 4.58% 절감 · 1.31이 일요일이라 2.1(월)까지", "kind": "period", "start": "2027-01-16", "end": "2027-02-01", "period": "2027.1.16(토)~2.1(월) · 위택스(서울 제외)·서울 이택스 신청·납부", "target": "2027년 자동차세 과세대상 차량 소유자 (본인 명의 차량만 온라인 신청, 가족 명의는 구청 세무과, 연세액 10만원 이하 차량은 1·3월만)", "how": "위택스 → 신청 → 연세액납부 → 자동차세 / 서울 등록 차량은 이택스·STAX. 자동이체는 안 되므로 기한 안에 직접 결제", "url": "https://www.wetax.go.kr", "urlLabel": "위택스 (wetax.go.kr)", "checkMode": "auto", "statusNote": "지방세법 시행령 제125조 이율 연 5%를 2.1~12.31(334일)에 적용해 약 4.58%(지방교육세 포함 시 함께 감소). 실제 공제액과 마감 기간은 1월 중 위택스 공지와 고지서를 기준으로 하세요."}, {"id": "health-checkup-2027", "cat": "건강", "title": "2027년 국가건강검진 — 홀수년도 출생자", "line": "출생연도 끝자리 1·3·5·7·9인 20세 이상 · 2027.12.31까지", "kind": "period", "start": "2027-01-01", "end": "2027-12-31", "period": "2027.1.1~12.31 (기간 연장 없음) · 직장 비사무직은 출생연도와 무관하게 매년", "target": "홀수년도 출생자(사무직 직장가입자·지역 세대주·20세 이상 세대원·피부양자). 비사무직 직장가입자는 매년, 2026년 미수검 짝수년생은 1월부터 공단 추가신청 가능", "how": "국민건강보험공단 누리집·The건강보험 앱 → 건강모아 → 나의 건강 → 검진대상 조회 후 검진기관 예약·방문 (신분증 지참)", "url": "https://www.nhis.or.kr/nhis/policy/wbhada19700m01.do", "urlLabel": "국민건강보험공단 일반건강검진 안내", "checkMode": "auto", "statusNote": "국민건강보험공단 2027년 국가건강검진 안내 기준. 1977년생은 50세로 대장암, 1987년생은 40세로 위암·유방암(여성), 2007년생 여성은 자궁경부암 검진 대상에 새로 들어갑니다."}, {"id": "income-tax-2026", "cat": "세금", "title": "2026년 귀속 종합소득세 확정신고·납부", "line": "5.1~5.31 신고·납부 · 성실신고확인 대상은 6.30까지, 개인지방소득세도 같은 기한", "kind": "period", "start": "2027-05-01", "end": "2027-05-31", "period": "2027.5.1(토)~5.31(월) · 성실신고확인 대상 5.1~6.30(수) · 1천만원 초과 시 8월까지 분납", "target": "2026년 사업·임대·프리랜서 등 종합소득이 있는 거주자 (근로소득만 있고 연말정산을 마친 사람은 제외)", "how": "홈택스 신고·납부 (모두채움 안내문을 받았다면 내용 확인 후 신고) · 분납은 8.2(월)까지", "url": "https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=05&taxYear=2027", "urlLabel": "국세청 2027년 5월 세무일정", "checkMode": "auto", "statusNote": "국세청 2027년 세무일정·소득세법 제70조 기준. 작년 연말정산에서 빠뜨린 공제는 경정청구로 법정 신고기한 후 5년 이내 돌려받을 수 있습니다."}, {"id": "local-income-tax-2026", "cat": "세금", "title": "2026년 귀속 개인지방소득세 확정신고·납부", "line": "종합소득세와 같은 5.1~5.31 · 위택스에서 신고·납부", "kind": "period", "start": "2027-05-01", "end": "2027-05-31", "period": "2027.5.1~5.31 · 종합소득세 신고기한과 동일", "target": "2026년 종합소득이 있는 개인 (종합소득세 신고 대상자)", "how": "위택스 또는 주소지 시·군·구 · 종합소득세를 신고하면 지방소득세 신고서가 자동으로 만들어지는 경우가 많아요", "url": "https://www.wetax.go.kr", "urlLabel": "위택스 (wetax.go.kr)", "checkMode": "auto", "statusNote": "지방세법 제95조·2027년 지방세 납부 일정 기준. 성실신고확인 대상은 6.30까지입니다."}, {"id": "energy-voucher", "cat": "복지", "title": "2026년도 에너지바우처 동절기 사용 마감 (2027.5.31)", "line": "난방비 바우처 잔액은 2027.5.31까지 사용 · 2027년도 신청은 아직 공고 전", "kind": "deadline", "start": "2027-05-31", "end": null, "period": "동절기 사용 2026.10.1~2027.5.31 (국민행복카드 10.3~) · 2027년도 사업 신청·금액 미공고", "target": "기초생활수급 가구 중 노인·영유아·장애인·임산부·질환자·한부모·소년소녀가장·다자녀 등 기후민감계층", "how": "이미 받은 바우처는 5.31까지 사용(요금차감은 기간 내 발행 고지서만) · 2027년도 신청은 예년 6월 중순, 행정복지센터·복지로", "url": "https://www.energyv.or.kr/info/apl_info.do", "urlLabel": "에너지바우처 공식 안내 (energyv.or.kr)", "checkMode": "manual", "statusNote": "2026년도 사업 사용기한은 공식 안내로 확정. 2027년도 에너지바우처 신청기간·지원금액은 2027.1.1 기준 미공고입니다(예년 6월 중순 시작, 2027년 예산 4,951억원 확보)."}, {"id": "property-tax-july", "cat": "세금", "title": "재산세 7월분 (주택 1/2 · 건축물 · 선박 · 항공기)", "line": "7.16~8.2 납부 · 7.31이 토요일이라 8.2(월)까지", "kind": "period", "start": "2027-07-16", "end": "2027-08-02", "period": "2027.7.16(금)~8.2(월) (법정기한 7.31 토요일 → 8.2로 보정)", "target": "과세기준일 6.1 현재 주택·건축물·선박·항공기 소유자 (주택은 세액의 1/2, 20만원 이하는 7월 일괄 부과 가능)", "how": "위택스·스마트위택스 또는 고지서 가상계좌·전자납부번호 · 250만원 초과 시 분납 신청", "url": "https://www.wetax.go.kr", "urlLabel": "위택스 (wetax.go.kr)", "checkMode": "auto", "statusNote": "지방세법 제115조·지방세기본법 제24조 기준. 고지서에 적힌 납부기한이 최종 기준입니다."}, {"id": "resident-tax", "cat": "세금", "title": "주민세 개인분 (8월) · 사업소분 (8월)", "line": "개인분 8.16~8.31 · 사업소분 8.1~8.31", "kind": "period", "start": "2027-08-16", "end": "2027-08-31", "period": "개인분 2027.8.16(월)~8.31(화) · 사업소분 2027.8.1~8.31", "target": "과세기준일 7.1 현재 해당 지자체에 주소를 둔 개인(개인분), 사업소를 둔 개인·법인(사업소분)", "how": "위택스·스마트위택스 또는 고지서 납부 (사업소분은 신고납부 또는 고지 방식)", "url": "https://www.wetax.go.kr", "urlLabel": "위택스 (wetax.go.kr)", "checkMode": "auto", "statusNote": "지방세법 제79조·2027년 지방세 납부 일정 기준. 2027년 지방세 개편안에 따라 사업소분 징수 방식이 바뀔 수 있어 고지서를 확인하세요."}, {"id": "property-tax-sept", "cat": "세금", "title": "재산세 9월분 (토지 · 주택 나머지 1/2)", "line": "9.16~9.30 납부 · 토지분과 주택분 나머지 절반", "kind": "period", "start": "2027-09-16", "end": "2027-09-30", "period": "2027.9.16(목)~9.30(목)", "target": "과세기준일 6.1 현재 토지 소유자, 주택 소유자(7월에 1/2을 낸 나머지)", "how": "위택스·스마트위택스 또는 고지서 납부 · 250만원 초과 시 분납 신청", "url": "https://www.wetax.go.kr", "urlLabel": "위택스 (wetax.go.kr)", "checkMode": "auto", "statusNote": "지방세법 제115조 기준. 고지서에 적힌 납부기한이 최종 기준입니다."}]};
+window.__CAL__ = {"id": "life", "name": "생활·세금 달력", "asOf": "2027-01-01", "categories": ["세금", "자동차", "건강", "복지"], "items": [{"id": "car-tax-jan", "cat": "자동차", "title": "2027년 자동차세 1월 연납 (연세액 약 4.58% 절약)", "line": "한 번에 내면 연세액의 약 4.58% 절감 · 1.31이 일요일이라 2.1(월)까지", "kind": "period", "start": "2027-01-16", "end": "2027-02-01", "period": "2027.1.16(토)~2.1(월) · 위택스(서울 제외)·서울 이택스 신청·납부", "target": "2027년 자동차세 과세대상 차량 소유자 (본인 명의 차량만 온라인 신청, 가족 명의는 구청 세무과, 연세액 10만원 이하 차량은 1·3월만)", "how": "위택스 → 신청 → 연세액납부 → 자동차세 / 서울 등록 차량은 이택스·STAX. 자동이체는 안 되므로 기한 안에 직접 결제", "url": "https://www.wetax.go.kr", "urlLabel": "위택스 (wetax.go.kr)", "checkMode": "auto", "statusNote": "지방세법 시행령 제125조 이율 연 5%를 2.1~12.31(334일)에 적용해 약 4.58%(지방교육세 포함 시 함께 감소). 실제 공제액과 마감 기간은 1월 중 위택스 공지와 고지서를 기준으로 하세요."}, {"id": "health-checkup-2027", "cat": "건강", "title": "2027년 국가건강검진 — 홀수년도 출생자", "line": "출생연도 끝자리 1·3·5·7·9인 20세 이상 · 2027.12.31까지", "kind": "period", "start": "2027-01-01", "end": "2027-12-31", "period": "2027.1.1~12.31 (기간 연장 없음) · 직장 비사무직은 출생연도와 무관하게 매년", "target": "홀수년도 출생자(사무직 직장가입자·지역 세대주·20세 이상 세대원·피부양자). 비사무직 직장가입자는 매년, 2026년 미수검 짝수년생은 1월부터 공단 추가신청 가능", "how": "국민건강보험공단 누리집·The건강보험 앱 → 건강모아 → 나의 건강 → 검진대상 조회 후 검진기관 예약·방문 (신분증 지참)", "url": "https://www.nhis.or.kr/nhis/policy/wbhada19700m01.do", "urlLabel": "국민건강보험공단 일반건강검진 안내", "checkMode": "auto", "statusNote": "국민건강보험공단 2027년 국가건강검진 안내 기준. 1977년생은 50세로 대장암, 1987년생은 40세로 위암·유방암(여성), 2007년생 여성은 자궁경부암 검진 대상에 새로 들어갑니다."}, {"id": "income-tax-2026", "cat": "세금", "title": "2026년 귀속 종합소득세 확정신고·납부", "line": "5.1~5.31 신고·납부 · 성실신고확인 대상은 6.30까지, 개인지방소득세도 같은 기한", "kind": "period", "start": "2027-05-01", "end": "2027-05-31", "period": "2027.5.1(토)~5.31(월) · 성실신고확인 대상 5.1~6.30(수) · 1천만원 초과 시 8월까지 분납", "target": "2026년 사업·임대·프리랜서 등 종합소득이 있는 거주자 (근로소득만 있고 연말정산을 마친 사람은 제외)", "how": "홈택스 신고·납부 (모두채움 안내문을 받았다면 내용 확인 후 신고) · 분납은 8.2(월)까지", "url": "https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=05&taxYear=2027", "urlLabel": "국세청 2027년 5월 세무일정", "checkMode": "auto", "statusNote": "국세청 2027년 세무일정·소득세법 제70조 기준. 작년 연말정산에서 빠뜨린 공제는 경정청구로 법정 신고기한 후 5년 이내 돌려받을 수 있습니다."}, {"id": "local-income-tax-2026", "cat": "세금", "title": "2026년 귀속 개인지방소득세 확정신고·납부", "line": "종합소득세와 같은 5.1~5.31 · 위택스에서 신고·납부", "kind": "period", "start": "2027-05-01", "end": "2027-05-31", "period": "2027.5.1~5.31 · 종합소득세 신고기한과 동일", "target": "2026년 종합소득이 있는 개인 (종합소득세 신고 대상자)", "how": "위택스 또는 주소지 시·군·구 · 종합소득세를 신고하면 지방소득세 신고서가 자동으로 만들어지는 경우가 많아요", "url": "https://www.wetax.go.kr", "urlLabel": "위택스 (wetax.go.kr)", "checkMode": "auto", "statusNote": "지방세법 제95조·2027년 지방세 납부 일정 기준. 성실신고확인 대상은 6.30까지입니다."}, {"id": "energy-voucher", "cat": "복지", "title": "2026년도 에너지바우처 동절기 사용 마감 (2027.5.31)", "line": "난방비 바우처 잔액은 2027.5.31까지 사용 · 2027년도 신청은 아직 공고 전", "kind": "deadline", "start": "2027-05-31", "end": null, "period": "동절기 사용 2026.10.1~2027.5.31 (국민행복카드 10.3~) · 2027년도 사업 신청·금액 미공고", "target": "기초생활수급 가구 중 노인·영유아·장애인·임산부·질환자·한부모·소년소녀가장·다자녀 등 기후민감계층", "how": "이미 받은 바우처는 5.31까지 사용(요금차감은 기간 내 발행 고지서만) · 2027년도 신청은 예년 6월 중순, 행정복지센터·복지로", "url": "https://www.energyv.or.kr/info/apl_info.do", "urlLabel": "에너지바우처 공식 안내 (energyv.or.kr)", "checkMode": "manual", "statusNote": "2026년도 사업 사용기한은 공식 안내로 확정. 2027년도 에너지바우처 신청기간·지원금액은 2027.1.1 기준 미공고입니다(예년 6월 중순 시작, 2027년 예산 4,951억원 확보)."}, {"id": "property-tax-july", "cat": "세금", "title": "재산세 7월분 (주택 1/2 · 건축물 · 선박 · 항공기)", "line": "7.16~8.2 납부 · 7.31이 토요일이라 8.2(월)까지", "kind": "period", "start": "2027-07-16", "end": "2027-08-02", "period": "2027.7.16(금)~8.2(월) (법정기한 7.31 토요일 → 8.2로 보정)", "target": "과세기준일 6.1 현재 주택·건축물·선박·항공기 소유자 (주택은 세액의 1/2, 20만원 이하는 7월 일괄 부과 가능)", "how": "위택스·스마트위택스 또는 고지서 가상계좌·전자납부번호 · 250만원 초과 시 분납 신청", "url": "https://www.wetax.go.kr", "urlLabel": "위택스 (wetax.go.kr)", "checkMode": "auto", "statusNote": "지방세법 제115조·지방세기본법 제24조 기준. 고지서에 적힌 납부기한이 최종 기준입니다."}, {"id": "resident-tax", "cat": "세금", "title": "주민세 개인분 (8월) · 사업소분 (8월)", "line": "개인분 8.16~8.31 · 사업소분 8.1~8.31", "kind": "period", "start": "2027-08-16", "end": "2027-08-31", "period": "개인분 2027.8.16(월)~8.31(화) · 사업소분 2027.8.1~8.31", "target": "과세기준일 7.1 현재 해당 지자체에 주소를 둔 개인(개인분), 사업소를 둔 개인·법인(사업소분)", "how": "위택스·스마트위택스 또는 고지서 납부 (사업소분은 신고납부 또는 고지 방식)", "url": "https://www.wetax.go.kr", "urlLabel": "위택스 (wetax.go.kr)", "checkMode": "auto", "statusNote": "지방세법 제79조·2027년 지방세 납부 일정 기준. 2027년 지방세 개편안에 따라 사업소분 징수 방식이 바뀔 수 있어 고지서를 확인하세요."}, {"id": "property-tax-sept", "cat": "세금", "title": "재산세 9월분 (토지 · 주택 나머지 1/2)", "line": "9.16~9.30 납부 · 토지분과 주택분 나머지 절반", "kind": "period", "start": "2027-09-16", "end": "2027-09-30", "period": "2027.9.16(목)~9.30(목)", "target": "과세기준일 6.1 현재 토지 소유자, 주택 소유자(7월에 1/2을 낸 나머지)", "how": "위택스·스마트위택스 또는 고지서 납부 · 250만원 초과 시 분납 신청", "url": "https://www.wetax.go.kr", "urlLabel": "위택스 (wetax.go.kr)", "checkMode": "auto", "statusNote": "지방세법 제115조 기준. 고지서에 적힌 납부기한이 최종 기준입니다."}], "tools": [{"id": "portal-wetax", "type": "portal", "tag": "무료", "cat": "공식 포털", "title": "위택스(WeTax)", "line": "자동차세 연납·재산세·주민세·개인지방소득세 조회·납부", "desc": "1.16~2.1 자동차세 연납 신청, 5월 개인지방소득세, 7월·9월 재산세, 8월 주민세까지 지방세는 위택스에서 처리해요. 서울 등록 차량의 자동차세는 서울 이택스·STAX를 써요.", "url": "https://www.wetax.go.kr/", "action": "위택스 열기", "note": "무료 · 스마트위택스 앱에서도 납부 가능 · 공동인증서·간편인증 로그인이 필요해요"}, {"id": "portal-gov24", "type": "portal", "tag": "무료", "cat": "공식 포털", "title": "정부24", "line": "주민등록 등본·소득금액증명 발급, 내게 맞는 지원금 한눈에", "desc": "「보조금24」에서 내가 받을 수 있는 정부·지자체 지원금을 한 번에 조회하고, 주민등록등본·소득금액증명원 같은 서류도 집에서 온라인으로 발급받아요.", "url": "https://www.gov.kr/", "action": "정부24 열기", "note": "무료 · 공동인증서·간편인증 등 본인인증 후 이용할 수 있어요"}, {"id": "portal-nhis", "type": "portal", "tag": "무료", "cat": "공식 포털", "title": "국민건강보험공단", "line": "2027 국가건강검진 대상 확인·가까운 검진기관 찾기", "desc": "2027년은 홀수년도 출생자가 국가건강검진 대상이에요(비사무직 직장가입자는 매년). 공단 홈페이지나 The건강보험 앱에서 검진 대상과 검진기관을 확인하고 예약하세요. 기간은 12.31까지, 연장이 없어요.", "url": "https://www.nhis.or.kr/", "action": "공단 홈페이지 열기", "note": "무료 · 검진기관 예약 후 신분증을 챙겨 방문 · 자세한 대상은 공단 안내를 확인하세요"}, {"id": "prompt-bill", "type": "prompt", "tag": "AI 프롬프트", "cat": "세금·안내문", "title": "세금 고지서·약관 쉬운 말 요약 프롬프트", "line": "고지서·안내문을 붙여넣으면 낼 금액·마감일·불이익만 3줄로", "prompt": "아래 세금 고지서(또는 공공기관 안내문·약관) 내용을 대한민국 성인 누구나 알아듣기 쉬운 말로 정리해 줘.\n\n[출력 형식]\n① 내가 낼 금액 — 숫자와 납부기한만\n② 꼭 해야 할 일 — \"무엇을, 어디서, 언제까지\" 3줄 이내\n③ 놓치면 생기는 불이익 — 문서에 적힌 내용만 (연체 가산, 기한 후 신청 불가 등)\n④ 선택지 — 자동이체·분납·감면·이의신청이 있으면 한 줄로\n⑤ 문서에 없는 내용은 추측하지 말고 \"문서에 없음\"이라고 표시\n\n[추가 요청]\n- 어려운 행정용어는 괄호 안에 쉬운 말로 풀어 줘\n- 내가 전화로 물어볼 질문 2개를 만들어 줘\n\n[붙여넣을 문서 내용]\n여기에 고지서·안내문·약관 텍스트를 붙여넣기", "note": "붙여넣기 전 이름·주민등록번호·계좌번호·주소는 지우세요 · AI 요약은 참고용이니 금액·마감일은 원문으로 한 번 더 확인하세요"}]};
 </script>
 <script>
 (function () {
@@ -676,6 +708,47 @@ window.__CAL__ = {"id": "life", "name": "생활·세금 달력", "asOf": "2027-0
       '<span class="badge dday tone-' + st.tone + '">' + esc(st.badge) + '</span></button>';
   }
 
+  /* ── Render: AI tools ─────────────────────── */
+  function toolCardHtml(t) {
+    var isPrompt = t.type === 'prompt';
+    var h = '<article class="card tool-card" data-tool="' + esc(t.id) + '" data-tool-type="' + esc(t.type) + '">';
+    h += '<div class="card-top">';
+    h += '<span class="badge ' + (isPrompt ? 'prompt' : 'portal') + '">' + esc(t.tag) + '</span>';
+    h += '<span class="badge cat">' + esc(t.cat) + '</span>';
+    h += '</div>';
+    h += '<h2 class="card-title">' + esc(t.title) + '</h2>';
+    h += '<p class="card-line">' + esc(t.line) + '</p>';
+    if (t.desc) h += '<p class="tool-desc">' + esc(t.desc) + '</p>';
+    h += '<div class="card-actions">';
+    if (isPrompt) {
+      h += '<button type="button" class="btn-ics" data-copy-prompt="' + esc(t.id) + '">프롬프트 복사</button>';
+    } else {
+      h += '<a class="btn-ics" href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.action) + ' <span aria-hidden="true">→</span></a>';
+    }
+    h += '</div>';
+    if (isPrompt) {
+      h += '<details class="more"><summary>프롬프트 전문 보기</summary>';
+      h += '<p class="prompt-box" id="prompt-' + esc(t.id) + '">' + esc(t.prompt) + '</p>';
+      h += '</details>';
+    }
+    if (t.note) h += '<p class="tool-note">' + esc(t.note) + '</p>';
+    h += '</article>';
+    return h;
+  }
+
+  function renderTools() {
+    var wrap = $('aiWrap');
+    if (!wrap) return;
+    var tools = CAL.tools || [];
+    wrap.innerHTML = tools.map(toolCardHtml).join('');
+  }
+
+  function toolById(id) {
+    var tools = CAL.tools || [];
+    for (var i = 0; i < tools.length; i++) if (tools[i].id === id) return tools[i];
+    return null;
+  }
+
   /* ── Render: saved ─────────────────────────── */
   function renderSaved() {
     var list = sortedItems(ITEMS.filter(function (i) { return isSaved(i.id); }));
@@ -689,13 +762,14 @@ window.__CAL__ = {"id": "life", "name": "생활·세금 달력", "asOf": "2027-0
   /* ── Tabs ──────────────────────────────────── */
   function goTab(tab) {
     state.tab = tab;
-    ['home', 'cal', 'saved'].forEach(function (t) {
-      var map = { home: 'panel-home', cal: 'panel-cal', saved: 'panel-saved' };
+    ['home', 'cal', 'ai', 'saved'].forEach(function (t) {
+      var map = { home: 'panel-home', cal: 'panel-cal', ai: 'panel-ai', saved: 'panel-saved' };
       $(map[t]).hidden = (t !== tab);
       var btn = document.querySelector('.tab[data-tab="' + t + '"]');
       if (btn) btn.setAttribute('aria-selected', t === tab ? 'true' : 'false');
     });
     if (tab === 'cal') renderCalendar();
+    if (tab === 'ai') renderTools();
     if (tab === 'saved') renderSaved();
     if (typeof window.scrollTo === 'function') window.scrollTo(0, 0);
   }
@@ -748,6 +822,37 @@ window.__CAL__ = {"id": "life", "name": "생활·세금 달력", "asOf": "2027-0
     toast('캘린더 파일(.ics)을 내려받았어요');
   }
 
+  /* ── Clipboard (프롬프트 복사) ──────────────── */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
+    ta.style.width = '1px'; ta.style.height = '1px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, okMsg, onOk) {
+    function done() { toast(okMsg); if (onOk) onOk(); }
+    function fallback() {
+      if (legacyCopy(text)) { done(); return; }
+      toast('복사가 안 됐어요 · 프롬프트 전문을 길게 눌러 직접 복사해 주세요');
+    }
+    if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
   /* ── Toast ─────────────────────────────────── */
   var toastTimer = null;
   function toast(msg) {
@@ -760,8 +865,21 @@ window.__CAL__ = {"id": "life", "name": "생활·세금 달력", "asOf": "2027-0
 
   /* ── Events ────────────────────────────────── */
   document.addEventListener('click', function (e) {
-    var el = e.target.closest ? e.target.closest('[data-save],[data-ics],[data-cat],[data-goto],[data-day]') : null;
+    var el = e.target.closest ? e.target.closest('[data-save],[data-ics],[data-cat],[data-goto],[data-day],[data-copy-prompt]') : null;
     if (!el) return;
+    if (el.hasAttribute('data-copy-prompt')) {
+      var tid = el.getAttribute('data-copy-prompt');
+      var tool = toolById(tid);
+      if (tool) {
+        copyText(tool.prompt, '복사했어요! 쓰는 AI에 붙여넣으면 돼요', function () {
+          var label = el.textContent;
+          el.textContent = '복사했어요 ✓';
+          el.classList.add('is-copied');
+          setTimeout(function () { el.textContent = label; el.classList.remove('is-copied'); }, 1800);
+        });
+      }
+      return;
+    }
     if (el.hasAttribute('data-save')) {
       var id = el.getAttribute('data-save');
       var i = state.saved.indexOf(id);
@@ -845,6 +963,7 @@ window.__CAL__ = {"id": "life", "name": "생활·세금 달력", "asOf": "2027-0
   renderChips();
   renderSummary();
   renderHome();
+  renderTools();
   renderSaved();
 })();
 </script>
