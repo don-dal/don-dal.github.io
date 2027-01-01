@@ -6,108 +6,189 @@
   <meta name="naver-site-verification" content="1ef4ce2079fd35d07db13fecdde8351253b2902b" />
   <meta name="google-site-verification" content="6McIoehPv1OCUE8ws_-EFNCHKU06kmGzQzenGaw0t1c" />
   <meta name="robots" content="index, follow" />
-  <title>사장님달력 · 소상공인 지원금 달력 · 사장님 세무 일정</title>
-  <meta name="description" content="매일 3분, 놓치면 손해인 2027 소상공인 지원금 달력과 사장님 세무·4대보험 일정을 한눈에." />
-  <link rel="canonical" href="https://hiokk2026-cloud.github.io/sbiz-radar/" />
-  <meta http-equiv="refresh" content="0; url=https://hiokk2026-cloud.github.io/sbiz-radar/" />
+  <title>2027 돈·세금·지원금 달력 4종 · 사장님·직장인·생활·육아</title>
+  <meta name="description" content="2027년 꼭 챙겨야 할 돈·세금·지원금 달력 4종. 사장님달력(소상공인 지원금), 직장인·청년 돈달력(연말정산·청년지원), 생활·세금 달력(자동차세·재산세·건강검진), 신혼·육아 지원 달력(부모급여·육아휴직)." />
+  <link rel="canonical" href="https://hiokk2026-cloud.github.io/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="사장님달력 · 소상공인 지원금 달력 · 사장님 세무 일정" />
-  <meta property="og:description" content="매일 3분, 놓치면 손해인 2027 소상공인 지원금 달력과 사장님 세무·4대보험 일정을 한눈에." />
-  <meta property="og:url" content="https://hiokk2026-cloud.github.io/sbiz-radar/" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="2027 돈·세금·지원금 달력" />
+  <meta property="og:title" content="2027 돈·세금·지원금 달력 4종 · 사장님·직장인·생활·육아" />
+  <meta property="og:description" content="2027년 꼭 챙겨야 할 돈·세금·지원금 달력 4종. 필요한 달력 하나만 골라 홈 화면에 추가하세요." />
+  <meta property="og:url" content="https://hiokk2026-cloud.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="2027 돈·세금·지원금 달력 4종" />
+  <meta name="twitter:description" content="사장님·직장인·생활·육아 — 2027년 꼭 챙겨야 할 돈·세금·지원금 달력 4종." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="color-scheme" content="light" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="2027 달력 4종" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --charcoal: #1a1d21;
-      --muted: #6b7280;
-      --emerald: #10b981;
-      --emerald-dark: #059669;
+      --ink: #111827;
+      --ink-2: #374151;
+      --sub: #6b7280;
+      --muted: #9ca3af;
       --line: #e5e7eb;
-      --bg: #fafafa;
+      --line-2: #f3f4f6;
+      --bg: #ffffff;
+      --sans: 'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
     * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
+    html, body { margin: 0; padding: 0; }
     body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 24px;
       background: var(--bg);
-      color: var(--charcoal);
-      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, sans-serif;
-      line-height: 1.5;
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      letter-spacing: -0.01em;
       -webkit-font-smoothing: antialiased;
-    }
-    main {
-      width: 100%;
-      max-width: 420px;
-      padding: 40px 28px 36px;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      text-align: center;
-    }
-    .mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 52px;
-      height: 52px;
-      margin-bottom: 18px;
-      border-radius: 14px;
-      background: var(--emerald);
-      color: #fff;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    p {
-      margin: 0 0 24px;
-      font-size: 14px;
-      color: var(--muted);
+      -webkit-tap-highlight-color: transparent;
       word-break: keep-all;
     }
-    a.btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: var(--charcoal);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
+    a { color: inherit; }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 40px 0 8px; }
+    .mark {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 28px; padding: 0 11px; border-radius: 999px;
+      background: #111827; color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em;
     }
-    a.btn:hover, a.btn:focus-visible { background: #000; }
-    a.btn:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
-    .alt {
-      margin: 14px 0 0;
-      font-size: 12px;
-      color: var(--muted);
+    h1 {
+      font-size: 30px; font-weight: 900; line-height: 1.28; letter-spacing: -0.045em;
+      margin: 18px 0 10px; color: var(--ink);
     }
-    .alt a { color: var(--emerald-dark); text-decoration: underline; text-underline-offset: 2px; }
+    h1 .hl { color: #059669; }
+    .lead { margin: 0; font-size: 14px; color: var(--sub); line-height: 1.65; font-weight: 500; }
+    main { padding: 22px 0 8px; }
+    .cards { display: flex; flex-direction: column; gap: 10px; }
+    .cal {
+      display: grid; grid-template-columns: 44px 1fr 20px; align-items: center; gap: 13px;
+      padding: 16px 15px; border-radius: 18px; border: 1px solid var(--line);
+      background: #fff; text-decoration: none;
+      transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+    }
+    .cal:hover, .cal:focus-visible {
+      border-color: var(--c-line); box-shadow: 0 10px 26px -18px rgba(17, 24, 39, .35); transform: translateY(-1px);
+      outline: none;
+    }
+    .cal:focus-visible { box-shadow: 0 0 0 3px var(--c-soft); }
+    .cal-ico {
+      width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+      background: var(--c-soft); font-size: 21px; line-height: 1;
+    }
+    .cal-body { min-width: 0; }
+    .cal-top { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .cal-name { font-size: 16px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+    .cal-count {
+      display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 999px;
+      background: var(--c-soft); color: var(--c-dark); font-size: 10.5px; font-weight: 800; letter-spacing: 0; white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .cal-sum { display: block; margin-top: 3px; font-size: 12.5px; color: var(--sub); line-height: 1.5; font-weight: 500; }
+    .cal-arrow { font-size: 16px; color: var(--muted); text-align: right; line-height: 1; }
+    .cal:hover .cal-arrow { color: var(--c-dark); }
+    .tb { padding: 18px 0 0; }
+    .tb p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
+    .tb p strong { color: var(--sub); font-weight: 700; }
+    footer { padding: 26px 0 44px; }
+    .foot {
+      border-top: 1px solid var(--line-2); padding-top: 16px;
+      font-size: 11.5px; color: var(--muted); line-height: 1.75;
+    }
+    .foot b { color: var(--sub); font-weight: 700; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 10px; }
+    .foot-links a { color: var(--sub); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--line); }
+    .foot-links a:hover { color: var(--ink); }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "2027 돈·세금·지원금 달력 4종",
+    "url": "https://hiokk2026-cloud.github.io/",
+    "inLanguage": "ko-KR",
+    "description": "2027년 꼭 챙겨야 할 돈·세금·지원금 달력 4종 — 사장님달력, 직장인·청년 돈달력, 생활·세금 달력, 신혼·육아 지원 달력.",
+    "hasPart": [
+      { "@type": "WebApplication", "name": "사장님달력", "url": "https://hiokk2026-cloud.github.io/sbiz-radar/", "applicationCategory": "BusinessApplication", "operatingSystem": "웹 브라우저", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+      { "@type": "WebApplication", "name": "직장인·청년 돈달력", "url": "https://hiokk2026-cloud.github.io/work/", "applicationCategory": "FinanceApplication", "operatingSystem": "웹 브라우저", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+      { "@type": "WebApplication", "name": "생활·세금 달력", "url": "https://hiokk2026-cloud.github.io/life/", "applicationCategory": "LifestyleApplication", "operatingSystem": "웹 브라우저", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+      { "@type": "WebApplication", "name": "신혼·육아 지원 달력", "url": "https://hiokk2026-cloud.github.io/baby/", "applicationCategory": "ReferenceApplication", "operatingSystem": "웹 브라우저", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } }
+    ]
+  }
+  </script>
+  <!-- GoatCounter visitor analytics -->
+  <script data-goatcounter="https://hiokk.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
-  <main>
-    <div class="mark" aria-hidden="true">달</div>
-    <h1>사장님달력</h1>
-    <p>소상공인 지원금과 세무·4대보험 일정을 한눈에 보는 달력입니다.<br />잠시 후 사장님달력으로 이동합니다.</p>
-    <a class="btn" href="https://hiokk2026-cloud.github.io/sbiz-radar/">사장님달력으로 이동 →</a>
-    <p class="alt">자동으로 이동하지 않으면 <a href="https://hiokk2026-cloud.github.io/sbiz-radar/">여기를 눌러 주세요</a>.</p>
-  </main>
-  <script>
-    setTimeout(function () {
-      location.replace('https://hiokk2026-cloud.github.io/sbiz-radar/');
-    }, 100);
-  </script>
+  <div class="wrap">
+    <header>
+      <span class="mark">2027 · FAMILY CALENDARS</span>
+      <h1>2027 꼭 챙겨야 할<br /><span class="hl">돈·세금·지원금</span> 달력</h1>
+      <p class="lead">사장님·직장인·생활·육아 — 네 개의 미니멀 달력 중<br />내게 필요한 달력 하나만 골라 홈 화면에 추가하세요.</p>
+    </header>
+
+    <main>
+      <div class="cards">
+        <a class="cal" href="https://hiokk2026-cloud.github.io/sbiz-radar/" style="--c-soft:#E8F7F1;--c-dark:#047857;--c-line:#C6EBDD">
+          <span class="cal-ico" aria-hidden="true">🏪</span>
+          <span class="cal-body">
+            <span class="cal-top"><span class="cal-name">사장님달력</span><span class="cal-count">8건</span></span>
+            <span class="cal-sum">소상공인 지원금 · 세무 · 4대보험 일정</span>
+          </span>
+          <span class="cal-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="cal" href="https://hiokk2026-cloud.github.io/work/" style="--c-soft:#EAF1FF;--c-dark:#1D4ED8;--c-line:#C9DAFB">
+          <span class="cal-ico" aria-hidden="true">💼</span>
+          <span class="cal-body">
+            <span class="cal-top"><span class="cal-name">직장인·청년 돈달력</span><span class="cal-count">8건</span></span>
+            <span class="cal-sum">연말정산 · 청년 지원금 · 교통비 환급</span>
+          </span>
+          <span class="cal-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="cal" href="https://hiokk2026-cloud.github.io/life/" style="--c-soft:#FEF3E2;--c-dark:#B45309;--c-line:#F6DCB4">
+          <span class="cal-ico" aria-hidden="true">🧾</span>
+          <span class="cal-body">
+            <span class="cal-top"><span class="cal-name">생활·세금 달력</span><span class="cal-count">8건</span></span>
+            <span class="cal-sum">자동차세 · 재산세 · 건강검진 · 종합소득세</span>
+          </span>
+          <span class="cal-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="cal" href="https://hiokk2026-cloud.github.io/baby/" style="--c-soft:#FFE9EE;--c-dark:#BE123C;--c-line:#FBCBD7">
+          <span class="cal-ico" aria-hidden="true">👶</span>
+          <span class="cal-body">
+            <span class="cal-top"><span class="cal-name">신혼·육아 지원 달력</span><span class="cal-count">8건</span></span>
+            <span class="cal-sum">부모급여 · 첫만남이용권 · 육아휴직 · 주거 지원</span>
+          </span>
+          <span class="cal-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="tb">
+        <p><strong>매일 오전 8시 업데이트</strong> · 2027.01.01 기준 · 모든 달력 무료, 앱 설치 없이 브라우저로 바로 열려요.</p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="foot">
+        <p><b>개인정보를 수집하지 않아요.</b> 방문 통계는 개인을 식별하지 않는 GoatCounter로 페이지만 집계합니다. 광고·회원가입·앱 설치 없음.</p>
+        <p style="margin-top:8px">정부·공공기관과 무관한 개인 큐레이션입니다. 금액·기간·자격은 바뀔 수 있으니 신청 전 공식 원문을 꼭 확인하세요.</p>
+        <div class="foot-links">
+          <a href="https://hiokk2026-cloud.github.io/sbiz-radar/">사장님달력</a>
+          <a href="https://hiokk2026-cloud.github.io/work/">직장인·청년 돈달력</a>
+          <a href="https://hiokk2026-cloud.github.io/life/">생활·세금 달력</a>
+          <a href="https://hiokk2026-cloud.github.io/baby/">신혼·육아 지원 달력</a>
+          <a href="https://hiokk2026-cloud.github.io/sitemap.xml">사이트맵</a>
+        </div>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>

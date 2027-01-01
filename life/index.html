@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>생활·세금 달력 · 2027 자동차세 연납·재산세·종합소득세·건강검진 일정</title>
+<meta name="description" content="2027년 전 국민 생활·세금 달력. 자동차세 1월 연납(1.16~2.1, 약 4.58% 절감), 2027 국가건강검진(홀수년도 출생자), 종합소득세·개인지방소득세 신고(5월), 에너지바우처 사용 마감(5.31), 재산세(7월·9월), 주민세(8월) 일정을 D-Day로 정리했습니다.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hiokk2026-cloud.github.io/life/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="생활·세금 달력">
+<meta property="og:title" content="생활·세금 달력 · 2027 자동차세 연납·재산세·종합소득세·건강검진 일정">
+<meta property="og:description" content="2027년 전 국민 생활·세금 달력. 자동차세 1월 연납(1.16~2.1, 약 4.58% 절감), 2027 국가건강검진(홀수년도 출생자), 종합소득세·개인지방소득세 신고(5월), 에너지바우처 사용 마감(5.31), 재산세(7월·9월), 주민세(8월) 일정을 D-Day로 정리했습니다.">
+<meta property="og:url" content="https://hiokk2026-cloud.github.io/life/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="생활·세금 달력 · 2027 자동차세 연납·재산세·종합소득세·건강검진 일정">
+<meta name="twitter:description" content="2027년 전 국민 생활·세금 달력. 자동차세 1월 연납(1.16~2.1, 약 4.58% 절감), 2027 국가건강검진(홀수년도 출생자), 종합소득세·개인지방소득세 신고(5월), 에너지바우처 사용 마감(5.31), 재산세(7월·9월), 주민세(8월) 일정을 D-Day로 정리했습니다.">
+<meta name="theme-color" content="#F5F6F8">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="생활·세금 달력">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F6F8;
+    --paper:#FFFFFF;
+    --ink:#191F28;
+    --ink-2:#4E5968;
+    --sub:#6B7684;
+    --muted:#8B95A1;
+    --line:#EAECEF;
+    --line-2:#F2F4F6;
+    --fill:#F2F4F6;
+    --accent:#D97706;
+    --accent-dark:#B45309;
+    --accent-deep:#92400E;
+    --accent-soft:#FEF3E2;
+    --accent-tint:#FFFAF2;
+    --accent-line:#F6DCB4;
+    --rose:#E11D48;
+    --rose-soft:#FFF1F2;
+    --rose-line:#FECDD6;
+    --amber:#B45309;
+    --amber-soft:#FFF7E6;
+    --amber-line:#F5D9A8;
+    --green:#047857;
+    --green-soft:#E8F7F1;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(25,31,40,.04);
+    --sans:'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:#E9EBEF;color:var(--ink);
+    font-family:var(--sans);font-size:15px;line-height:1.6;letter-spacing:-.01em;
+    word-break:keep-all;overflow-wrap:anywhere;
+    -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  }
+  a{color:inherit}
+  button{font-family:inherit}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+  /* ── App frame ─────────────────────────────── */
+  .app{position:relative;max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg)}
+  @media (min-width:520px){
+    .app{margin-top:24px;min-height:calc(100vh - 24px);box-shadow:0 0 0 1px #E1E4E9,0 24px 60px -30px rgba(25,31,40,.22);border-radius:22px;overflow:hidden}
+  }
+
+  /* ── Family switcher ───────────────────────── */
+  .fam{display:flex;gap:6px;padding:12px 16px 0}
+  .fam-pill{
+    flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;
+    height:32px;padding:0 4px;border-radius:999px;border:1px solid var(--line);
+    background:var(--paper);color:var(--sub);font-size:12px;font-weight:700;letter-spacing:-.02em;
+    text-decoration:none;white-space:nowrap;line-height:1;
+  }
+  .fam-pill:hover{border-color:var(--accent-line);color:var(--accent-dark)}
+  .fam-pill.is-active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800}
+
+  main{padding-bottom:8px}
+  .panel{padding:0 16px}
+
+  /* ── Header ────────────────────────────────── */
+  .home-head{padding:18px 2px 0}
+  .head-top{display:flex;align-items:center;gap:8px}
+  .logo{
+    width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border-radius:9px;
+    background:var(--accent);font-size:15px;line-height:1;
+  }
+  .brand{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .wordmark{font-size:14.5px;font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--ink)}
+  .wordmark-alias{font-size:10.5px;font-weight:500;letter-spacing:-.01em;line-height:1.25;color:var(--muted);white-space:nowrap}
+  .issue-pill{
+    margin-left:auto;font-size:11.5px;font-weight:700;color:var(--sub);
+    background:var(--paper);border:1px solid var(--line);padding:4px 10px;border-radius:999px;
+    white-space:nowrap;line-height:1.3;font-variant-numeric:tabular-nums;
+  }
+  .headline{font-size:25px;font-weight:900;line-height:1.3;letter-spacing:-.045em;margin:16px 0 8px;color:var(--ink)}
+  .headline .hl{color:var(--accent)}
+  .subtitle{font-size:13.5px;color:var(--sub);margin:0;font-weight:500;line-height:1.55}
+  .head-fresh{font-size:11px;color:var(--muted);margin:7px 0 0;font-weight:500;line-height:1.5}
+
+  /* ── Summary ───────────────────────────────── */
+  .summary{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .sum-main{margin:0;font-size:13px;font-weight:700;color:var(--ink);line-height:1.5;letter-spacing:-.02em}
+  .sum-main b{color:var(--accent-dark)}
+  .sum-sub{margin:5px 0 0;font-size:12px;color:var(--sub);line-height:1.55}
+  .sum-sub b{color:var(--ink-2);font-weight:700}
+
+  /* ── Chips ─────────────────────────────────── */
+  .chips{
+    position:sticky;top:0;z-index:20;margin:10px -16px 0;padding:10px 16px;
+    background:rgba(245,246,248,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    border:1px solid var(--line);background:var(--paper);color:var(--sub);
+    font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;min-height:36px;
+    cursor:pointer;white-space:nowrap;letter-spacing:-.02em;line-height:1.2;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .chip .n{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800}
+  .chip[aria-pressed="true"] .n{color:rgba(255,255,255,.82)}
+
+  /* ── Cards ─────────────────────────────────── */
+  .cards{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px 15px 14px;box-shadow:var(--shadow);scroll-margin-top:70px}
+  .card.is-closed{opacity:.66}
+  .card.flash{border-color:var(--accent-line);box-shadow:0 0 0 3px rgba(37,99,235,.10)}
+  .card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;min-height:28px}
+  .badge{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:7px;font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .badge.dday{background:var(--fill);color:var(--ink-2)}
+  .badge.dday.tone-urgent{background:var(--rose-soft);color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose-line)}
+  .badge.dday.tone-active{background:var(--accent-soft);color:var(--accent-dark)}
+  .badge.dday.tone-today{background:var(--accent);color:#fff}
+  .badge.dday.tone-tbd{background:var(--amber-soft);color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber-line)}
+  .badge.dday.tone-done{background:var(--fill);color:var(--muted)}
+  .badge.loan{background:var(--rose-soft);color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose-line)}
+  .badge.cat{background:var(--paper);color:var(--sub);box-shadow:inset 0 0 0 1px var(--line)}
+  .star{
+    margin-left:auto;width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:1px solid var(--line);
+    background:var(--paper);color:#C3C9D1;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;
+  }
+  .star.is-on{color:#F59E0B;border-color:#F6D48B;background:#FFFBEB}
+  .card-title{font-size:16.5px;font-weight:800;line-height:1.42;letter-spacing:-.03em;margin:0 0 4px;color:var(--ink)}
+  .card-line{font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.55;margin:0;letter-spacing:-.02em}
+  .card-period{font-size:12px;color:var(--sub);margin:7px 0 0;line-height:1.55;font-weight:500}
+  .card-period span{display:inline-block;font-size:10.5px;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px;letter-spacing:0}
+
+  details.more{margin-top:12px;border-top:1px solid var(--line-2);padding-top:10px}
+  details.more > summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+    font-size:12.5px;font-weight:800;color:var(--accent-dark);letter-spacing:-.02em;min-height:28px;
+  }
+  details.more > summary::-webkit-details-marker{display:none}
+  details.more > summary::after{content:"";width:7px;height:7px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);margin-right:3px;transition:transform .15s ease}
+  details.more[open] > summary::after{transform:rotate(-135deg)}
+  .facts{display:grid;gap:8px;margin:10px 0 0}
+  .fact{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:start}
+  .fact dt{font-size:11.5px;font-weight:800;color:var(--muted);line-height:1.6;letter-spacing:-.01em}
+  .fact dd{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.62;letter-spacing:-.015em}
+  .fact dd a{color:var(--accent-dark);text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}
+  .meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:11px 0 0;font-size:11px;color:var(--muted);font-weight:500}
+  .cm{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-size:10.5px;font-weight:800;letter-spacing:-.01em}
+  .cm.auto{background:var(--green-soft);color:var(--green)}
+  .cm.manual{background:var(--amber-soft);color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber-line)}
+  .note{margin:8px 0 0;background:var(--fill);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--ink-2);line-height:1.65;letter-spacing:-.015em}
+  .note.manual{border-left:3px solid #F59E0B;background:var(--amber-soft)}
+  .card-actions{display:flex;gap:8px;margin-top:12px}
+  .btn-ics,.btn-ghost{
+    flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;height:40px;border-radius:12px;
+    font-size:12.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;cursor:pointer;white-space:nowrap;
+  }
+  .btn-ics{border:0;background:var(--accent);color:#fff}
+  .btn-ics:hover{background:var(--accent-dark)}
+  .btn-ghost{border:1px solid var(--line);background:var(--paper);color:var(--ink-2);flex:0 0 auto;padding:0 14px}
+  .btn-ghost:hover{border-color:var(--accent-line);color:var(--accent-dark)}
+
+  /* ── Calendar tab ──────────────────────────── */
+  .page-head{padding:24px 2px 2px}
+  .page-kicker{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.08em;margin:0}
+  .page-head h1{font-size:24px;font-weight:800;letter-spacing:-.04em;margin:4px 0 6px;line-height:1.3}
+  .page-head .desc{font-size:13px;color:var(--sub);margin:0;line-height:1.62}
+  .month{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 12px 12px}
+  .month-head{display:flex;flex-direction:column;gap:8px;padding:0 4px 8px}
+  .month-nav{display:flex;align-items:center;gap:6px}
+  .mnav{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+  .mnav:hover{border-color:var(--accent-line);color:var(--accent-dark)}
+  .month-nav h2{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:0 4px;min-width:96px;text-align:center;font-variant-numeric:tabular-nums}
+  .mnav-jump{margin-left:auto;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--sub);font-size:11.5px;font-weight:700;cursor:pointer}
+  .mnav-jump:hover{border-color:var(--accent-line);color:var(--accent-dark)}
+  .legend{display:flex;gap:12px;font-size:11px;color:var(--muted);font-weight:500}
+  .legend span{display:inline-flex;align-items:center;gap:4px}
+  .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .dot.due{background:var(--rose)}
+  .weekdays{display:grid;grid-template-columns:repeat(7,1fr);padding:6px 0 4px;border-top:1px solid var(--line-2)}
+  .weekdays span{text-align:center;font-size:11px;font-weight:700;color:var(--muted)}
+  .weekdays span:first-child{color:#E5607E}
+  .weekdays span:last-child{color:#5B8DEF}
+  .month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+  .day{position:relative;height:46px;border:0;background:none;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:5px 0 0;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .day .num{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:12.5px;font-weight:600;line-height:1}
+  .day.is-sun .num{color:#E5607E}
+  .day.is-sat .num{color:#5B8DEF}
+  .day:hover{background:var(--line-2)}
+  .day.is-today .num{background:var(--accent);color:#fff;font-weight:800}
+  .day.is-sel{box-shadow:inset 0 0 0 1.5px var(--accent-line);background:var(--accent-tint)}
+  .day .dots{display:flex;gap:3px;margin-top:3px;height:5px}
+  .day .dots i{display:block;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .day .dots i.due{background:var(--rose)}
+  .day.blank{cursor:default}
+  .day.blank:hover{background:none}
+  .agenda{margin-top:18px}
+  .agenda h3{font-size:13px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink);padding:0 2px}
+  .agenda h3 small{font-size:11px;font-weight:600;color:var(--muted);margin-left:6px}
+  .ag-list{display:flex;flex-direction:column;gap:6px}
+  .ag-item{width:100%;display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;color:inherit}
+  .ag-item:hover{border-color:var(--accent-line)}
+  .ag-date{font-size:11.5px;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:8px;height:26px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+  .ag-date.tbd{color:var(--amber);background:var(--amber-soft)}
+  .ag-body{min-width:0}
+  .ag-body b{display:block;font-size:13px;font-weight:700;line-height:1.42;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ag-body em{display:block;font-style:normal;font-size:11px;color:var(--muted);line-height:1.45;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ag-sep{font-size:11px;font-weight:700;color:var(--muted);margin:12px 2px 2px}
+  .ag-empty{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:16px;font-size:12.5px;color:var(--sub);text-align:center}
+
+  /* ── Saved tab ─────────────────────────────── */
+  .saved-empty{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px 20px;text-align:center}
+  .empty-ico{font-size:26px;color:#C3C9D1;line-height:1}
+  .saved-empty h2{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:10px 0 6px}
+  .saved-empty p{font-size:13px;color:var(--sub);margin:0 auto;line-height:1.68;max-width:290px}
+  .btn-primary{margin-top:18px;border:0;background:var(--accent);color:#fff;border-radius:12px;height:42px;padding:0 20px;font-size:13px;font-weight:800;cursor:pointer}
+  .btn-primary:hover{background:var(--accent-dark)}
+  #savedList{margin-top:16px}
+
+  /* ── Footer ────────────────────────────────── */
+  .site-footer{padding:22px 16px 104px}
+  .foot-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .foot-strong{font-size:12px;font-weight:800;color:var(--ink);margin:0}
+  .foot-note{font-size:11.5px;color:var(--sub);line-height:1.72;margin:8px 0 0}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
+  .foot-links a{display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:11.5px;font-weight:700;color:var(--sub);text-decoration:none}
+  .foot-links a:hover{border-color:var(--accent-line);color:var(--accent-dark)}
+  .foot-sign{margin:14px 0 0;font-size:11px;color:var(--muted);line-height:1.6;text-align:center}
+
+  /* ── Tab bar ───────────────────────────────── */
+  .tabbar{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:30;width:100%;max-width:480px;
+    display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.97);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);
+    padding:4px 6px calc(4px + env(safe-area-inset-bottom));
+  }
+  @media (min-width:520px){
+    .tabbar{bottom:14px;width:calc(100% - 28px);max-width:440px;border:1px solid var(--line);border-radius:24px;padding:4px 6px;box-shadow:0 16px 36px -18px rgba(25,31,40,.28)}
+  }
+  .tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:58px;border:0;background:none;color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;border-radius:14px;letter-spacing:-.01em;padding:6px 0;transition:color .15s ease}
+  .tab-ico{position:relative;display:grid;place-items:center;width:44px;height:26px}
+  .tab-ico svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tab[aria-selected="true"]{color:var(--ink);font-weight:800}
+  .tab[aria-selected="true"] .tab-ico{color:var(--accent)}
+  .tab-badge{position:absolute;top:-4px;right:1px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--accent);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;line-height:1;letter-spacing:0}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,10px);
+    width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;
+    font-size:13px;font-weight:600;line-height:1.45;text-align:center;box-shadow:0 14px 34px rgba(25,31,40,.22);
+    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (min-width:520px){.toast{bottom:104px}}
+  @media (max-width:360px){
+    .headline{font-size:23px}
+    .card{padding:14px 13px 12px}
+    .fact{grid-template-columns:54px 1fr;gap:7px}
+    .card-title{font-size:15.5px}
+    .fam-pill{font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "생활·세금 달력",
+  "url": "https://hiokk2026-cloud.github.io/life/",
+  "description": "2027년 전 국민 생활·세금 달력. 자동차세 1월 연납(1.16~2.1, 약 4.58% 절감), 2027 국가건강검진(홀수년도 출생자), 종합소득세·개인지방소득세 신고(5월), 에너지바우처 사용 마감(5.31), 재산세(7월·9월), 주민세(8월) 일정을 D-Day로 정리했습니다.",
+  "inLanguage": "ko-KR",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "웹 브라우저 (모바일)",
+  "browserRequirements": "JavaScript 필요",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+<!-- GoatCounter visitor analytics -->
+<script data-goatcounter="https://hiokk.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+
+  <nav class="fam" aria-label="달력 가족 바로가기">
+    <a class="fam-pill" href="https://hiokk2026-cloud.github.io/sbiz-radar/">사장님</a>
+    <a class="fam-pill" href="https://hiokk2026-cloud.github.io/work/">직장인·청년</a>
+    <a class="fam-pill is-active" href="https://hiokk2026-cloud.github.io/life/" aria-current="page">생활·세금</a>
+    <a class="fam-pill" href="https://hiokk2026-cloud.github.io/baby/">신혼·육아</a>
+  </nav>
+
+  <main id="main">
+
+    <!-- ══════════ HOME ══════════ -->
+    <section class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+      <header class="home-head">
+        <div class="head-top">
+          <span class="logo" aria-hidden="true">🧾</span>
+          <span class="brand">
+            <span class="wordmark">생활·세금 달력</span>
+            <span class="wordmark-alias">자동차세 · 재산세 · 건강검진</span>
+          </span>
+          <span class="issue-pill" id="itemCount">8건</span>
+        </div>
+        <h1 class="headline">2027년, 내기 전에<br><span class="hl">꼭 챙길</span> 세금·생활</h1>
+        <p class="subtitle">자동차세 연납부터 연말 세금까지, 놓치면 아까운 생활 일정을 모았어요</p>
+        <p class="head-fresh" id="headFresh">자동 확인 7건 / 수동 확인 1건 · 마지막 확인 2027.01.01</p>
+      </header>
+
+      <section class="summary" aria-label="오늘 기준 요약">
+        <p class="sum-main" id="sumMain"></p>
+        <p class="sum-sub" id="sumSub"></p>
+      </section>
+
+      <div class="chips" id="chips" role="group" aria-label="분류 필터"></div>
+      <div class="cards" id="cardList"></div>
+    </section>
+
+    <!-- ══════════ CALENDAR ══════════ -->
+    <section class="panel" id="panel-cal" role="tabpanel" aria-labelledby="tab-cal" hidden>
+      <header class="page-head">
+        <p class="page-kicker">CALENDAR · 2027</p>
+        <h1>캘린더</h1>
+        <p class="desc">점이 있는 날이 챙길 일정이에요. ‹ › 로 달을 넘기고 일정을 누르면 자세히 열려요.</p>
+      </header>
+
+      <div class="month" aria-label="월간 달력">
+        <div class="month-head">
+          <div class="month-nav">
+            <button type="button" class="mnav" id="calPrev" aria-label="이전 달"><span aria-hidden="true">‹</span></button>
+            <h2 id="calMonthTitle" aria-live="polite">2027년 1월</h2>
+            <button type="button" class="mnav" id="calNext" aria-label="다음 달"><span aria-hidden="true">›</span></button>
+            <button type="button" class="mnav-jump" id="calTodayBtn" aria-label="이번 달(오늘)로 돌아가기">오늘</button>
+          </div>
+          <div class="legend" aria-hidden="true"><span><i class="dot start"></i>시작·시행·기간</span><span><i class="dot due"></i>마감</span></div>
+        </div>
+        <div class="weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div class="month-grid" id="monthGrid"></div>
+      </div>
+
+      <div class="agenda">
+        <h3 id="agendaTitle">이 달의 일정</h3>
+        <div class="ag-list" id="agendaList"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ SAVED ══════════ -->
+    <section class="panel" id="panel-saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
+      <header class="page-head">
+        <p class="page-kicker">SAVED</p>
+        <h1>저장함</h1>
+        <p class="desc">별을 누른 일정이 여기에 모여요. 저장한 목록은 이 브라우저에만 남아요.</p>
+      </header>
+      <div class="saved-empty" id="savedEmpty">
+        <div class="empty-ico" aria-hidden="true">☆</div>
+        <h2>아직 저장한 일정이 없어요</h2>
+        <p>홈 카드 오른쪽 위 <b>☆</b> 를 누르면 여기에 모여요.</p>
+        <button type="button" class="btn-primary" id="goHomeBtn">홈에서 일정 보기</button>
+      </div>
+      <div class="cards" id="savedList" hidden></div>
+    </section>
+  </main>
+
+  <!-- ══════════ Footer ══════════ -->
+  <footer class="site-footer">
+    <div class="foot-card">
+      <p class="foot-strong">2027.01.01 기준 · 공식 원문 링크 확인 권장</p>
+      <p class="foot-note">이 달력은 정부·공공기관과 무관한 개인 정리 자료입니다. 금액·기간·자격은 바뀔 수 있으니 신청 전 공식 원문을 꼭 확인하세요. <b>수동 확인 필요</b> 로 표시된 항목은 공고·법령이 아직 확정되지 않아 예정 일정으로 정리한 것입니다.</p>
+      <nav class="foot-links" aria-label="다른 달력">
+        <a href="https://hiokk2026-cloud.github.io/sbiz-radar/">🏪 사장님달력</a>
+        <a href="https://hiokk2026-cloud.github.io/work/">💼 직장인·청년달력</a>
+        <a href="https://hiokk2026-cloud.github.io/baby/">👶 신혼·육아달력</a>
+      </nav>
+      <p class="foot-sign">생활·세금 달력 · 2027.01.01 · 방문 통계는 개인을 식별하지 않는 GoatCounter만 사용합니다</p>
+    </div>
+  </footer>
+
+  <!-- ══════════ Bottom tab bar ══════════ -->
+  <nav class="tabbar" role="tablist" aria-label="주요 메뉴">
+    <button type="button" class="tab" role="tab" id="tab-home" data-tab="home" aria-controls="panel-home" aria-selected="true">
+      <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.8 20v-5.5h4.4V20"/></svg></span>
+      <span>홈</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-cal" data-tab="cal" aria-controls="panel-cal" aria-selected="false">
+      <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/></svg></span>
+      <span>캘린더</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-saved" data-tab="saved" aria-controls="panel-saved" aria-selected="false">
+      <span class="tab-ico">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11a1 1 0 0 1 1 1v16l-6.5-4.2L5.5 21V5a1 1 0 0 1 1-1z"/></svg>
+        <span class="tab-badge" id="savedBadge" hidden>0</span>
+      </span>
+      <span>저장함</span>
+    </button>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+window.__CAL__ = {"id": "life", "name": "생활·세금 달력", "asOf": "2027-01-01", "categories": ["세금", "자동차", "건강", "복지"], "items": [{"id": "car-tax-jan", "cat": "자동차", "title": "2027년 자동차세 1월 연납 (연세액 약 4.58% 절약)", "line": "한 번에 내면 연세액의 약 4.58% 절감 · 1.31이 일요일이라 2.1(월)까지", "kind": "period", "start": "2027-01-16", "end": "2027-02-01", "period": "2027.1.16(토)~2.1(월) · 위택스(서울 제외)·서울 이택스 신청·납부", "target": "2027년 자동차세 과세대상 차량 소유자 (본인 명의 차량만 온라인 신청, 가족 명의는 구청 세무과, 연세액 10만원 이하 차량은 1·3월만)", "how": "위택스 → 신청 → 연세액납부 → 자동차세 / 서울 등록 차량은 이택스·STAX. 자동이체는 안 되므로 기한 안에 직접 결제", "url": "https://www.wetax.go.kr", "urlLabel": "위택스 (wetax.go.kr)", "checkMode": "auto", "statusNote": "지방세법 시행령 제125조 이율 연 5%를 2.1~12.31(334일)에 적용해 약 4.58%(지방교육세 포함 시 함께 감소). 실제 공제액과 마감 기간은 1월 중 위택스 공지와 고지서를 기준으로 하세요."}, {"id": "health-checkup-2027", "cat": "건강", "title": "2027년 국가건강검진 — 홀수년도 출생자", "line": "출생연도 끝자리 1·3·5·7·9인 20세 이상 · 2027.12.31까지", "kind": "period", "start": "2027-01-01", "end": "2027-12-31", "period": "2027.1.1~12.31 (기간 연장 없음) · 직장 비사무직은 출생연도와 무관하게 매년", "target": "홀수년도 출생자(사무직 직장가입자·지역 세대주·20세 이상 세대원·피부양자). 비사무직 직장가입자는 매년, 2026년 미수검 짝수년생은 1월부터 공단 추가신청 가능", "how": "국민건강보험공단 누리집·The건강보험 앱 → 건강모아 → 나의 건강 → 검진대상 조회 후 검진기관 예약·방문 (신분증 지참)", "url": "https://www.nhis.or.kr/nhis/policy/wbhada19700m01.do", "urlLabel": "국민건강보험공단 일반건강검진 안내", "checkMode": "auto", "statusNote": "국민건강보험공단 2027년 국가건강검진 안내 기준. 1977년생은 50세로 대장암, 1987년생은 40세로 위암·유방암(여성), 2007년생 여성은 자궁경부암 검진 대상에 새로 들어갑니다."}, {"id": "income-tax-2026", "cat": "세금", "title": "2026년 귀속 종합소득세 확정신고·납부", "line": "5.1~5.31 신고·납부 · 성실신고확인 대상은 6.30까지, 개인지방소득세도 같은 기한", "kind": "period", "start": "2027-05-01", "end": "2027-05-31", "period": "2027.5.1(토)~5.31(월) · 성실신고확인 대상 5.1~6.30(수) · 1천만원 초과 시 8월까지 분납", "target": "2026년 사업·임대·프리랜서 등 종합소득이 있는 거주자 (근로소득만 있고 연말정산을 마친 사람은 제외)", "how": "홈택스 신고·납부 (모두채움 안내문을 받았다면 내용 확인 후 신고) · 분납은 8.2(월)까지", "url": "https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=05&taxYear=2027", "urlLabel": "국세청 2027년 5월 세무일정", "checkMode": "auto", "statusNote": "국세청 2027년 세무일정·소득세법 제70조 기준. 작년 연말정산에서 빠뜨린 공제는 경정청구로 법정 신고기한 후 5년 이내 돌려받을 수 있습니다."}, {"id": "local-income-tax-2026", "cat": "세금", "title": "2026년 귀속 개인지방소득세 확정신고·납부", "line": "종합소득세와 같은 5.1~5.31 · 위택스에서 신고·납부", "kind": "period", "start": "2027-05-01", "end": "2027-05-31", "period": "2027.5.1~5.31 · 종합소득세 신고기한과 동일", "target": "2026년 종합소득이 있는 개인 (종합소득세 신고 대상자)", "how": "위택스 또는 주소지 시·군·구 · 종합소득세를 신고하면 지방소득세 신고서가 자동으로 만들어지는 경우가 많아요", "url": "https://www.wetax.go.kr", "urlLabel": "위택스 (wetax.go.kr)", "checkMode": "auto", "statusNote": "지방세법 제95조·2027년 지방세 납부 일정 기준. 성실신고확인 대상은 6.30까지입니다."}, {"id": "energy-voucher", "cat": "복지", "title": "2026년도 에너지바우처 동절기 사용 마감 (2027.5.31)", "line": "난방비 바우처 잔액은 2027.5.31까지 사용 · 2027년도 신청은 아직 공고 전", "kind": "deadline", "start": "2027-05-31", "end": null, "period": "동절기 사용 2026.10.1~2027.5.31 (국민행복카드 10.3~) · 2027년도 사업 신청·금액 미공고", "target": "기초생활수급 가구 중 노인·영유아·장애인·임산부·질환자·한부모·소년소녀가장·다자녀 등 기후민감계층", "how": "이미 받은 바우처는 5.31까지 사용(요금차감은 기간 내 발행 고지서만) · 2027년도 신청은 예년 6월 중순, 행정복지센터·복지로", "url": "https://www.energyv.or.kr/info/apl_info.do", "urlLabel": "에너지바우처 공식 안내 (energyv.or.kr)", "checkMode": "manual", "statusNote": "2026년도 사업 사용기한은 공식 안내로 확정. 2027년도 에너지바우처 신청기간·지원금액은 2027.1.1 기준 미공고입니다(예년 6월 중순 시작, 2027년 예산 4,951억원 확보)."}, {"id": "property-tax-july", "cat": "세금", "title": "재산세 7월분 (주택 1/2 · 건축물 · 선박 · 항공기)", "line": "7.16~8.2 납부 · 7.31이 토요일이라 8.2(월)까지", "kind": "period", "start": "2027-07-16", "end": "2027-08-02", "period": "2027.7.16(금)~8.2(월) (법정기한 7.31 토요일 → 8.2로 보정)", "target": "과세기준일 6.1 현재 주택·건축물·선박·항공기 소유자 (주택은 세액의 1/2, 20만원 이하는 7월 일괄 부과 가능)", "how": "위택스·스마트위택스 또는 고지서 가상계좌·전자납부번호 · 250만원 초과 시 분납 신청", "url": "https://www.wetax.go.kr", "urlLabel": "위택스 (wetax.go.kr)", "checkMode": "auto", "statusNote": "지방세법 제115조·지방세기본법 제24조 기준. 고지서에 적힌 납부기한이 최종 기준입니다."}, {"id": "resident-tax", "cat": "세금", "title": "주민세 개인분 (8월) · 사업소분 (8월)", "line": "개인분 8.16~8.31 · 사업소분 8.1~8.31", "kind": "period", "start": "2027-08-16", "end": "2027-08-31", "period": "개인분 2027.8.16(월)~8.31(화) · 사업소분 2027.8.1~8.31", "target": "과세기준일 7.1 현재 해당 지자체에 주소를 둔 개인(개인분), 사업소를 둔 개인·법인(사업소분)", "how": "위택스·스마트위택스 또는 고지서 납부 (사업소분은 신고납부 또는 고지 방식)", "url": "https://www.wetax.go.kr", "urlLabel": "위택스 (wetax.go.kr)", "checkMode": "auto", "statusNote": "지방세법 제79조·2027년 지방세 납부 일정 기준. 2027년 지방세 개편안에 따라 사업소분 징수 방식이 바뀔 수 있어 고지서를 확인하세요."}, {"id": "property-tax-sept", "cat": "세금", "title": "재산세 9월분 (토지 · 주택 나머지 1/2)", "line": "9.16~9.30 납부 · 토지분과 주택분 나머지 절반", "kind": "period", "start": "2027-09-16", "end": "2027-09-30", "period": "2027.9.16(목)~9.30(목)", "target": "과세기준일 6.1 현재 토지 소유자, 주택 소유자(7월에 1/2을 낸 나머지)", "how": "위택스·스마트위택스 또는 고지서 납부 · 250만원 초과 시 분납 신청", "url": "https://www.wetax.go.kr", "urlLabel": "위택스 (wetax.go.kr)", "checkMode": "auto", "statusNote": "지방세법 제115조 기준. 고지서에 적힌 납부기한이 최종 기준입니다."}]};
+</script>
+<script>
+(function () {
+  'use strict';
+  var CAL = window.__CAL__;
+  var ITEMS = CAL.items;
+  var DAY = 86400000;
+  var AS_OF = CAL.asOf; // '2027-01-01'
+  var STORE_KEY = 'cal.' + CAL.id + '.saved.v1';
+  var state = { tab: 'home', filter: '전체', saved: loadSaved(), cvY: 0, cvM: 0, selDay: null };
+
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function kstNow() { return new Date(Date.now() + 9 * 3600000); }
+  function todayUTC() { var k = kstNow(); return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()); }
+  function toNum(s) { var p = String(s).split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+  function fromNum(n) { var d = new Date(n); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+  function fmtDot(s) { var p = String(s).split('-'); return (+p[1]) + '.' + (+p[2]); }
+  function fmtFull(s) { var p = String(s).split('-'); return p[0] + '.' + pad(+p[1]) + '.' + pad(+p[2]); }
+  function weekdayOf(s) { return ['일', '월', '화', '수', '목', '금', '토'][new Date(toNum(s)).getUTCDay()]; }
+  function byId(id) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i]; return null; }
+
+  /* ── D-Day status (KST) ───────────────────── */
+  function statusOf(it) {
+    var t = todayUTC();
+    if (it.kind === 'tbd' || !it.start) return { group: 3, badge: '일정 미정', tone: 'tbd', sortKey: 0, key: 'tbd' };
+    var s = toNum(it.start);
+    var e = it.end ? toNum(it.end) : s;
+    var d = Math.round((s - t) / DAY);
+    if (it.kind === 'deadline') {
+      if (t <= s) return { group: 1, badge: d === 0 ? 'D-DAY' : 'D-' + Math.max(d, 0), tone: d <= 7 ? 'urgent' : '', sortKey: s, key: 'upcoming' };
+      return { group: 4, badge: '마감', tone: 'done', sortKey: -s, key: 'done' };
+    }
+    if (it.kind === 'start' && !it.end) {
+      if (t < s) return { group: 1, badge: 'D-' + d, tone: d <= 7 ? 'urgent' : '', sortKey: s, key: 'upcoming' };
+      if (t === s) return { group: 0, badge: 'D-DAY', tone: 'today', sortKey: s, key: 'active' };
+      return { group: 2, badge: '시행 중', tone: 'active', sortKey: -s, key: 'effect' };
+    }
+    // period
+    if (t < s) return { group: 1, badge: 'D-' + d, tone: d <= 7 ? 'urgent' : '', sortKey: s, key: 'upcoming' };
+    if (t <= e) {
+      var rem = Math.round((e - t) / DAY);
+      return { group: 0, badge: rem === 0 ? 'D-DAY' : '진행 중 D-' + rem, tone: rem <= 7 ? 'urgent' : 'active', sortKey: e, key: 'active' };
+    }
+    return { group: 4, badge: '종료', tone: 'done', sortKey: -e, key: 'done' };
+  }
+  function sortedItems(list) {
+    return list.slice().sort(function (a, b) {
+      var sa = statusOf(a), sb = statusOf(b);
+      if (sa.group !== sb.group) return sa.group - sb.group;
+      if (sa.sortKey !== sb.sortKey) return sa.sortKey - sb.sortKey;
+      return a.title < b.title ? -1 : 1;
+    });
+  }
+
+  /* ── Saved (localStorage) ──────────────────── */
+  function loadSaved() {
+    try { var a = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+    catch (e) { return []; }
+  }
+  function saveSaved() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state.saved)); } catch (e) {}
+  }
+  function isSaved(id) { return state.saved.indexOf(id) !== -1; }
+
+  /* ── Render: cards ─────────────────────────── */
+  function cardHtml(it) {
+    var st = statusOf(it);
+    var saved = isSaved(it.id);
+    var h = '';
+    h += '<article class="card' + (st.key === 'done' ? ' is-closed' : '') + '" data-id="' + esc(it.id) + '">';
+    h += '<div class="card-top">';
+    h += '<span class="badge dday tone-' + st.tone + '" data-dday>' + esc(st.badge) + '</span>';
+    if (it.loan) h += '<span class="badge loan" title="대출 상품 — 갚아야 하는 돈">대출</span>';
+    h += '<span class="badge cat">' + esc(it.cat) + '</span>';
+    h += '<button type="button" class="star' + (saved ? ' is-on' : '') + '" data-save="' + esc(it.id) + '" aria-pressed="' + (saved ? 'true' : 'false') + '" aria-label="저장: ' + esc(it.title) + '">' + (saved ? '★' : '☆') + '</button>';
+    h += '</div>';
+    h += '<h2 class="card-title">' + esc(it.title) + '</h2>';
+    h += '<p class="card-line">' + (it.loan ? '<b>대출 · </b>' : '') + esc(it.line) + '</p>';
+    h += '<p class="card-period"><span>기간</span>' + esc(it.period) + '</p>';
+    h += '<details class="more">';
+    h += '<summary>자세히</summary>';
+    h += '<dl class="facts">';
+    h += '<div class="fact"><dt>대상</dt><dd>' + esc(it.target) + '</dd></div>';
+    h += '<div class="fact"><dt>신청 방법</dt><dd>' + esc(it.how) + '</dd></div>';
+    h += '<div class="fact"><dt>공식 원문</dt><dd><a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.urlLabel) + '</a></dd></div>';
+    h += '</dl>';
+    h += '<p class="meta"><span class="cm ' + it.checkMode + '">' + (it.checkMode === 'auto' ? '자동 확인' : '수동 확인 필요') + '</span>마지막 확인 2027.01.01</p>';
+    h += '<p class="note' + (it.checkMode === 'manual' ? ' manual' : '') + '">' + esc(it.statusNote) + '</p>';
+    h += '<div class="card-actions">';
+    h += '<button type="button" class="btn-ics" data-ics="' + esc(it.id) + '">캘린더에 추가 (.ics)</button>';
+    h += '<a class="btn-ghost" href="' + esc(it.url) + '" target="_blank" rel="noopener">원문 보기</a>';
+    h += '</div>';
+    h += '</details>';
+    h += '</article>';
+    return h;
+  }
+
+  function renderChips() {
+    var cats = CAL.categories;
+    var html = '<button type="button" class="chip" role="button" data-cat="전체" aria-pressed="' + (state.filter === '전체' ? 'true' : 'false') + '">전체<span class="n">' + ITEMS.length + '</span></button>';
+    cats.forEach(function (c) {
+      var n = ITEMS.filter(function (i) { return i.cat === c; }).length;
+      html += '<button type="button" class="chip" role="button" data-cat="' + esc(c) + '" aria-pressed="' + (state.filter === c ? 'true' : 'false') + '">' + esc(c) + '<span class="n">' + n + '</span></button>';
+    });
+    $('chips').innerHTML = html;
+  }
+
+  function filteredItems() {
+    var list = state.filter === '전체' ? ITEMS : ITEMS.filter(function (i) { return i.cat === state.filter; });
+    return sortedItems(list);
+  }
+
+  function renderHome() {
+    var list = filteredItems();
+    $('cardList').innerHTML = list.map(cardHtml).join('');
+  }
+
+  function renderSummary() {
+    var t = todayUTC();
+    var act = 0, up = 0, tbd = 0;
+    ITEMS.forEach(function (it) { var s = statusOf(it); if (s.group === 0) act++; else if (s.group === 1) up++; else if (s.group === 3) tbd++; });
+    var k = kstNow();
+    var todayLabel = k.getUTCFullYear() + '.' + (k.getUTCMonth() + 1) + '.' + k.getUTCDate();
+    $('sumMain').innerHTML = '오늘 ' + todayLabel + ' 기준 · <b>다가오는 일정 ' + up + '건</b> · 진행 중 ' + act + '건' + (tbd ? ' · 일정 미정 ' + tbd + '건' : '');
+    var next = null;
+    sortedItems(ITEMS).forEach(function (it) { if (!next && statusOf(it).group === 1) next = it; });
+    var todayItem = null;
+    sortedItems(ITEMS).forEach(function (it) { if (!todayItem && statusOf(it).group === 0 && statusOf(it).tone === 'today') todayItem = it; });
+    var activeNow = null;
+    sortedItems(ITEMS).forEach(function (it) { if (!activeNow && statusOf(it).group === 0) activeNow = it; });
+    var sub = '';
+    if (todayItem) {
+      sub = '오늘부터 · <b>' + esc(todayItem.title) + '</b>';
+      if (next) sub += ' · 다음 <b>D-' + Math.round((toNum(next.start) - t) / DAY) + '</b> · ' + esc(next.title);
+    } else if (next) {
+      sub = '가장 가까운 일정 · <b>D-' + Math.round((toNum(next.start) - t) / DAY) + '</b> · ' + esc(next.title);
+    } else if (activeNow) {
+      sub = '지금 진행 중 · <b>' + esc(activeNow.title) + '</b>';
+    } else {
+      sub = '지금은 다가오는 일정이 없어요. 날짜가 확정되면 이 달력에서 바로 알려 드려요.';
+    }
+    $('sumSub').innerHTML = sub;
+  }
+
+  /* ── Render: calendar ──────────────────────── */
+  function markersForMonth(y, m) {
+    var map = {};
+    function add(dateStr, type, idStr) {
+      var p = dateStr.split('-');
+      if (+p[0] !== y || (+p[1] - 1) !== m) return;
+      var d = +p[2];
+      if (!map[d]) map[d] = { start: false, due: false, ids: [] };
+      if (type === 'due') map[d].due = true; else map[d].start = true;
+      if (map[d].ids.indexOf(idStr) === -1) map[d].ids.push(idStr);
+    }
+    ITEMS.forEach(function (it) {
+      if (!it.start) return;
+      add(it.start, it.kind === 'deadline' ? 'due' : 'start', it.id);
+      if (it.end && it.end !== it.start) add(it.end, 'due', it.id);
+    });
+    return map;
+  }
+
+  function agendaItems(y, m, selDay) {
+    var out = [];
+    function inMonth(s) { var p = s.split('-'); return (+p[0] === y && (+p[1] - 1) === m); }
+    ITEMS.forEach(function (it) {
+      if (!it.start) return;
+      if (selDay != null) {
+        var hit = false;
+        if (it.start === selDay) hit = true;
+        if (it.end === selDay) hit = true;
+        if (hit) out.push({ it: it, date: selDay });
+        return;
+      }
+      if (inMonth(it.start)) out.push({ it: it, date: it.start });
+      else if (it.end && inMonth(it.end)) out.push({ it: it, date: it.end });
+    });
+    out.sort(function (a, b) { return toNum(a.date) - toNum(b.date); });
+    return out;
+  }
+
+  function renderCalendar() {
+    var y = state.cvY, m = state.cvM;
+    var t = todayUTC();
+    var k = kstNow();
+    var ty = k.getUTCFullYear(), tm = k.getUTCMonth(), td = k.getUTCDate();
+    $('calMonthTitle').textContent = y + '년 ' + (m + 1) + '월';
+    $('calPrev').disabled = false; $('calNext').disabled = false;
+
+    var map = markersForMonth(y, m);
+    var firstDow = new Date(Date.UTC(y, m, 1)).getUTCDay();
+    var dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    var cells = '';
+    for (var i = 0; i < firstDow; i++) cells += '<div class="day blank" aria-hidden="true"></div>';
+    for (var d = 1; d <= dim; d++) {
+      var ds = y + '-' + pad(m + 1) + '-' + pad(d);
+      var isToday = (y === ty && m === tm && d === td);
+      var dow = (firstDow + d - 1) % 7;
+      var cls = 'day' + (dow === 0 ? ' is-sun' : '') + (dow === 6 ? ' is-sat' : '') + (isToday ? ' is-today' : '') + (state.selDay === ds ? ' is-sel' : '');
+      var dots = '';
+      if (map[d]) {
+        if (map[d].start) dots += '<i></i>';
+        if (map[d].due) dots += '<i class="due"></i>';
+      }
+      var label = (m + 1) + '월 ' + d + '일' + (map[d] ? ' — 일정 ' + map[d].ids.length + '건' : '');
+      cells += '<button type="button" class="' + cls + '" data-day="' + ds + '" aria-label="' + label + '"' + (isToday ? ' aria-current="date"' : '') + '><span class="num">' + d + '</span><span class="dots">' + dots + '</span></button>';
+    }
+    $('monthGrid').innerHTML = cells;
+
+    // agenda
+    var listEl = $('agendaList');
+    var titleEl = $('agendaTitle');
+    if (state.selDay) {
+      var p = state.selDay.split('-');
+      titleEl.innerHTML = (+p[1]) + '월 ' + (+p[2]) + '일(' + weekdayOf(state.selDay) + ') 일정 <small>날짜를 다시 누르면 월 전체로 돌아가요</small>';
+      var dayList = agendaItems(y, m, state.selDay);
+      listEl.innerHTML = dayList.length ? dayList.map(agHtml).join('') : '<div class="ag-empty">이 날에는 예정된 일정이 없어요.</div>';
+      return;
+    }
+    titleEl.innerHTML = (m + 1) + '월 일정 <small>' + agendaItems(y, m, null).length + '건</small>';
+    var ag = agendaItems(y, m, null);
+    var html = ag.length ? ag.map(agHtml).join('') : '<div class="ag-empty">이 달에는 예정된 일정이 없어요. ‹ › 로 다른 달을 확인해 보세요.</div>';
+    if (y === ty && m === tm) {
+      var tbds = ITEMS.filter(function (it) { return !it.start; });
+      if (tbds.length) {
+        html += '<div class="ag-sep">날짜 미정 · 공고 대기 (' + tbds.length + '건)</div>';
+        html += tbds.map(function (it) { return agHtml({ it: it, date: null }); }).join('');
+      }
+    }
+    listEl.innerHTML = html;
+  }
+
+  function agHtml(row) {
+    var it = row.it;
+    var st = statusOf(it);
+    var dateCell = row.date ? '<span class="ag-date">' + fmtDot(row.date) + '</span>' : '<span class="ag-date tbd">미정</span>';
+    var sub = row.date ? fmtDot(row.date) + ' (' + weekdayOf(row.date) + ') · ' + it.period : it.period;
+    return '<button type="button" class="ag-item" data-goto="' + esc(it.id) + '">' + dateCell +
+      '<span class="ag-body"><b>' + esc(it.title) + '</b><em>' + esc(sub) + '</em></span>' +
+      '<span class="badge dday tone-' + st.tone + '">' + esc(st.badge) + '</span></button>';
+  }
+
+  /* ── Render: saved ─────────────────────────── */
+  function renderSaved() {
+    var list = sortedItems(ITEMS.filter(function (i) { return isSaved(i.id); }));
+    var badge = $('savedBadge');
+    if (list.length) { badge.hidden = false; badge.textContent = String(list.length); } else { badge.hidden = true; }
+    $('savedEmpty').hidden = list.length > 0;
+    $('savedList').hidden = list.length === 0;
+    $('savedList').innerHTML = list.map(cardHtml).join('');
+  }
+
+  /* ── Tabs ──────────────────────────────────── */
+  function goTab(tab) {
+    state.tab = tab;
+    ['home', 'cal', 'saved'].forEach(function (t) {
+      var map = { home: 'panel-home', cal: 'panel-cal', saved: 'panel-saved' };
+      $(map[t]).hidden = (t !== tab);
+      var btn = document.querySelector('.tab[data-tab="' + t + '"]');
+      if (btn) btn.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+    });
+    if (tab === 'cal') renderCalendar();
+    if (tab === 'saved') renderSaved();
+    if (typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+  }
+
+  /* ── ICS (RFC 5545) ────────────────────────── */
+  function icsEsc(s) { return String(s).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,'); }
+  function icsDate(n) { var d = new Date(n); return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()); }
+  function icsStamp() {
+    var d = new Date();
+    return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + 'Z';
+  }
+  function buildIcs(it) {
+    var s = it.start ? toNum(it.start) : todayUTC();
+    var e = it.end ? toNum(it.end) : s;
+    var desc = [it.line, '기간: ' + it.period, it.statusNote, '공식 원문: ' + it.url].join('\n');
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//hiokk2026-cloud//family-calendars//KO',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      'UID:' + CAL.id + '-' + it.id + '@hiokk2026-cloud.github.io',
+      'DTSTAMP:' + icsStamp(),
+      'DTSTART;VALUE=DATE:' + icsDate(s),
+      'DTEND;VALUE=DATE:' + icsDate(e + DAY),
+      'SUMMARY:' + icsEsc('[' + CAL.name + '] ' + it.title),
+      'DESCRIPTION:' + icsEsc(desc),
+      'URL:' + it.url,
+      'BEGIN:VALARM',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:' + icsEsc(it.title),
+      'TRIGGER:-P3D',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+    return lines.join('\r\n') + '\r\n';
+  }
+  function downloadIcs(it) {
+    var blob = new Blob([buildIcs(it)], { type: 'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = CAL.id + '-' + it.id + '.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    toast('캘린더 파일(.ics)을 내려받았어요');
+  }
+
+  /* ── Toast ─────────────────────────────────── */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  /* ── Events ────────────────────────────────── */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-save],[data-ics],[data-cat],[data-goto],[data-day]') : null;
+    if (!el) return;
+    if (el.hasAttribute('data-save')) {
+      var id = el.getAttribute('data-save');
+      var i = state.saved.indexOf(id);
+      if (i === -1) { state.saved.push(id); toast('저장했어요 · 저장함에서 모아 볼 수 있어요'); }
+      else { state.saved.splice(i, 1); toast('저장을 취소했어요'); }
+      saveSaved();
+      syncStars();
+      renderSaved();
+      return;
+    }
+    if (el.hasAttribute('data-ics')) {
+      var it = byId(el.getAttribute('data-ics'));
+      if (it) downloadIcs(it);
+      return;
+    }
+    if (el.hasAttribute('data-cat')) {
+      state.filter = el.getAttribute('data-cat');
+      renderChips();
+      renderHome();
+      return;
+    }
+    if (el.hasAttribute('data-goto')) {
+      openItem(el.getAttribute('data-goto'));
+      return;
+    }
+    if (el.hasAttribute('data-day')) {
+      var ds = el.getAttribute('data-day');
+      state.selDay = (state.selDay === ds) ? null : ds;
+      renderCalendar();
+      return;
+    }
+  });
+
+  function syncStars() {
+    var stars = document.querySelectorAll('[data-save]');
+    for (var i = 0; i < stars.length; i++) {
+      var b = stars[i];
+      var on = isSaved(b.getAttribute('data-save'));
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? '★' : '☆';
+    }
+  }
+
+  function openItem(id) {
+    var it = byId(id);
+    if (!it) return;
+    if (state.filter !== '전체' && it.cat !== state.filter) { state.filter = '전체'; renderChips(); renderHome(); }
+    goTab('home');
+    var card = document.querySelector('#cardList .card[data-id="' + id + '"]');
+    if (!card) return;
+    var det = card.querySelector('details.more');
+    if (det) det.open = true;
+    card.classList.add('flash');
+    setTimeout(function () { card.classList.remove('flash'); }, 1400);
+    try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { card.scrollIntoView(); }
+  }
+
+  document.querySelectorAll('.tab').forEach(function (b) {
+    b.addEventListener('click', function () { goTab(b.getAttribute('data-tab')); });
+  });
+  $('calPrev').addEventListener('click', function () {
+    state.selDay = null;
+    state.cvM -= 1; if (state.cvM < 0) { state.cvM = 11; state.cvY -= 1; }
+    renderCalendar();
+  });
+  $('calNext').addEventListener('click', function () {
+    state.selDay = null;
+    state.cvM += 1; if (state.cvM > 11) { state.cvM = 0; state.cvY += 1; }
+    renderCalendar();
+  });
+  $('calTodayBtn').addEventListener('click', function () {
+    var k = kstNow(); state.cvY = k.getUTCFullYear(); state.cvM = k.getUTCMonth(); state.selDay = null; renderCalendar();
+  });
+  $('goHomeBtn').addEventListener('click', function () { goTab('home'); });
+
+  /* ── Init ──────────────────────────────────── */
+  var k0 = kstNow();
+  state.cvY = k0.getUTCFullYear();
+  state.cvM = k0.getUTCMonth();
+  renderChips();
+  renderSummary();
+  renderHome();
+  renderSaved();
+})();
+</script>
+</body>
+</html>

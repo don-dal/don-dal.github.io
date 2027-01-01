@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://hiokk2026-cloud.github.io/sitemap.xml
 Sitemap: https://hiokk2026-cloud.github.io/sbiz-radar/sitemap.xml
