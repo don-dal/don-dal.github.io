@@ -299,9 +299,10 @@
         </a>
       </div>
 
-      <h2 style="margin:26px 0 10px;font-size:16px;font-weight:800;letter-spacing:-.03em">1월에 챙길 것</h2>
+      <section id="nowList">
+      <h2 style="margin:26px 0 10px;font-size:16px;font-weight:800;letter-spacing:-.03em">지금 챙길 것</h2>
       <div class="cards" style="margin-top:0">
-        <a class="cal" href="https://don-dal.github.io/work/year-end-tax/" style="--c-soft:#EAF1FF;--c-dark:#1D4ED8;--c-line:#C9DAFB">
+        <a class="cal" data-until="2027-02-28" href="https://don-dal.github.io/work/year-end-tax/" style="--c-soft:#EAF1FF;--c-dark:#1D4ED8;--c-line:#C9DAFB">
           <span class="cal-ico" aria-hidden="true">📄</span>
           <span class="cal-body">
             <span class="cal-top"><span class="cal-name">연말정산 간소화</span></span>
@@ -309,7 +310,7 @@
           </span>
           <span class="cal-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="cal" href="https://don-dal.github.io/life/car-tax/" style="--c-soft:#FEF3E2;--c-dark:#B45309;--c-line:#F6DCB4">
+        <a class="cal" data-until="2027-02-01" href="https://don-dal.github.io/life/car-tax/" style="--c-soft:#FEF3E2;--c-dark:#B45309;--c-line:#F6DCB4">
           <span class="cal-ico" aria-hidden="true">🚗</span>
           <span class="cal-body">
             <span class="cal-top"><span class="cal-name">자동차세 연납</span></span>
@@ -318,6 +319,7 @@
           <span class="cal-arrow" aria-hidden="true">→</span>
         </a>
       </div>
+      </section>
 
       <div class="tb">
         <p><strong>매일 오전 8시 업데이트</strong> · 2027.01.01 기준 · 모든 달력 무료, 앱 설치 없이 브라우저로 바로 열려요. 네 달력 모두 아래쪽 <strong>꿀팁·툴</strong> 탭에서 공식 포털과 복사해서 쓰는 프롬프트를 만나요.</p>
@@ -657,6 +659,15 @@
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     navigator.serviceWorker.register('./sw.js').catch(function () {});
   }
+})();
+</script>
+<script>
+/* data-until 날짜(한국 시간)가 지나면 자동으로 숨김 */
+(function () {
+  var today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  document.querySelectorAll('[data-until]').forEach(function (el) { if (today > el.getAttribute('data-until')) el.remove(); });
+  var box = document.getElementById('nowList');
+  if (box && !box.querySelector('a')) box.remove();
 })();
 </script>
 </body>

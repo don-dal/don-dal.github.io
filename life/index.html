@@ -458,7 +458,7 @@
       <section class="summary" aria-label="오늘 기준 요약">
         <p class="sum-main" id="sumMain"></p>
         <p class="sum-sub" id="sumSub"></p>
-        <p class="sum-sub"><a href="https://don-dal.github.io/life/car-tax/"><b>2027 자동차세 연납 계산기·신청 방법 →</b></a></p>
+        <p class="sum-sub" data-until="2027-02-01"><a href="https://don-dal.github.io/life/car-tax/"><b>2027 자동차세 연납 계산기·신청 방법 →</b></a></p>
       </section>
 
       <div class="chips" id="chips" role="group" aria-label="분류 필터"></div>
@@ -1398,6 +1398,15 @@ document.addEventListener('click',function(e){
   e.preventDefault();
   window.location.replace(a.href);
 });
+</script>
+<script>
+/* data-until 날짜(한국 시간)가 지나면 자동으로 숨김 */
+(function () {
+  var today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  document.querySelectorAll('[data-until]').forEach(function (el) { if (today > el.getAttribute('data-until')) el.remove(); });
+  var box = document.getElementById('nowList');
+  if (box && !box.querySelector('a')) box.remove();
+})();
 </script>
 </body>
 </html>

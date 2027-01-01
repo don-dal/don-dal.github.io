@@ -90,15 +90,15 @@
 <div class="app">
   <a class="back" href="https://don-dal.github.io/life/">← 생활·세금 달력</a>
   <main>
-    <h1>2027 자동차세 연납,<br><span>2월 1일(월)까지</span></h1>
-    <p class="lead">1년 치 자동차세를 1월에 한 번에 내면 연세액의 약 4.58%를 아낄 수 있어요.</p>
+    <h1>2027 자동차세 연납,<br><span id="h1Due">2월 1일(월)까지</span></h1>
+    <p class="lead" id="lead">1년 치 자동차세를 1월에 한 번에 내면 연세액의 약 4.58%를 아낄 수 있어요.</p>
     <p class="asof">2027.01.01 확인 기준</p>
 
     <section class="box" aria-label="핵심 요약">
       <p class="dday" id="dday">1월 16일(토) ~ 2월 1일(월)</p>
       <dl>
-        <dt>기간</dt><dd>2027.1.16(토) ~ 2.1(월)<br>1월 31일이 일요일이라 하루 늘어나요</dd>
-        <dt>절약</dt><dd>연세액의 약 4.58%</dd>
+        <dt>기간</dt><dd id="period">2027.1.16(토) ~ 2.1(월)<br>1월 31일이 일요일이라 하루 늘어나요</dd>
+        <dt>절약</dt><dd id="rate">연세액의 약 4.58%</dd>
         <dt>신청</dt><dd>서울 등록 차량은 이택스·STAX, 그 외 지역은 위택스</dd>
         <dt>주의</dt><dd>신청만 하고 내지 않으면 할인되지 않아요</dd>
       </dl>
@@ -137,7 +137,7 @@
       <table>
         <thead><tr><th scope="col">신청·납부 기간</th><th scope="col">연세액 대비</th></tr></thead>
         <tbody>
-          <tr class="hi"><td>1.16(토) ~ 2.1(월)</td><td>약 4.58%</td></tr>
+          <tr><td>1.16(토) ~ 2.1(월)</td><td>약 4.58%</td></tr>
           <tr><td>3.16(화) ~ 3.31(수)</td><td>약 3.77%</td></tr>
           <tr><td>6.16(수) ~ 6.30(수)</td><td>약 2.5%</td></tr>
           <tr><td>9.16(목) ~ 9.30(목)</td><td>약 1.25%</td></tr>
@@ -152,7 +152,7 @@
         <li>차량 등록지를 확인하세요. 서울이면 이택스(앱은 STAX), 그 외 지역이면 위택스입니다.</li>
         <li>로그인한 뒤 자동차세 연세액(연납) 신청 메뉴로 들어가세요.</li>
         <li>차량과 공제 후 금액을 확인하고 신청하세요.</li>
-        <li>2월 1일까지 직접 결제하세요. 자동이체로 빠져나가지 않아요.</li>
+        <li>마감일까지 직접 결제하세요. 자동이체로 빠져나가지 않아요.</li>
       </ol>
       <p class="small">온라인이 어렵다면 차량 등록지의 시·군·구청 세무부서에 문의하세요.</p>
     </section>
@@ -187,11 +187,27 @@
   // D-Day (한국 시간 기준)
   var k = new Date(Date.now() + 9 * 3600000);
   var today = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
-  var start = Date.UTC(2027, 0, 16), end = Date.UTC(2027, 1, 1);
-  $('dday').textContent = today < start ? '신청 시작까지 D-' + (start - today) / DAY
-    : today < end ? '신청 중 · 마감까지 D-' + (end - today) / DAY
-    : today === end ? '오늘 마감이에요'
-    : '1월 연납은 마감됐어요';
+  // 1·3·6·9월 연납: 마감이 지나면 다음 기회로 자동 전환
+  var WIN = [
+    { m: 1, s: Date.UTC(2027, 0, 16), e: Date.UTC(2027, 1, 1), due: '2월 1일(월)까지', rate: '약 4.58%', f: function (t) { return t * 334 / 365; } },
+    { m: 3, s: Date.UTC(2027, 2, 16), e: Date.UTC(2027, 2, 31), due: '3월 31일(수)까지', rate: '약 3.77%', f: function (t) { return t * 275 / 365; } },
+    { m: 6, s: Date.UTC(2027, 5, 16), e: Date.UTC(2027, 5, 30), due: '6월 30일(수)까지', rate: '약 2.5%', f: function (t, h) { return h; } },
+    { m: 9, s: Date.UTC(2027, 8, 16), e: Date.UTC(2027, 8, 30), due: '9월 30일(목)까지', rate: '약 1.25%', f: function (t, h) { return h * 92 / 184; } }
+  ];
+  var open = WIN.filter(function (w) { return today <= w.e; }), now = open[0] || WIN[0];
+  document.querySelectorAll('tbody tr')[WIN.indexOf(now)].className = open.length ? 'hi' : '';
+  $('dday').textContent = !open.length ? '2027년 연납은 모두 마감됐어요'
+    : today < now.s ? now.m + '월 신청 시작까지 D-' + (now.s - today) / DAY
+    : today < now.e ? '신청 중 · 마감까지 D-' + (now.e - today) / DAY
+    : '오늘 마감이에요';
+  if (!open.length) $('h1Due').textContent = '올해 신청은 끝났어요';
+  else if (now.m > 1) {
+    $('h1Due').textContent = now.due;
+    $('lead').textContent = '1월 연납은 끝났지만, ' + now.m + '월에도 연세액의 ' + now.rate + '를 아낄 수 있어요.';
+    $('period').textContent = '2027.' + now.m + '.16 ~ ' + now.due.replace('까지', '');
+    $('rate').textContent = '연세액의 ' + now.rate;
+  }
+  if (today > WIN[0].e) $('ics').remove();
 
   for (var y = TAX_YEAR - 1; y >= 2014; y--) $('year').add(new Option(y + '년', y));
   $('year').add(new Option('2013년 이전', 2013));
@@ -201,25 +217,26 @@
   function cut(age) { age = Math.min(age, 12); return age < 3 ? 0 : (age - 2) * 0.05; }
 
   function calc() {
-    var ev = $('kind').value === 'ev', tax;
+    var ev = $('kind').value === 'ev', tax, tax2;
     $('gasFields').hidden = ev;
-    if (ev) tax = 100000;
+    if (ev) { tax = 100000; tax2 = 50000; }
     else {
       var cc = Number($('cc').value);
       if (!(cc > 0 && cc <= 10000)) { $('save').textContent = '배기량을 확인해 주세요'; $('detail').textContent = '자동차등록증에 적힌 cc 숫자를 넣어 주세요.'; return; }
       var base = cc * (cc <= 1000 ? 80 : cc <= 1600 ? 140 : 200);
       var age2 = TAX_YEAR - Number($('year').value) + 1;
       var age1 = $('half').value === '2' ? age2 - 1 : age2;
-      tax = base / 2 * (1 - cut(age1)) + base / 2 * (1 - cut(age2));
+      tax2 = base / 2 * (1 - cut(age2));
+      tax = base / 2 * (1 - cut(age1)) + tax2;
     }
-    var total = tax * 1.3, save = total * 334 / 365 * 0.05;
+    var total = tax * 1.3, save = now.f(total, tax2 * 1.3) * 0.05;
     $('save').textContent = '약 ' + won(save) + ' 절약';
-    $('detail').textContent = '연세액 약 ' + won(total) + ' → 연납 약 ' + won(total - save);
+    $('detail').textContent = '연세액 약 ' + won(total) + ' · ' + now.m + '월 연납 기준';
   }
   ['kind', 'cc', 'year', 'half'].forEach(function (id) { $(id).addEventListener('input', calc); });
   calc();
 
-  $('ics').addEventListener('click', function () {
+  if ($('ics')) $('ics').addEventListener('click', function () {
     var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//dondal//car-tax//KO', 'BEGIN:VEVENT',
       'UID:car-tax-jan-2027@don-dal.github.io', 'DTSTAMP:20270101T000000Z',
       'DTSTART;VALUE=DATE:20270116', 'DTEND;VALUE=DATE:20270202',
