@@ -44,6 +44,7 @@
       --accent-soft: #F4F4F5;
       --accent-tint: #FAFAFA;
       --accent-line: #D4D4D8;
+      --gold: #D97706;
       --fill: #F2F4F6;
       --amber: #B45309;
       --amber-soft: #FFF7E6;
@@ -87,7 +88,7 @@
       font-size: 42px; font-weight: 900; line-height: 1.18; letter-spacing: -0.055em;
       margin: 16px 0 8px; color: var(--ink);
     }
-    h1 .hl { color: var(--money); }
+    h1 .hl { color: var(--gold); }
     .sub { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.035em; color: var(--ink-2); line-height: 1.45; }
     .sub b { color: var(--money); font-weight: 800; }
     .lead { margin: 10px 0 0; font-size: 13.5px; color: var(--sub); line-height: 1.68; font-weight: 500; }
@@ -152,6 +153,8 @@
       overscroll-behavior: contain;
     }
     .ig-backdrop.open .ig-sheet { transform: none; }
+    .ig-sheet.dragging { transition: none; }
+    .ig-handle, .ig-head { touch-action: none; }
     @media (min-width: 520px) {
       .ig-backdrop { align-items: center; }
       .ig-sheet { max-width: 440px; margin: 0 16px; border-radius: 24px; padding: 10px 18px 18px; }
@@ -486,6 +489,7 @@
   'use strict';
   var backdrop = document.getElementById('installBackdrop');
   if (!backdrop) return;
+  var sheet = document.getElementById('installSheet');
   var openBtn = document.getElementById('installOpen');
   var closeBtn = document.getElementById('installClose');
   var tabs = backdrop.querySelectorAll('.ig-os-tab');
@@ -494,6 +498,9 @@
   var igQuick = document.getElementById('igQuick');
   var deferredPrompt = null;
   var lastFocus = null;
+  var historyPushed = false;
+  var drag = null;
+  var DRAG_CLOSE_PX = 75;
 
   function detectOS() {
     var ua = navigator.userAgent || '';
@@ -520,10 +527,21 @@
     void backdrop.offsetWidth;
     backdrop.classList.add('open');
     document.documentElement.style.overflow = 'hidden';
+    resetDrag();
+    if (!historyPushed) {
+      try { history.pushState({ installSheetOpen: true }, ''); historyPushed = true; } catch (e) {}
+    }
     try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
   }
-  function closeSheet() {
+  function closeSheet(fromPop) {
     if (backdrop.hidden) return;
+    var popped = fromPop === true;
+    if (!popped && historyPushed) {
+      historyPushed = false;
+      try { if (history.state && history.state.installSheetOpen) history.back(); } catch (e) {}
+    }
+    if (popped) historyPushed = false;
+    resetDrag();
     backdrop.classList.remove('open');
     document.documentElement.style.overflow = '';
     window.setTimeout(function () {
@@ -531,6 +549,60 @@
     }, 190);
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
+  window.addEventListener('popstate', function () {
+    if (backdrop.hidden || !backdrop.classList.contains('open')) { historyPushed = false; return; }
+    if (history.state && history.state.installSheetOpen) return;
+    closeSheet(true);
+  });
+  /* ── 시트 손잡이·헤더를 아래로 스와이프해서 닫기 ── */
+  function resetDrag() {
+    drag = null;
+    sheet.classList.remove('dragging');
+    sheet.style.transform = '';
+  }
+  function touchById(list, id) {
+    for (var i = 0; i < list.length; i++) { if (list[i].identifier === id) return list[i]; }
+    return null;
+  }
+  sheet.addEventListener('touchstart', function (e) {
+    if (backdrop.hidden || !backdrop.classList.contains('open')) return;
+    if (e.touches.length !== 1) return;
+    var t = e.touches[0];
+    var tgt = e.target;
+    var inGrab = tgt && tgt.closest && tgt.closest('.ig-handle, .ig-head');
+    if (!inGrab || sheet.scrollTop > 0) return;
+    drag = { id: t.identifier, startY: t.clientY, lastY: t.clientY, startT: Date.now(), dragging: false };
+  }, { passive: true });
+  sheet.addEventListener('touchmove', function (e) {
+    if (!drag) return;
+    var t = touchById(e.touches, drag.id);
+    if (!t) return;
+    var dy = t.clientY - drag.startY;
+    if (dy <= 0) { if (drag.dragging) resetDrag(); return; }
+    if (!drag.dragging) {
+      if (dy < 6) return;
+      drag.dragging = true;
+      sheet.classList.add('dragging');
+    }
+    if (e.cancelable) e.preventDefault();
+    drag.lastY = t.clientY;
+    sheet.style.transform = 'translateY(' + dy + 'px)';
+  }, { passive: false });
+  sheet.addEventListener('touchend', function (e) {
+    if (!drag) return;
+    var d = drag;
+    var t = touchById(e.changedTouches || [], d.id);
+    var endY = t ? t.clientY : d.lastY;
+    var dy = endY - d.startY;
+    var elapsed = Math.max(1, Date.now() - d.startT);
+    var velocity = dy / elapsed;
+    var wasDragging = d.dragging;
+    resetDrag();
+    if (!wasDragging) return;
+    var quickFlick = dy >= 28 && velocity >= 0.45;
+    if (dy > DRAG_CLOSE_PX || quickFlick) closeSheet();
+  });
+  sheet.addEventListener('touchcancel', function () { resetDrag(); });
   openBtn.addEventListener('click', openSheet);
   closeBtn.addEventListener('click', closeSheet);
   backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeSheet(); });
