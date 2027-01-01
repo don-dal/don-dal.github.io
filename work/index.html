@@ -21,8 +21,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="직장인·청년 돈달력">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -368,12 +368,16 @@
   }
   .ig-inapp svg{flex:0 0 14px;width:14px;height:14px;margin-top:2px}
   .ig-note{margin:9px 2px 0;font-size:11px;color:var(--muted);line-height:1.6}
+  .ig-quick{margin:2px 0 10px}
   .ig-now{
-    width:100%;margin-top:10px;height:44px;border:0;border-radius:13px;background:var(--accent);color:#fff;
-    font-size:13.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;
+    width:100%;padding:14px 16px;border:0;border-radius:14px;background:var(--accent);color:#fff;
+    font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:-.02em;line-height:1.25;cursor:pointer;
     display:flex;align-items:center;justify-content:center;gap:6px;
+    box-shadow:0 6px 16px rgba(17,24,39,.16),0 2px 4px rgba(17,24,39,.08);
   }
   .ig-now:hover{background:var(--accent-dark)}
+  .ig-now:active{transform:translateY(1px)}
+  .ig-quick-cap{margin:6px 2px 0;font-size:11px;font-weight:500;color:var(--muted);line-height:1.5;text-align:center}
 
   /* 인라인 SVG 안내 그림 */
   .ig-svg text{font-family:var(--sans)}
@@ -1076,6 +1080,11 @@ window.__CAL__ = {"id": "work", "name": "직장인·청년 돈달력", "asOf": "
     </div>
     <p class="ig-lead">주소창 없이 전체 화면으로 열려요. 아래 3단계만 누르면 홈 화면에 아이콘이 생겨요.</p>
 
+    <div class="ig-quick" id="igQuick" hidden>
+      <button type="button" class="ig-now" id="installNow">📲 바로 설치하기 (1초 완료)</button>
+      <p class="ig-quick-cap">버튼이 안 보이면 아래 3단계로 추가해 주세요</p>
+    </div>
+
     <div class="ig-os" role="tablist" aria-label="휴대폰 종류 선택">
       <button type="button" class="ig-os-tab" id="igTabAndroid" role="tab" aria-selected="true" aria-controls="igPanelAndroid" data-os="android">안드로이드 (크롬)</button>
       <button type="button" class="ig-os-tab" id="igTabIos" role="tab" aria-selected="false" aria-controls="igPanelIos" data-os="ios" tabindex="-1">아이폰 (Safari)</button>
@@ -1217,8 +1226,6 @@ window.__CAL__ = {"id": "work", "name": "직장인·청년 돈달력", "asOf": "
       </ol>
     </div>
 
-    <button type="button" class="ig-now" id="installNow" hidden>바로 설치하기</button>
-
     <p class="ig-inapp" id="igInapp">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.8v5"/><path d="M12 16.1h.01"/></svg>
       <span>카카오톡·네이버·인스타 안에서 열었다면, 메뉴(⋮) → '다른 브라우저로 열기'로 크롬·Safari에서 열어 주세요.</span>
@@ -1237,6 +1244,7 @@ window.__CAL__ = {"id": "work", "name": "직장인·청년 돈달력", "asOf": "
   var tabs = backdrop.querySelectorAll('.ig-os-tab');
   var panels = { android: document.getElementById('igPanelAndroid'), ios: document.getElementById('igPanelIos') };
   var installNow = document.getElementById('installNow');
+  var igQuick = document.getElementById('igQuick');
   var deferredPrompt = null;
   var lastFocus = null;
 
@@ -1288,21 +1296,21 @@ window.__CAL__ = {"id": "work", "name": "직장인·청년 돈달력", "asOf": "
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferredPrompt = e;
-    if (installNow) installNow.hidden = false;
+    if (igQuick) igQuick.hidden = false;
   });
   if (installNow) {
     installNow.addEventListener('click', function () {
-      if (!deferredPrompt) { installNow.hidden = true; return; }
+      if (!deferredPrompt) { if (igQuick) igQuick.hidden = true; return; }
       var p = deferredPrompt;
       deferredPrompt = null;
-      installNow.hidden = true;
+      if (igQuick) igQuick.hidden = true;
       try { p.prompt(); } catch (e) {}
       if (p.userChoice && p.userChoice.then) { p.userChoice.then(function () {}, function () {}); }
     });
   }
   window.addEventListener('appinstalled', function () {
     deferredPrompt = null;
-    if (installNow) installNow.hidden = true;
+    if (igQuick) igQuick.hidden = true;
   });
   // 실제 설치(PWA)용 서비스워커 — network-first pass-through, 캐시 저장 없음
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
