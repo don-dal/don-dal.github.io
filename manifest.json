@@ -1,0 +1,27 @@
+{
+  "name": "돈되는달력 · 2027 돈 되는 일정",
+  "short_name": "돈되는달력",
+  "description": "2027년 꼭 챙겨야 할 돈 되는 일정만 모은 달력 4종 — 사장님달력, 직장인·청년 돈달력, 생활·세금 달력, 신혼·육아 지원 달력.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
