@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 자동차세 연납 신청기간·할인율·계산기 (1.16~2.1)</title>
+<meta name="description" content="2027년 자동차세 1월 연납은 1월 16일(토)부터 2월 1일(월)까지, 연세액의 약 4.58%를 아낍니다. 배기량과 등록연도로 내 차 절약액을 계산하고 위택스·이택스 신청 방법을 확인하세요.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://don-dal.github.io/life/car-tax/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="돈되는달력">
+<meta property="og:title" content="2027 자동차세 연납 신청기간·할인율·계산기 (1.16~2.1)">
+<meta property="og:description" content="1월 16일(토)~2월 1일(월), 연세액 약 4.58% 절약. 내 차 절약액을 바로 계산해 보세요.">
+<meta property="og:url" content="https://don-dal.github.io/life/car-tax/">
+<meta property="og:image" content="https://don-dal.github.io/life/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/life/icon-192.png">
+<link rel="apple-touch-icon" href="/life/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F6F8;--paper:#FFFFFF;--ink:#191F28;--ink-2:#4E5968;--sub:#6B7684;--line:#EAECEF;--fill:#F2F4F6;
+    --accent:#D97706;--accent-dark:#B45309;--accent-soft:#FEF3E2;--accent-line:#F6DCB4;--radius:18px;
+    --sans:'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#E9EBEF;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent-dark)}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);padding:12px 16px 32px}
+  @media (min-width:520px){.app{margin:24px auto;border-radius:22px;box-shadow:0 0 0 1px #E1E4E9,0 24px 60px -30px rgba(25,31,40,.22)}}
+  .back{display:inline-flex;align-items:center;min-height:40px;font-size:13px;font-weight:700;color:var(--sub);text-decoration:none}
+  h1{font-size:25px;font-weight:900;line-height:1.3;letter-spacing:-.045em;margin:6px 0 8px}
+  h1 span{color:var(--accent-dark)}
+  h2{font-size:17.5px;font-weight:800;letter-spacing:-.03em;line-height:1.4;margin:0 0 8px}
+  p{margin:0 0 8px}
+  .lead{font-size:14.5px;color:var(--ink-2)}
+  .asof{font-size:12px;color:var(--sub)}
+  .box{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:17px 16px;margin-top:12px}
+  .box>:last-child{margin-bottom:0}
+  .dday{font-size:22px;font-weight:900;color:var(--accent-dark);letter-spacing:-.03em;line-height:1.35;margin:0 0 10px}
+  dl{margin:0;display:grid;grid-template-columns:64px 1fr;gap:7px 10px;font-size:14px}
+  dt{font-weight:700;color:var(--sub)}
+  dd{margin:0;color:var(--ink);font-weight:500}
+  .btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .btn{flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;border-radius:12px;font:800 13.5px var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink-2)}
+  .btn.main{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+  label{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:0 0 5px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .f{margin-bottom:10px;min-width:0}
+  .row .f{margin:0}
+  input,select{width:100%;height:46px;border:1px solid #D5D9DF;border-radius:12px;background:#fff;color:var(--ink);font:500 16px var(--sans);padding:0 12px}
+  .out{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:14px;padding:13px 14px;margin:4px 0 10px}
+  .out p{margin:0;font-size:13.5px;color:var(--ink-2)}
+  .out .save{font-size:20px;font-weight:900;color:var(--accent-dark);letter-spacing:-.03em;line-height:1.4}
+  .small{font-size:12.5px;color:var(--sub);line-height:1.65}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+  th,td{padding:9px 4px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--sub);font-weight:700}
+  td:last-child,th:last-child{text-align:right;white-space:nowrap}
+  tr.hi td{font-weight:800;color:var(--accent-dark)}
+  table+p{margin-top:10px}
+  ol,ul{margin:0 0 8px;padding-left:20px;font-size:14px;color:var(--ink-2)}
+  li{margin-bottom:5px}
+  details{border-top:1px solid var(--line);padding:4px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:700;font-size:14px;padding:9px 0}
+  details p{font-size:13.5px;color:var(--ink-2)}
+  footer{margin-top:20px;font-size:12px;color:var(--sub);line-height:1.7}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Article","headline":"2027 자동차세 연납 신청기간·할인율·계산기","inLanguage":"ko-KR","datePublished":"2027-01-01","dateModified":"2027-01-01","mainEntityOfPage":"https://don-dal.github.io/life/car-tax/","image":"https://don-dal.github.io/life/icon-512.png","author":{"@type":"Organization","name":"돈되는달력","url":"https://don-dal.github.io/"}},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"돈되는달력","item":"https://don-dal.github.io/"},
+{"@type":"ListItem","position":2,"name":"생활·세금 달력","item":"https://don-dal.github.io/life/"},
+{"@type":"ListItem","position":3,"name":"2027 자동차세 연납","item":"https://don-dal.github.io/life/car-tax/"}]}]}
+</script>
+<!-- GoatCounter visitor analytics -->
+<script data-goatcounter="https://hiokk.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="app">
+  <a class="back" href="https://don-dal.github.io/life/">← 생활·세금 달력</a>
+  <main>
+    <h1>2027 자동차세 연납,<br><span>2월 1일(월)까지</span></h1>
+    <p class="lead">1년 치 자동차세를 1월에 한 번에 내면 연세액의 약 4.58%를 아낄 수 있어요.</p>
+    <p class="asof">2027.01.01 확인 기준</p>
+
+    <section class="box" aria-label="핵심 요약">
+      <p class="dday" id="dday">1월 16일(토) ~ 2월 1일(월)</p>
+      <dl>
+        <dt>기간</dt><dd>2027.1.16(토) ~ 2.1(월)<br>1월 31일이 일요일이라 하루 늘어나요</dd>
+        <dt>절약</dt><dd>연세액의 약 4.58%</dd>
+        <dt>신청</dt><dd>서울 등록 차량은 이택스·STAX, 그 외 지역은 위택스</dd>
+        <dt>주의</dt><dd>신청만 하고 내지 않으면 할인되지 않아요</dd>
+      </dl>
+      <div class="btns">
+        <a class="btn main" href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스 열기</a>
+        <a class="btn main" href="https://etax.seoul.go.kr" target="_blank" rel="noopener">서울 이택스 열기</a>
+        <button type="button" class="btn" id="ics">내 캘린더에 추가</button>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>내 차는 얼마나 아낄까?</h2>
+      <div class="f"><label for="kind">차종 (비영업용 승용차)</label>
+        <select id="kind"><option value="gas">휘발유·경유·LPG·하이브리드</option><option value="ev">전기차·수소차</option></select></div>
+      <div id="gasFields">
+        <div class="f"><label for="cc">배기량 (cc)</label><input id="cc" type="number" inputmode="numeric" min="1" max="10000" step="1" value="1998"></div>
+        <div class="row">
+          <div class="f"><label for="year">최초 등록연도</label><select id="year"></select></div>
+          <div class="f"><label for="half">등록 시기</label><select id="half"><option value="1">1~6월</option><option value="2">7~12월</option></select></div>
+        </div>
+      </div>
+      <div class="out" aria-live="polite"><p class="save" id="save"></p><p id="detail"></p></div>
+      <p class="small">지방교육세 30%를 포함한 추정액이에요. 지자체 조례, 감면, 끝자리 처리에 따라 달라질 수 있으니 위택스·이택스에 나온 금액으로 확인하세요.</p>
+    </section>
+
+    <section class="box">
+      <h2>왜 5%가 아니라 4.58%일까?</h2>
+      <p>공제 이자율은 연 5%지만, 이미 지나는 1월분에는 적용되지 않아요. 2월 1일부터 12월 31일까지 334일분만 계산합니다.</p>
+      <p><b>334일 ÷ 365일 × 5% = 약 4.58%</b></p>
+      <p class="small">마감일을 2월 1일로 보고 계산하거나 끝자리를 버리는 지자체는 4.56~4.57%로 안내하기도 해요.</p>
+    </section>
+
+    <section class="box">
+      <h2>1월을 놓치면?</h2>
+      <p>3월·6월·9월에도 낼 수 있지만, 늦을수록 할인이 줄어요.</p>
+      <table>
+        <thead><tr><th scope="col">신청·납부 기간</th><th scope="col">연세액 대비</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td>1.16(토) ~ 2.1(월)</td><td>약 4.58%</td></tr>
+          <tr><td>3.16(화) ~ 3.31(수)</td><td>약 3.77%</td></tr>
+          <tr><td>6.16(수) ~ 6.30(수)</td><td>약 2.5%</td></tr>
+          <tr><td>9.16(목) ~ 9.30(목)</td><td>약 1.25%</td></tr>
+        </tbody>
+      </table>
+      <p class="small">6월과 9월은 하반기 세액에만 할인이 적용돼요. 상·하반기 세액이 같은 차를 기준으로 계산했습니다.</p>
+    </section>
+
+    <section class="box">
+      <h2>신청 방법</h2>
+      <ol>
+        <li>차량 등록지를 확인하세요. 서울이면 이택스(앱은 STAX), 그 외 지역이면 위택스입니다.</li>
+        <li>로그인한 뒤 자동차세 연세액(연납) 신청 메뉴로 들어가세요.</li>
+        <li>차량과 공제 후 금액을 확인하고 신청하세요.</li>
+        <li>2월 1일까지 직접 결제하세요. 자동이체로 빠져나가지 않아요.</li>
+      </ol>
+      <p class="small">온라인이 어렵다면 차량 등록지의 시·군·구청 세무부서에 문의하세요.</p>
+    </section>
+
+    <section class="box">
+      <h2>자주 묻는 질문</h2>
+      <details><summary>작년에 연납했는데 또 신청해야 하나요?</summary><p>지자체가 1월에 납부서를 보내줄 수 있어요. 다만 모든 곳이 반드시 보내는 것은 아니니, 납부서가 오지 않으면 위택스·이택스에서 확인하세요.</p></details>
+      <details><summary>연납한 뒤 차를 팔거나 폐차하면요?</summary><p>소유한 날까지만 계산하고, 나머지 기간의 세금은 환급받을 수 있어요. 서울은 이택스·STAX나 관할 구청에서, 그 외 지역은 위택스나 시·군·구청에서 확인하세요.</p></details>
+      <details><summary>다른 지역으로 이사하면 또 내야 하나요?</summary><p>아니요. 그해 연세액을 이미 냈다면 새 주소지에서 다시 부과하지 않아요.</p></details>
+      <details><summary>연납하지 않으면 언제 내나요?</summary><p>보통 6월과 12월에 절반씩 나눠 냅니다. 이때는 연납 할인이 없어요.</p></details>
+    </section>
+
+    <section class="box">
+      <h2>근거</h2>
+      <ul>
+        <li>연납 기간·공제: 지방세법 제128조 제3항, 시행령 제125조</li>
+        <li>세율·차령 경감: 지방세법 제127조, 시행령 제122조</li>
+        <li>마감일 연장: 지방세기본법 제24조</li>
+      </ul>
+      <p class="small">조문은 <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a>에서 볼 수 있어요.</p>
+    </section>
+  </main>
+  <footer>정부·공공기관과 무관한 개인 정리 자료입니다. 금액과 기간은 바뀔 수 있으니 납부 전에 공식 안내를 확인하세요. 계산기에 입력한 값은 저장하거나 전송하지 않아요. 방문 통계는 개인을 식별하지 않는 GoatCounter만 사용합니다.<br><a href="https://don-dal.github.io/">돈되는달력</a> · <a href="https://don-dal.github.io/life/">생활·세금 달력</a></footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var TAX_YEAR = 2027, DAY = 86400000;
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+
+  // D-Day (한국 시간 기준)
+  var k = new Date(Date.now() + 9 * 3600000);
+  var today = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+  var start = Date.UTC(2027, 0, 16), end = Date.UTC(2027, 1, 1);
+  $('dday').textContent = today < start ? '신청 시작까지 D-' + (start - today) / DAY
+    : today < end ? '신청 중 · 마감까지 D-' + (end - today) / DAY
+    : today === end ? '오늘 마감이에요'
+    : '1월 연납은 마감됐어요';
+
+  for (var y = TAX_YEAR - 1; y >= 2014; y--) $('year').add(new Option(y + '년', y));
+  $('year').add(new Option('2013년 이전', 2013));
+  $('year').value = '2023';
+
+  // 차령 경감: 3년부터 연 5%, 12년 이상은 50%
+  function cut(age) { age = Math.min(age, 12); return age < 3 ? 0 : (age - 2) * 0.05; }
+
+  function calc() {
+    var ev = $('kind').value === 'ev', tax;
+    $('gasFields').hidden = ev;
+    if (ev) tax = 100000;
+    else {
+      var cc = Number($('cc').value);
+      if (!(cc > 0 && cc <= 10000)) { $('save').textContent = '배기량을 확인해 주세요'; $('detail').textContent = '자동차등록증에 적힌 cc 숫자를 넣어 주세요.'; return; }
+      var base = cc * (cc <= 1000 ? 80 : cc <= 1600 ? 140 : 200);
+      var age2 = TAX_YEAR - Number($('year').value) + 1;
+      var age1 = $('half').value === '2' ? age2 - 1 : age2;
+      tax = base / 2 * (1 - cut(age1)) + base / 2 * (1 - cut(age2));
+    }
+    var total = tax * 1.3, save = total * 334 / 365 * 0.05;
+    $('save').textContent = '약 ' + won(save) + ' 절약';
+    $('detail').textContent = '연세액 약 ' + won(total) + ' → 연납 약 ' + won(total - save);
+  }
+  ['kind', 'cc', 'year', 'half'].forEach(function (id) { $(id).addEventListener('input', calc); });
+  calc();
+
+  $('ics').addEventListener('click', function () {
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//dondal//car-tax//KO', 'BEGIN:VEVENT',
+      'UID:car-tax-jan-2027@don-dal.github.io', 'DTSTAMP:20270101T000000Z',
+      'DTSTART;VALUE=DATE:20270116', 'DTEND;VALUE=DATE:20270202',
+      'SUMMARY:자동차세 1월 연납 (2/1 마감)', 'URL:https://don-dal.github.io/life/car-tax/',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:자동차세 연납 시작', 'TRIGGER:PT9H', 'END:VALARM',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:자동차세 연납 마감 3일 전', 'TRIGGER:P13DT9H', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    a.download = 'car-tax-2027.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+})();
+</script>
+</body>
+</html>
