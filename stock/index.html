@@ -437,6 +437,10 @@
   .ad b{display:block;margin-top:9px;font-size:15px;font-weight:700;letter-spacing:-.025em;line-height:1.45}
   .ad p{margin:5px 0 0;font-size:12.5px;color:var(--ink-2)}
   .ad a{display:inline-flex;align-items:center;min-height:40px;margin-top:6px;font-size:13px;font-weight:700;color:var(--accent-dark)}
+  .updown{margin:-4px 0 6px}
+  .updown b{font-weight:700}
+  .updown .d{color:#C62828}
+  .updown .u{color:#08765F}
   .calc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
   .calc label{display:block;min-width:0;font-size:12.5px;font-weight:700;color:var(--ink-2)}
   .calc input{display:block;width:100%;height:46px;margin-top:5px;border:1px solid #D5D9DF;border-radius:12px;background:#fff;color:var(--ink);font:500 16px var(--sans);padding:0 12px}
@@ -510,18 +514,20 @@
 
       <section class="box">
         <h2>지수</h2>
-        <div class="tv" style="min-height:420px"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+        <p class="small updown"><b class="d">빨강은 하락</b>, <b class="u">초록은 상승</b>이에요. 국내 증권 앱과 색이 달라요.</p>
+        <div class="tv" style="min-height:376px"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
           <div class="tradingview-widget-copyright small"><a href="https://kr.tradingview.com/" rel="noopener nofollow" target="_blank">시세 제공: TradingView</a></div>
-          <script src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>{"colorTheme": "light", "dateRange": "1M", "showChart": false, "locale": "kr", "isTransparent": true, "showSymbolLogo": true, "showFloatingTooltip": false, "width": "100%", "height": "420", "tabs": [{"title": "지수", "symbols": [{"s": "INDEX:KSIC", "d": "코스피 (종가)"}, {"s": "FOREXCOM:SPXUSD", "d": "S&P 500"}, {"s": "FOREXCOM:NSXUSD", "d": "나스닥 100"}, {"s": "FOREXCOM:DJI", "d": "다우"}, {"s": "CAPITALCOM:VIX", "d": "변동성지수 VIX"}]}]}</script></div></div>
+          <script src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>{"colorTheme": "light", "dateRange": "1M", "showChart": false, "locale": "kr", "isTransparent": true, "showSymbolLogo": true, "showFloatingTooltip": false, "width": "100%", "height": "376", "tabs": [{"title": "지수", "symbols": [{"s": "INDEX:KSIC", "d": "코스피 (종가)"}, {"s": "FOREXCOM:SPXUSD", "d": "S&P 500"}, {"s": "FOREXCOM:NSXUSD", "d": "나스닥 100"}, {"s": "FOREXCOM:DJI", "d": "다우"}, {"s": "CAPITALCOM:VIX", "d": "변동성지수 VIX"}]}]}</script></div></div>
         <p class="small">미국 지수는 지수를 따라 움직이는 상품(CFD) 가격이라 실제 지수와 조금 달라요. 값이 늦을 수 있으니 거래할 때는 증권사 앱에서 확인하세요.</p>
         <div class="btns2"><a class="btn-ghost" href="https://finance.naver.com/sise/sise_index.naver?code=KOSDAQ" target="_blank" rel="noopener">코스닥 보기</a><a class="btn-ghost" href="https://edition.cnn.com/markets/fear-and-greed" target="_blank" rel="noopener">공포·탐욕 지수 (CNN)</a></div>
       </section>
 
       <section class="box" id="fxBox">
         <h2>환율</h2>
-        <div class="tv" style="min-height:360px"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+        <p class="small updown"><b class="d">빨강은 하락</b>, <b class="u">초록은 상승</b>이에요. 국내 증권 앱과 색이 달라요.</p>
+        <div class="tv" style="min-height:316px"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
           <div class="tradingview-widget-copyright small"><a href="https://kr.tradingview.com/" rel="noopener nofollow" target="_blank">시세 제공: TradingView</a></div>
-          <script src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>{"colorTheme": "light", "dateRange": "1M", "showChart": false, "locale": "kr", "isTransparent": true, "showSymbolLogo": true, "showFloatingTooltip": false, "width": "100%", "height": "360", "tabs": [{"title": "환율", "symbols": [{"s": "FX_IDC:USDKRW", "d": "달러/원"}, {"s": "FX_IDC:JPYKRW", "d": "엔/원 (1엔)"}, {"s": "FX_IDC:EURKRW", "d": "유로/원"}, {"s": "FX_IDC:CNYKRW", "d": "위안/원"}]}]}</script></div></div>
+          <script src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>{"colorTheme": "light", "dateRange": "1M", "showChart": false, "locale": "kr", "isTransparent": true, "showSymbolLogo": true, "showFloatingTooltip": false, "width": "100%", "height": "316", "tabs": [{"title": "환율", "symbols": [{"s": "FX_IDC:USDKRW", "d": "달러/원"}, {"s": "FX_IDC:JPYKRW", "d": "엔/원 (1엔)"}, {"s": "FX_IDC:EURKRW", "d": "유로/원"}, {"s": "FX_IDC:CNYKRW", "d": "위안/원"}]}]}</script></div></div>
         <p class="small">은행에서 환전할 때는 수수료가 붙어 여기 나온 값과 달라요.</p>
       </section>
 
