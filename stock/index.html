@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개미달력 · 2027 증시 일정 (FOMC·금통위·CPI·휴장일)</title>
+<meta name="description" content="2027년 FOMC와 한국은행 금리 결정, 미국 CPI·고용지표, 한국·미국 증시 휴장일, 옵션 만기일을 한국 시간으로 정리한 무료 증시 달력입니다. 내 캘린더에 바로 추가할 수 있어요.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://don-dal.github.io/stock/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="개미달력">
+<meta property="og:title" content="개미달력 · 2027 증시 일정 (FOMC·금통위·CPI·휴장일)">
+<meta property="og:description" content="2027년 FOMC와 한국은행 금리 결정, 미국 CPI·고용지표, 한국·미국 증시 휴장일, 옵션 만기일을 한국 시간으로 정리한 무료 증시 달력입니다. 내 캘린더에 바로 추가할 수 있어요.">
+<meta property="og:url" content="https://don-dal.github.io/stock/">
+<meta property="og:image" content="https://don-dal.github.io/stock/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="개미달력">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F6F8;
+    --paper:#FFFFFF;
+    --ink:#191F28;
+    --ink-2:#4E5968;
+    --sub:#6B7684;
+    --muted:#8B95A1;
+    --line:#EAECEF;
+    --line-2:#F2F4F6;
+    --fill:#F2F4F6;
+    --accent:#0E7490;
+    --accent-dark:#155E75;
+    --accent-deep:#164E63;
+    --accent-soft:#E6F6FA;
+    --accent-tint:#F3FAFC;
+    --accent-line:#BEE3EC;
+    --rose:#E11D48;
+    --rose-soft:#FFF1F2;
+    --rose-line:#FECDD6;
+    --amber:#B45309;
+    --amber-soft:#FFF7E6;
+    --amber-line:#F5D9A8;
+    --green:#047857;
+    --green-soft:#E8F7F1;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(25,31,40,.04);
+    --sans:'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:#E9EBEF;color:var(--ink);
+    font-family:var(--sans);font-size:15px;line-height:1.6;letter-spacing:-.01em;
+    word-break:keep-all;overflow-wrap:anywhere;
+    -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  }
+  a{color:inherit}
+  button{font-family:inherit}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+  /* ── App frame ─────────────────────────────── */
+  .app{position:relative;max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg)}
+  @media (min-width:520px){
+    .app{margin-top:24px;min-height:calc(100vh - 24px);box-shadow:0 0 0 1px #E1E4E9,0 24px 60px -30px rgba(25,31,40,.22);border-radius:22px;overflow:hidden}
+  }
+
+  /* ── Family switcher ───────────────────────── */
+  .fam{display:flex;gap:6px;padding:12px 16px 0}
+  .fam-pill{
+    flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;
+    height:32px;padding:0 4px;border-radius:999px;border:1px solid var(--line);
+    background:var(--paper);color:var(--sub);font-size:12px;font-weight:700;letter-spacing:-.02em;
+    text-decoration:none;white-space:nowrap;line-height:1;
+  }
+  .fam-pill:hover{border-color:var(--accent-line);color:var(--accent-dark)}
+  .fam-pill.is-active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800}
+
+  main{padding-bottom:8px}
+  .panel{padding:0 16px}
+
+  /* ── Header ────────────────────────────────── */
+  .home-head{padding:18px 2px 0}
+  .head-top{display:flex;align-items:center;gap:8px}
+  .logo{
+    width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border-radius:9px;
+    background:var(--accent);font-size:15px;line-height:1;
+  }
+  .brand{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .wordmark{font-size:14.5px;font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--ink)}
+  .wordmark-alias{font-size:10.5px;font-weight:500;letter-spacing:-.01em;line-height:1.25;color:var(--muted);white-space:nowrap}
+  .issue-pill{
+    margin-left:auto;font-size:11.5px;font-weight:700;color:var(--sub);
+    background:var(--paper);border:1px solid var(--line);padding:4px 10px;border-radius:999px;
+    white-space:nowrap;line-height:1.3;font-variant-numeric:tabular-nums;
+  }
+  .headline{font-size:25px;font-weight:900;line-height:1.3;letter-spacing:-.045em;margin:10px 0 8px;color:var(--ink)}
+  .headline .hl{color:var(--accent)}
+  .subtitle{font-size:13.5px;color:var(--sub);margin:0;font-weight:500;line-height:1.55}
+  .head-fresh{font-size:11px;color:var(--muted);margin:7px 0 0;font-weight:500;line-height:1.5}
+  .head-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;min-height:28px}
+  .dateline{font-size:11.5px;color:var(--muted);margin:0;font-weight:500;line-height:1.3;white-space:nowrap}
+  .install-pill{
+    display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 11px;border-radius:999px;
+    background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-dark);
+    font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;cursor:pointer;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .install-pill .em{font-size:12.5px;line-height:1}
+  .install-pill:hover,.install-pill:focus-visible{background:#fff;border-color:var(--accent)}
+
+  /* ── Summary ───────────────────────────────── */
+  .summary{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .sum-main{margin:0;font-size:13px;font-weight:700;color:var(--ink);line-height:1.5;letter-spacing:-.02em}
+  .sum-main b{color:var(--accent-dark)}
+  .sum-sub{margin:5px 0 0;font-size:12px;color:var(--sub);line-height:1.55}
+  .sum-sub b{color:var(--ink-2);font-weight:700}
+
+  /* ── Chips ─────────────────────────────────── */
+  .chips{
+    position:sticky;top:0;z-index:20;margin:10px -16px 0;padding:10px 16px;
+    background:rgba(245,246,248,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    border:1px solid var(--line);background:var(--paper);color:var(--sub);
+    font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;min-height:36px;
+    cursor:pointer;white-space:nowrap;letter-spacing:-.02em;line-height:1.2;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .chip .n{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800}
+  .chip[aria-pressed="true"] .n{color:rgba(255,255,255,.82)}
+
+  /* ── Cards ─────────────────────────────────── */
+  .cards{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px 15px 14px;box-shadow:var(--shadow);scroll-margin-top:70px}
+  .card.is-closed{opacity:.66}
+  .card.flash{border-color:var(--accent-line);box-shadow:0 0 0 3px rgba(37,99,235,.10)}
+  .card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;min-height:28px}
+  .badge{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:7px;font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .badge.dday{background:var(--fill);color:var(--ink-2)}
+  .badge.dday.tone-urgent{background:var(--rose-soft);color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose-line)}
+  .badge.dday.tone-active{background:var(--accent-soft);color:var(--accent-dark)}
+  .badge.dday.tone-today{background:var(--accent);color:#fff}
+  .badge.dday.tone-tbd{background:var(--amber-soft);color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber-line)}
+  .badge.dday.tone-done{background:var(--fill);color:var(--muted)}
+  .badge.loan{background:var(--rose-soft);color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose-line)}
+  .badge.cat{background:var(--paper);color:var(--sub);box-shadow:inset 0 0 0 1px var(--line)}
+  .star{
+    margin-left:auto;width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:1px solid var(--line);
+    background:var(--paper);color:#C3C9D1;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;
+  }
+  .star.is-on{color:#F59E0B;border-color:#F6D48B;background:#FFFBEB}
+  .card-title{font-size:16.5px;font-weight:800;line-height:1.42;letter-spacing:-.03em;margin:0 0 4px;color:var(--ink)}
+  .card-line{font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.55;margin:0;letter-spacing:-.02em}
+  .card-period{font-size:12px;color:var(--sub);margin:7px 0 0;line-height:1.55;font-weight:500}
+  .card-period span{display:inline-block;font-size:10.5px;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px;letter-spacing:0}
+
+  details.more{margin-top:12px;border-top:1px solid var(--line-2);padding-top:10px}
+  details.more > summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+    font-size:12.5px;font-weight:800;color:var(--accent-dark);letter-spacing:-.02em;min-height:28px;
+  }
+  details.more > summary::-webkit-details-marker{display:none}
+  details.more > summary::after{content:"";width:7px;height:7px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);margin-right:3px;transition:transform .15s ease}
+  details.more[open] > summary::after{transform:rotate(-135deg)}
+  .facts{display:grid;gap:8px;margin:10px 0 0}
+  .fact{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:start}
+  .fact dt{font-size:11.5px;font-weight:800;color:var(--muted);line-height:1.6;letter-spacing:-.01em}
+  .fact dd{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.62;letter-spacing:-.015em}
+  .fact dd a{color:var(--accent-dark);text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}
+  .meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:11px 0 0;font-size:11px;color:var(--muted);font-weight:500}
+  .cm{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-size:10.5px;font-weight:800;letter-spacing:-.01em}
+  .cm.auto{background:var(--green-soft);color:var(--green)}
+  .cm.manual{background:var(--amber-soft);color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber-line)}
+  .note{margin:8px 0 0;background:var(--fill);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--ink-2);line-height:1.65;letter-spacing:-.015em}
+  .note.manual{border-left:3px solid #F59E0B;background:var(--amber-soft)}
+  .card-actions{display:flex;gap:8px;margin-top:12px}
+  .btn-ics,.btn-ghost{
+    flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;height:40px;border-radius:12px;
+    font-size:12.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;cursor:pointer;white-space:nowrap;
+  }
+  .btn-ics{border:0;background:var(--accent);color:#fff}
+  .btn-ics span[aria-hidden]{margin-left:4px}
+  .btn-ics:hover{background:var(--accent-dark)}
+  .btn-ghost{border:1px solid var(--line);background:var(--paper);color:var(--ink-2);flex:0 0 auto;padding:0 14px}
+  .btn-ghost:hover{border-color:var(--accent-line);color:var(--accent-dark)}
+
+  /* ── Calendar tab ──────────────────────────── */
+  .page-head{padding:24px 2px 2px}
+  .page-kicker{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.08em;margin:0}
+  .page-head h1{font-size:24px;font-weight:800;letter-spacing:-.04em;margin:4px 0 6px;line-height:1.3}
+  .page-head .desc{font-size:13px;color:var(--sub);margin:0;line-height:1.62}
+  .month{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 12px 12px}
+  .month-head{display:flex;flex-direction:column;gap:8px;padding:0 4px 8px}
+  .month-nav{display:flex;align-items:center;gap:6px}
+  .mnav{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+  .mnav:hover{border-color:var(--accent-line);color:var(--accent-dark)}
+  .month-nav h2{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:0 4px;min-width:96px;text-align:center;font-variant-numeric:tabular-nums}
+  .mnav-jump{margin-left:auto;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--sub);font-size:11.5px;font-weight:700;cursor:pointer}
+  .mnav-jump:hover{border-color:var(--accent-line);color:var(--accent-dark)}
+  .legend{display:flex;gap:12px;font-size:11px;color:var(--muted);font-weight:500}
+  .legend span{display:inline-flex;align-items:center;gap:4px}
+  .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .dot.due{background:var(--ink)}
+  .weekdays{display:grid;grid-template-columns:repeat(7,1fr);padding:6px 0 4px;border-top:1px solid var(--line-2)}
+  .weekdays span{text-align:center;font-size:11px;font-weight:700;color:var(--muted)}
+  .weekdays span:first-child{color:#E5607E}
+  .weekdays span:last-child{color:#5B8DEF}
+  .month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+  .day{position:relative;height:46px;border:0;background:none;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:5px 0 0;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .day .num{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:12.5px;font-weight:600;line-height:1}
+  .day.is-sun .num{color:#E5607E}
+  .day.is-sat .num{color:#5B8DEF}
+  .day:hover{background:var(--line-2)}
+  .day.is-today .num{background:var(--accent);color:#fff;font-weight:800}
+  .day.is-sel{box-shadow:inset 0 0 0 1.5px var(--accent-line);background:var(--accent-tint)}
+  .day .dots{display:flex;gap:3px;margin-top:3px;height:5px}
+  .day .dots i{display:block;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .day .dots i.due{background:var(--ink)}
+  .day.blank{cursor:default}
+  .day.blank:hover{background:none}
+  .agenda{margin-top:18px}
+  .agenda h3{font-size:13px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink);padding:0 2px}
+  .agenda h3 small{font-size:11px;font-weight:600;color:var(--muted);margin-left:6px}
+  .ag-list{display:flex;flex-direction:column;gap:6px}
+  .ag-item{width:100%;display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;color:inherit}
+  .ag-item:hover{border-color:var(--accent-line)}
+  .ag-date{font-size:11.5px;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:8px;height:26px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+  .ag-date.tbd{color:var(--amber);background:var(--amber-soft)}
+  .ag-body{min-width:0}
+  .ag-body b{display:block;font-size:13px;font-weight:700;line-height:1.42;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ag-body em{display:block;font-style:normal;font-size:11px;color:var(--muted);line-height:1.45;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ag-sep{font-size:11px;font-weight:700;color:var(--muted);margin:12px 2px 2px}
+  .ag-empty{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:16px;font-size:12.5px;color:var(--sub);text-align:center}
+
+  /* ── AI tools tab ──────────────────────────── */
+  .ai-wrap{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .badge.portal{background:var(--accent-soft);color:var(--accent-dark)}
+  .badge.prompt{background:var(--accent);color:#fff}
+  .tool-desc{font-size:12.5px;color:var(--ink-2);line-height:1.68;letter-spacing:-.015em;margin:9px 0 0}
+  .prompt-box{
+    margin:0;background:var(--fill);border-radius:12px;padding:11px 12px;
+    font-size:12px;line-height:1.7;color:var(--ink-2);white-space:pre-wrap;
+    letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .btn-ics.is-copied{background:var(--accent-deep)}
+  .tool-note{margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;letter-spacing:-.01em}
+  .ai-foot{margin:4px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.65}
+
+  /* ── Saved tab ─────────────────────────────── */
+  .saved-empty{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px 20px;text-align:center}
+  .empty-ico{font-size:26px;color:#C3C9D1;line-height:1}
+  .saved-empty h2{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:10px 0 6px}
+  .saved-empty p{font-size:13px;color:var(--sub);margin:0 auto;line-height:1.68;max-width:290px}
+  .btn-primary{margin-top:18px;border:0;background:var(--accent);color:#fff;border-radius:12px;height:42px;padding:0 20px;font-size:13px;font-weight:800;cursor:pointer}
+  .btn-primary:hover{background:var(--accent-dark)}
+  #savedList{margin-top:16px}
+
+  /* ── Footer ────────────────────────────────── */
+  .site-footer{padding:22px 16px 104px}
+  .foot-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .foot-strong{font-size:12px;font-weight:800;color:var(--ink);margin:0}
+  .foot-note{font-size:11.5px;color:var(--sub);line-height:1.72;margin:8px 0 0}
+  .foot-links{display:flex;flex-wrap:nowrap;gap:5px;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
+  .foot-links a{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 6px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:11px;font-weight:700;color:var(--sub);text-decoration:none;white-space:nowrap}
+  .foot-links a:hover{border-color:var(--accent-line);color:var(--accent-dark)}
+  .foot-sign{margin:14px 0 0;font-size:11px;color:var(--muted);line-height:1.6;text-align:center}
+  .foot-sign a{color:var(--sub);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+  .foot-sign a:hover{color:var(--accent-dark);border-color:var(--accent-line)}
+
+  /* ── Tab bar ───────────────────────────────── */
+  .tabbar{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:30;width:100%;max-width:480px;
+    display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.97);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);
+    padding:4px 6px calc(4px + env(safe-area-inset-bottom));
+  }
+  @media (min-width:520px){
+    .tabbar{bottom:14px;width:calc(100% - 28px);max-width:440px;border:1px solid var(--line);border-radius:24px;padding:4px 6px;box-shadow:0 16px 36px -18px rgba(25,31,40,.28)}
+  }
+  .tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:58px;border:0;background:none;color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;border-radius:14px;letter-spacing:-.01em;padding:6px 0;transition:color .15s ease}
+  .tab-ico{position:relative;display:grid;place-items:center;width:44px;height:26px}
+  .tab-ico svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tab[aria-selected="true"]{color:var(--ink);font-weight:800}
+  .tab[aria-selected="true"] .tab-ico{color:var(--accent)}
+  .tab-badge{position:absolute;top:-4px;right:1px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--accent);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;line-height:1;letter-spacing:0}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,10px);
+    width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;
+    font-size:13px;font-weight:600;line-height:1.45;text-align:center;box-shadow:0 14px 34px rgba(25,31,40,.22);
+    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (min-width:520px){.toast{bottom:104px}}
+  @media (max-width:360px){
+    .headline{font-size:23px}
+    .card{padding:14px 13px 12px}
+    .fact{grid-template-columns:54px 1fr;gap:7px}
+    .card-title{font-size:15.5px}
+    .fam-pill{font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+
+  /* ── 홈 화면에 추가 안내 시트 ──────────────── */
+  .ig-backdrop{
+    position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(17,24,39,.5);opacity:0;transition:opacity .18s ease;
+  }
+  .ig-backdrop[hidden]{display:none !important}
+  .ig-backdrop.open{opacity:1}
+  .ig-sheet{
+    width:100%;max-width:480px;max-height:90vh;max-height:90dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:#fff;border-radius:24px 24px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));
+    transform:translateY(26px);transition:transform .2s ease;box-shadow:0 -14px 44px rgba(17,24,39,.22);
+    overscroll-behavior:contain;
+  }
+  .ig-backdrop.open .ig-sheet{transform:none}
+  .ig-sheet.dragging{transition:none}
+  .ig-handle,.ig-head{touch-action:none}
+  @media (min-width:520px){
+    .ig-backdrop{align-items:center}
+    .ig-sheet{max-width:440px;margin:0 16px;border-radius:24px;padding:10px 18px 18px}
+  }
+  .ig-handle{width:38px;height:4px;border-radius:999px;background:#DDE1E6;margin:0 auto 9px}
+  .ig-head{display:flex;align-items:center;gap:10px}
+  .ig-head h2{flex:1;margin:0;font-size:17.5px;font-weight:800;letter-spacing:-.03em;line-height:1.35;color:var(--ink)}
+  .ig-close{
+    flex:0 0 32px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;
+    color:var(--sub);display:grid;place-items:center;padding:0;cursor:pointer;
+  }
+  .ig-close svg{width:13px;height:13px}
+  .ig-close:hover{border-color:var(--accent-line);color:var(--accent-dark)}
+  .ig-lead{margin:3px 0 8px;font-size:12.5px;color:var(--sub);line-height:1.55;font-weight:500}
+  .ig-os{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--fill);border-radius:12px;padding:4px;margin:0 0 9px}
+  .ig-os-tab{
+    height:34px;border:0;border-radius:9px;background:transparent;color:var(--sub);
+    font-size:12px;font-weight:700;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1;
+  }
+  .ig-os-tab[aria-selected="true"]{background:#fff;color:var(--accent-dark);font-weight:800;box-shadow:0 1px 3px rgba(17,24,39,.14)}
+  .ig-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ig-step{background:var(--accent-tint);border:1px solid var(--accent-line);border-radius:14px;padding:7px 8px 8px}
+  .ig-ill{max-width:318px;margin:0 auto;border-radius:10px;overflow:hidden}
+  .ig-ill svg{display:block;width:100%;height:auto}
+  .ig-cap{display:flex;align-items:center;gap:7px;margin-top:6px;padding:0 3px}
+  .ig-num{
+    flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;
+    font-size:11.5px;font-weight:800;display:grid;place-items:center;line-height:1;font-variant-numeric:tabular-nums;
+  }
+  .ig-cap p{margin:0;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.45;letter-spacing:-.02em}
+  .ig-cap b{color:var(--ink);font-weight:800}
+  .ig-inapp{
+    display:flex;gap:7px;align-items:flex-start;margin:10px 0 0;
+    background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:12px;padding:9px 11px;
+    font-size:11.5px;color:var(--amber);line-height:1.55;letter-spacing:-.015em;font-weight:600;
+  }
+  .ig-inapp svg{flex:0 0 14px;width:14px;height:14px;margin-top:2px}
+  .ig-note{margin:9px 2px 0;font-size:11px;color:var(--muted);line-height:1.6}
+  .ig-quick{margin:2px 0 10px}
+  .ig-now{
+    width:100%;padding:14px 16px;border:0;border-radius:14px;background:var(--accent);color:#fff;
+    font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:-.02em;line-height:1.25;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    box-shadow:0 6px 16px rgba(17,24,39,.16),0 2px 4px rgba(17,24,39,.08);
+  }
+  .ig-now:hover{background:var(--accent-dark)}
+  .ig-now:active{transform:translateY(1px)}
+  .ig-quick-cap{margin:6px 2px 0;font-size:11px;font-weight:500;color:var(--muted);line-height:1.5;text-align:center}
+
+  /* 인라인 SVG 안내 그림 */
+  .ig-svg text{font-family:var(--sans)}
+  .sv-frame{fill:#fff;stroke:#E1E5EB;stroke-width:1.3}
+  .sv-dim{fill:#F1F3F6;stroke:#E1E5EB;stroke-width:1.3}
+  .sv-bar{fill:#F1F3F6}
+  .sv-line{fill:#E3E7EC}
+  .sv-txt{fill:#7B8794;font-weight:600}
+  .sv-mute{fill:#8B95A1;font-weight:500}
+  .sv-dark{fill:#191F28;font-weight:800}
+  .sv-acc{fill:var(--accent)}
+  .sv-acc-soft{fill:var(--accent-soft)}
+  .sv-acc-txt{fill:var(--accent-dark);font-weight:800}
+  .sv-ring{fill:var(--accent-soft);fill-opacity:.78;stroke:var(--accent);stroke-width:2.2}
+  .sv-ring-open{fill:none;stroke:var(--accent);stroke-width:2.2}
+  .sv-ripple{fill:none;stroke:var(--accent);stroke-opacity:.24;stroke-width:1.6}
+  .sv-ic{fill:none;stroke:#8B95A1;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .sv-acc-stroke{fill:none;stroke:var(--accent-dark);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ── 개미달력 ── */
+  .box{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:12px}
+  .box h2{font-size:16.5px;font-weight:800;letter-spacing:-.03em;margin:0 0 8px;line-height:1.4}
+  .box p{margin:0 0 8px;font-size:13.5px;color:var(--ink-2)}
+  .box>:last-child{margin-bottom:0}
+  .today{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff;margin-top:16px}
+  .today h2{color:#fff}.today p{color:#CFE6EE}
+  .ev{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .ev:first-child{border-top:0;padding-top:2px}
+  .ev-when{flex:0 0 74px;font-size:12px;font-weight:700;color:var(--sub);line-height:1.5;font-variant-numeric:tabular-nums}
+  .ev-when b{display:block;font-size:13px;color:var(--accent-dark)}
+  .ev-body{min-width:0;flex:1}
+  .ev-body b{display:block;font-size:14px;font-weight:700;color:var(--ink);line-height:1.45}
+  .ev-body span{display:block;font-size:12.5px;color:var(--sub);line-height:1.6}
+  .today .ev{border-color:rgba(255,255,255,.16)}
+  .today .ev-when,.today .ev-body span{color:#B5D6E0}.today .ev-when b,.today .ev-body b{color:#fff}
+  .ev-add{flex:0 0 36px;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:15px;cursor:pointer;padding:0}
+  .mk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .mk div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 12px;font-size:12px;color:var(--sub);line-height:1.5}
+  .mk b{display:block;font-size:13.5px;color:var(--ink)}
+  .day .dots i.rate{background:#E11D48}.day .dots i.data{background:#0E7490}.day .dots i.off{background:#8B95A1}.day .dots i.exp{background:#F59E0B}
+  .legend i.rate{background:#E11D48}.legend i.data{background:#0E7490}.legend i.off{background:#8B95A1}.legend i.exp{background:#F59E0B}
+  .legend{flex-wrap:wrap}
+  .chips.in{position:static;margin:0 0 6px;padding:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;flex-wrap:wrap}
+  .wide{display:flex;width:100%;min-height:44px;margin-top:10px}
+  .btns2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .btns2 a,.btns2 button{flex:1 1 130px;min-height:44px;height:auto}
+  .tv{min-height:420px}
+  .small{font-size:12px !important;color:var(--sub) !important;line-height:1.65}
+  .box details{border-top:1px solid var(--line);padding:2px 0}.box details:first-of-type{border-top:0}
+  .box summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:10px 0}
+  .box ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-2)}.box li{margin-bottom:5px}
+  .box a:not(.btn-ghost):not(.btn-ics){color:var(--accent-dark)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "개미달력", "url": "https://don-dal.github.io/stock/", "inLanguage": "ko-KR", "applicationCategory": "ReferenceApplication", "operatingSystem": "웹 브라우저", "description": "2027년 FOMC와 한국은행 금리 결정, 미국 CPI·고용지표, 한국·미국 증시 휴장일, 옵션 만기일을 한국 시간으로 정리한 무료 증시 달력입니다. 내 캘린더에 바로 추가할 수 있어요.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "돈되는달력", "item": "https://don-dal.github.io/"}, {"@type": "ListItem", "position": 2, "name": "개미달력", "item": "https://don-dal.github.io/stock/"}]}]}</script>
+<script data-goatcounter="https://hiokk.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="app">
+  <main>
+    <div class="panel">
+      <header class="home-head">
+        <div class="head-top">
+          <span class="logo" aria-hidden="true">🐜</span>
+          <span class="brand"><span class="wordmark">개미달력</span><a class="wordmark-alias" href="https://don-dal.github.io/">← 돈되는달력</a></span>
+          <button type="button" class="install-pill" id="installOpen" style="margin-left:auto" aria-haspopup="dialog" aria-controls="installBackdrop"><span class="em" aria-hidden="true">📲</span>홈 화면에 추가</button>
+        </div>
+        <h1 class="headline">2027 증시 일정,<br><span class="hl">한국 시간</span>으로 한눈에</h1>
+        <p class="subtitle">금리 결정, 물가·고용 발표, 휴장일, 만기일만 모았어요</p>
+        <p class="head-fresh">일정 마지막 확인 2027.01.02 · 공식 발표 기준</p>
+      </header>
+
+      <section class="box today" aria-labelledby="todayTitle">
+        <h2 id="todayTitle">오늘 볼 것</h2>
+        <div id="todayList"><p>일정을 불러오는 중이에요.</p></div>
+      </section>
+      <div class="mk" id="market" aria-label="장 운영"></div>
+
+      <section class="month" aria-label="월간 달력" style="margin-top:12px">
+        <div class="month-head">
+          <div class="month-nav">
+            <button type="button" class="mnav" id="prev" aria-label="이전 달"><span aria-hidden="true">‹</span></button>
+            <h2 id="mTitle" aria-live="polite">2027년 1월</h2>
+            <button type="button" class="mnav" id="next" aria-label="다음 달"><span aria-hidden="true">›</span></button>
+            <button type="button" class="mnav-jump" id="jump">오늘</button>
+          </div>
+          <div class="legend"><span><i class="dot rate"></i>금리</span><span><i class="dot data"></i>물가·고용</span><span><i class="dot off"></i>휴장·시간</span><span><i class="dot exp"></i>만기</span></div>
+        </div>
+        <div class="weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div class="month-grid" id="grid"></div>
+      </section>
+
+      <section class="box">
+        <h2 id="listTitle">다가오는 일정</h2>
+        <div class="chips in" id="chips" role="group" aria-label="분류"></div>
+        <div id="list"></div>
+        <button type="button" class="btn-ghost wide" id="more">더 보기</button>
+        <button type="button" class="btn-ics wide" id="addAll">금리 결정일 모두 내 캘린더에 담기</button>
+      </section>
+
+      <section class="box">
+        <h2>지수·환율</h2>
+        <div class="tv"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+          <div class="tradingview-widget-copyright small"><a href="https://kr.tradingview.com/" rel="noopener nofollow" target="_blank">시세 제공: TradingView</a></div>
+          <script src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>{"colorTheme": "light", "dateRange": "1M", "showChart": false, "locale": "kr", "isTransparent": true, "showSymbolLogo": true, "showFloatingTooltip": false, "width": "100%", "height": "420", "tabs": [{"title": "지수", "symbols": [{"s": "INDEX:KSIC", "d": "코스피 (종가)"}, {"s": "FOREXCOM:SPXUSD", "d": "S&P 500"}, {"s": "FOREXCOM:NSXUSD", "d": "나스닥 100"}, {"s": "FOREXCOM:DJI", "d": "다우"}, {"s": "CAPITALCOM:VIX", "d": "변동성지수 VIX"}]}, {"title": "환율", "symbols": [{"s": "FX_IDC:USDKRW", "d": "달러/원"}, {"s": "FX_IDC:JPYKRW", "d": "엔/원 (1엔)"}, {"s": "FX_IDC:EURKRW", "d": "유로/원"}, {"s": "FX_IDC:CNYKRW", "d": "위안/원"}]}]}</script></div></div>
+        <p class="small">미국 지수는 지수를 따라 움직이는 상품(CFD) 가격이라 실제 지수와 조금 달라요. 값이 늦을 수 있으니 거래할 때는 증권사 앱에서 확인하세요.</p>
+        <div class="btns2"><a class="btn-ghost" href="https://finance.naver.com/sise/sise_index.naver?code=KOSDAQ" target="_blank" rel="noopener">코스닥 보기</a><a class="btn-ghost" href="https://edition.cnn.com/markets/fear-and-greed" target="_blank" rel="noopener">공포·탐욕 지수 (CNN)</a></div>
+      </section>
+
+      <section class="box">
+        <h2>알아두면 좋은 것</h2>
+        <details><summary>공포·탐욕 지수는 어떻게 읽나요?</summary><p>0에 가까울수록 공포, 100에 가까울수록 탐욕이 강하다는 뜻이에요. 미국 주식시장의 분위기를 보여줄 뿐, 앞으로 오르거나 내린다는 신호는 아니에요.</p></details>
+        <details><summary>FOMC 결과는 왜 새벽에 나오나요?</summary><p>미국 동부 시간 오후 2시에 발표해서예요. 한국 시간으로는 다음 날 새벽 4시, 서머타임 기간에는 새벽 3시입니다.</p></details>
+        <details><summary>2027년 12월에는 FOMC가 없나요?</summary><p>네. 연준이 2026년 11월에 일정을 바꿔서 올해 마지막 금리 결정은 11월 16~17일이에요. 10월 회의에서는 금리를 정하지 않아요.</p></details>
+        <details><summary>미국 장은 한국 시간으로 언제 열리나요?</summary><p>정규장은 밤 11시 30분~다음 날 새벽 6시예요. 서머타임 기간(올해 3월 14일~11월 7일)에는 밤 10시 30분~새벽 5시입니다.</p></details>
+      </section>
+
+      <section class="box">
+        <h2>출처</h2>
+        <ul>
+          <li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm" target="_blank" rel="noopener">미국 연준 2027년 FOMC 일정</a></li>
+          <li>한국은행 2027년 금융통화위원회 일정 (2026.10.29 발표)</li>
+          <li>미국 노동통계국 <a href="https://www.bls.gov/schedule/news_release/cpi.htm" target="_blank" rel="noopener">CPI</a> · <a href="https://www.bls.gov/schedule/news_release/empsit.htm" target="_blank" rel="noopener">고용보고서</a> 일정</li>
+          <li><a href="https://www.nyse.com/trade/hours-calendars" target="_blank" rel="noopener">뉴욕증권거래소 휴장일</a> · 한국거래소 휴장일</li>
+          <li>만기일은 거래소 규칙(한국 둘째 목요일, 미국 셋째 금요일)에 휴장일을 반영해 계산</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer" style="padding-bottom:28px">
+    <div class="foot-card">
+      <p class="foot-strong">투자 권유가 아닌 일정 정리 자료입니다</p>
+      <p class="foot-note">특정 종목이나 매수·매도를 추천하지 않아요. 일정은 바뀔 수 있으니 중요한 날은 공식 발표를 확인하세요. 투자 판단과 책임은 본인에게 있습니다. 시세 영역은 TradingView에서 불러오며, 방문 통계는 개인을 식별하지 않는 GoatCounter만 사용합니다.</p>
+      <p class="foot-sign"><a href="https://don-dal.github.io/">돈되는달력</a> · 개미달력 · 2027.01.02</p>
+    </div>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+window.__STOCK__ = [{"d":"2027-01-01","t":"","cat":"off","c":"kr","title":"한국 증시 휴장 · 신정","note":"코스피·코스닥 모두 쉬어요.","key":0},{"d":"2027-01-01","t":"","cat":"off","c":"us","title":"미국 증시 휴장 · 새해","note":"미국 날짜 기준이에요. 한국 시간으로 이날 밤에 장이 열리지 않아요.","key":0},{"d":"2027-01-04","t":"10:00","cat":"off","c":"kr","title":"새해 첫 거래일 · 오전 10시 개장","note":"평소보다 1시간 늦게 열고, 마감은 오후 3시 30분으로 같아요.","key":1},{"d":"2027-01-08","t":"22:30","cat":"data","c":"us","title":"미국 고용보고서 12월분","note":"비농업 취업자 수와 실업률이 함께 나와요.","key":1},{"d":"2027-01-13","t":"22:30","cat":"data","c":"us","title":"미국 소비자물가 (CPI) 12월분","note":"물가가 예상과 다르면 금리 전망과 환율이 함께 움직이기 쉬워요.","key":1},{"d":"2027-01-14","t":"","cat":"rate","c":"kr","title":"한국은행 기준금리 결정","note":"금융통화위원회 통화정책방향 결정회의. 결과는 보통 오전에 나와요.","key":1},{"d":"2027-01-14","t":"","cat":"exp","c":"kr","title":"한국 옵션 만기","note":"장 마감 무렵 거래가 몰려 변동이 커질 수 있어요.","key":0},{"d":"2027-01-15","t":"","cat":"exp","c":"us","title":"미국 월간 옵션 만기","note":"미국 날짜 기준이에요. 한국 시간으로는 이날 밤부터 다음 날 새벽이에요.","key":0},{"d":"2027-01-18","t":"","cat":"off","c":"us","title":"미국 증시 휴장 · 마틴 루서 킹 데이","note":"미국 날짜 기준이에요. 한국 시간으로 이날 밤에 장이 열리지 않아요.","key":0},{"d":"2027-01-28","t":"04:00","cat":"rate","c":"us","title":"미국 기준금리 발표 (FOMC)","note":"현지 1월 27일 오후 2시 발표. 30분 뒤 의장 기자회견이 있어요.","key":1},{"d":"2027-02-05","t":"22:30","cat":"data","c":"us","title":"미국 고용보고서 1월분","note":"비농업 취업자 수와 실업률이 함께 나와요.","key":1},{"d":"2027-02-08","t":"","cat":"off","c":"kr","title":"한국 증시 휴장 · 설날 연휴","note":"코스피·코스닥 모두 쉬어요.","key":0},{"d":"2027-02-09","t":"","cat":"off","c":"kr","title":"한국 증시 휴장 · 설날 대체공휴일","note":"코스피·코스닥 모두 쉬어요.","key":0},{"d":"2027-02-11","t":"","cat":"exp","c":"kr","title":"한국 옵션 만기","note":"장 마감 무렵 거래가 몰려 변동이 커질 수 있어요.","key":0},{"d":"2027-02-11","t":"22:30","cat":"data","c":"us","title":"미국 소비자물가 (CPI) 1월분","note":"물가가 예상과 다르면 금리 전망과 환율이 함께 움직이기 쉬워요.","key":1},{"d":"2027-02-15","t":"","cat":"off","c":"us","title":"미국 증시 휴장 · 대통령의 날","note":"미국 날짜 기준이에요. 한국 시간으로 이날 밤에 장이 열리지 않아요.","key":0},{"d":"2027-02-19","t":"","cat":"exp","c":"us","title":"미국 월간 옵션 만기","note":"미국 날짜 기준이에요. 한국 시간으로는 이날 밤부터 다음 날 새벽이에요.","key":0},{"d":"2027-02-25","t":"","cat":"rate","c":"kr","title":"한국은행 기준금리 결정","note":"금융통화위원회 통화정책방향 결정회의. 결과는 보통 오전에 나와요.","key":1},{"d":"2027-03-01","t":"","cat":"off","c":"kr","title":"한국 증시 휴장 · 삼일절","note":"코스피·코스닥 모두 쉬어요.","key":0},{"d":"2027-03-05","t":"22:30","cat":"data","c":"us","title":"미국 고용보고서 2월분","note":"비농업 취업자 수와 실업률이 함께 나와요.","key":1},{"d":"2027-03-10","t":"22:30","cat":"data","c":"us","title":"미국 소비자물가 (CPI) 2월분","note":"물가가 예상과 다르면 금리 전망과 환율이 함께 움직이기 쉬워요.","key":1},{"d":"2027-03-11","t":"","cat":"exp","c":"kr","title":"한국 선물·옵션 동시만기","note":"장 마감 무렵 거래가 몰려 변동이 커질 수 있어요.","key":0},{"d":"2027-03-15","t":"","cat":"off","c":"us","title":"미국 서머타임 시작","note":"이날부터 미국 정규장이 한국 시간 밤 10시 30분~새벽 5시로 1시간 당겨져요.","key":0},{"d":"2027-03-18","t":"03:00","cat":"rate","c":"us","title":"미국 기준금리 발표 (FOMC)","note":"현지 3월 17일 오후 2시 발표. 30분 뒤 의장 기자회견이 있어요.","key":1},{"d":"2027-03-19","t":"","cat":"exp","c":"us","title":"미국 선물·옵션 동시만기","note":"미국 날짜 기준이에요. 한국 시간으로는 이날 밤부터 다음 날 새벽이에요.","key":0},{"d":"2027-03-26","t":"","cat":"off","c":"us","title":"미국 증시 휴장 · 성금요일","note":"미국 날짜 기준이에요. 한국 시간으로 이날 밤에 장이 열리지 않아요.","key":0},{"d":"2027-04-02","t":"21:30","cat":"data","c":"us","title":"미국 고용보고서 3월분","note":"비농업 취업자 수와 실업률이 함께 나와요.","key":1},{"d":"2027-04-08","t":"","cat":"exp","c":"kr","title":"한국 옵션 만기","note":"장 마감 무렵 거래가 몰려 변동이 커질 수 있어요.","key":0},{"d":"2027-04-09","t":"","cat":"rate","c":"kr","title":"한국은행 기준금리 결정","note":"금융통화위원회 통화정책방향 결정회의. 결과는 보통 오전에 나와요.","key":1},{"d":"2027-04-13","t":"21:30","cat":"data","c":"us","title":"미국 소비자물가 (CPI) 3월분","note":"물가가 예상과 다르면 금리 전망과 환율이 함께 움직이기 쉬워요.","key":1},{"d":"2027-04-16","t":"","cat":"exp","c":"us","title":"미국 월간 옵션 만기","note":"미국 날짜 기준이에요. 한국 시간으로는 이날 밤부터 다음 날 새벽이에요.","key":0},{"d":"2027-04-29","t":"03:00","cat":"rate","c":"us","title":"미국 기준금리 발표 (FOMC)","note":"현지 4월 28일 오후 2시 발표. 30분 뒤 의장 기자회견이 있어요.","key":1},{"d":"2027-05-03","t":"","cat":"off","c":"kr","title":"한국 증시 휴장 · 노동절 대체공휴일","note":"코스피·코스닥 모두 쉬어요.","key":0},{"d":"2027-05-05","t":"","cat":"off","c":"kr","title":"한국 증시 휴장 · 어린이날","note":"코스피·코스닥 모두 쉬어요.","key":0},{"d":"2027-05-07","t":"21:30","cat":"data","c":"us","title":"미국 고용보고서 4월분","note":"비농업 취업자 수와 실업률이 함께 나와요.","key":1},{"d":"2027-05-12","t":"","cat":"exp","c":"kr","title":"한국 옵션 만기","note":"둘째 목요일이 휴장이라 하루 앞당겨져요. 장 마감 무렵 거래가 몰려 변동이 커질 수 있어요.","key":0},{"d":"2027-05-12","t":"21:30","cat":"data","c":"us","title":"미국 소비자물가 (CPI) 4월분","note":"물가가 예상과 다르면 금리 전망과 환율이 함께 움직이기 쉬워요.","key":1},{"d":"2027-05-13","t":"","cat":"off","c":"kr","title":"한국 증시 휴장 · 부처님오신날","note":"코스피·코스닥 모두 쉬어요.","key":0},{"d":"2027-05-21","t":"","cat":"exp","c":"us","title":"미국 월간 옵션 만기","note":"미국 날짜 기준이에요. 한국 시간으로는 이날 밤부터 다음 날 새벽이에요.","key":0},{"d":"2027-05-27","t":"","cat":"rate","c":"kr","title":"한국은행 기준금리 결정","note":"금융통화위원회 통화정책방향 결정회의. 결과는 보통 오전에 나와요.","key":1},{"d":"2027-05-31","t":"","cat":"off","c":"us","title":"미국 증시 휴장 · 메모리얼 데이","note":"미국 날짜 기준이에요. 한국 시간으로 이날 밤에 장이 열리지 않아요.","key":0},{"d":"2027-06-04","t":"21:30","cat":"data","c":"us","title":"미국 고용보고서 5월분","note":"비농업 취업자 수와 실업률이 함께 나와요.","key":1},{"d":"2027-06-10","t":"","cat":"exp","c":"kr","title":"한국 선물·옵션 동시만기","note":"장 마감 무렵 거래가 몰려 변동이 커질 수 있어요.","key":0},{"d":"2027-06-10","t":"03:00","cat":"rate","c":"us","title":"미국 기준금리 발표 (FOMC)","note":"현지 6월 9일 오후 2시 발표. 30분 뒤 의장 기자회견이 있어요.","key":1},{"d":"2027-06-10","t":"21:30","cat":"data","c":"us","title":"미국 소비자물가 (CPI) 5월분","note":"물가가 예상과 다르면 금리 전망과 환율이 함께 움직이기 쉬워요.","key":1},{"d":"2027-06-17","t":"","cat":"exp","c":"us","title":"미국 선물·옵션 동시만기","note":"셋째 금요일이 휴장이라 하루 앞당겨져요. 미국 날짜 기준이에요. 한국 시간으로는 이날 밤부터 다음 날 새벽이에요.","key":0},{"d":"2027-06-18","t":"","cat":"off","c":"us","title":"미국 증시 휴장 · 준틴스 대체휴일","note":"미국 날짜 기준이에요. 한국 시간으로 이날 밤에 장이 열리지 않아요.","key":0},{"d":"2027-07-02","t":"21:30","cat":"data","c":"us","title":"미국 고용보고서 6월분","note":"비농업 취업자 수와 실업률이 함께 나와요.","key":1},{"d":"2027-07-05","t":"","cat":"off","c":"us","title":"미국 증시 휴장 · 독립기념일 대체휴일","note":"미국 날짜 기준이에요. 한국 시간으로 이날 밤에 장이 열리지 않아요.","key":0},{"d":"2027-07-08","t":"","cat":"exp","c":"kr","title":"한국 옵션 만기","note":"장 마감 무렵 거래가 몰려 변동이 커질 수 있어요.","key":0},{"d":"2027-07-14","t":"21:30","cat":"data","c":"us","title":"미국 소비자물가 (CPI) 6월분","note":"물가가 예상과 다르면 금리 전망과 환율이 함께 움직이기 쉬워요.","key":1},{"d":"2027-07-15","t":"","cat":"rate","c":"kr","title":"한국은행 기준금리 결정","note":"금융통화위원회 통화정책방향 결정회의. 결과는 보통 오전에 나와요.","key":1},{"d":"2027-07-16","t":"","cat":"exp","c":"us","title":"미국 월간 옵션 만기","note":"미국 날짜 기준이에요. 한국 시간으로는 이날 밤부터 다음 날 새벽이에요.","key":0},{"d":"2027-07-19","t":"","cat":"off","c":"kr","title":"한국 증시 휴장 · 제헌절 대체공휴일","note":"코스피·코스닥 모두 쉬어요.","key":0},{"d":"2027-07-29","t":"03:00","cat":"rate","c":"us","title":"미국 기준금리 발표 (FOMC)","note":"현지 7월 28일 오후 2시 발표. 30분 뒤 의장 기자회견이 있어요.","key":1},{"d":"2027-08-06","t":"21:30","cat":"data","c":"us","title":"미국 고용보고서 7월분","note":"비농업 취업자 수와 실업률이 함께 나와요.","key":1},{"d":"2027-08-11","t":"21:30","cat":"data","c":"us","title":"미국 소비자물가 (CPI) 7월분","note":"물가가 예상과 다르면 금리 전망과 환율이 함께 움직이기 쉬워요.","key":1},{"d":"2027-08-12","t":"","cat":"exp","c":"kr","title":"한국 옵션 만기","note":"장 마감 무렵 거래가 몰려 변동이 커질 수 있어요.","key":0},{"d":"2027-08-16","t":"","cat":"off","c":"kr","title":"한국 증시 휴장 · 광복절 대체공휴일","note":"코스피·코스닥 모두 쉬어요.","key":0},{"d":"2027-08-20","t":"","cat":"exp","c":"us","title":"미국 월간 옵션 만기","note":"미국 날짜 기준이에요. 한국 시간으로는 이날 밤부터 다음 날 새벽이에요.","key":0},{"d":"2027-08-26","t":"","cat":"rate","c":"kr","title":"한국은행 기준금리 결정","note":"금융통화위원회 통화정책방향 결정회의. 결과는 보통 오전에 나와요.","key":1},{"d":"2027-09-03","t":"21:30","cat":"data","c":"us","title":"미국 고용보고서 8월분","note":"비농업 취업자 수와 실업률이 함께 나와요.","key":1},{"d":"2027-09-06","t":"","cat":"off","c":"us","title":"미국 증시 휴장 · 노동절","note":"미국 날짜 기준이에요. 한국 시간으로 이날 밤에 장이 열리지 않아요.","key":0},{"d":"2027-09-09","t":"","cat":"exp","c":"kr","title":"한국 선물·옵션 동시만기","note":"장 마감 무렵 거래가 몰려 변동이 커질 수 있어요.","key":0},{"d":"2027-09-14","t":"","cat":"off","c":"kr","title":"한국 증시 휴장 · 추석 연휴","note":"코스피·코스닥 모두 쉬어요.","key":0},{"d":"2027-09-14","t":"21:30","cat":"data","c":"us","title":"미국 소비자물가 (CPI) 8월분","note":"물가가 예상과 다르면 금리 전망과 환율이 함께 움직이기 쉬워요.","key":1},{"d":"2027-09-15","t":"","cat":"off","c":"kr","title":"한국 증시 휴장 · 추석","note":"코스피·코스닥 모두 쉬어요.","key":0},{"d":"2027-09-16","t":"","cat":"off","c":"kr","title":"한국 증시 휴장 · 추석 연휴","note":"코스피·코스닥 모두 쉬어요.","key":0},{"d":"2027-09-16","t":"03:00","cat":"rate","c":"us","title":"미국 기준금리 발표 (FOMC)","note":"현지 9월 15일 오후 2시 발표. 30분 뒤 의장 기자회견이 있어요.","key":1},{"d":"2027-09-17","t":"","cat":"exp","c":"us","title":"미국 선물·옵션 동시만기","note":"미국 날짜 기준이에요. 한국 시간으로는 이날 밤부터 다음 날 새벽이에요.","key":0},{"d":"2027-10-04","t":"","cat":"off","c":"kr","title":"한국 증시 휴장 · 개천절 대체공휴일","note":"코스피·코스닥 모두 쉬어요.","key":0},{"d":"2027-10-08","t":"21:30","cat":"data","c":"us","title":"미국 고용보고서 9월분","note":"비농업 취업자 수와 실업률이 함께 나와요.","key":1},{"d":"2027-10-11","t":"","cat":"off","c":"kr","title":"한국 증시 휴장 · 한글날 대체공휴일","note":"코스피·코스닥 모두 쉬어요.","key":0},{"d":"2027-10-14","t":"","cat":"exp","c":"kr","title":"한국 옵션 만기","note":"장 마감 무렵 거래가 몰려 변동이 커질 수 있어요.","key":0},{"d":"2027-10-14","t":"21:30","cat":"data","c":"us","title":"미국 소비자물가 (CPI) 9월분","note":"물가가 예상과 다르면 금리 전망과 환율이 함께 움직이기 쉬워요.","key":1},{"d":"2027-10-15","t":"","cat":"rate","c":"kr","title":"한국은행 기준금리 결정","note":"금융통화위원회 통화정책방향 결정회의. 결과는 보통 오전에 나와요.","key":1},{"d":"2027-10-15","t":"","cat":"exp","c":"us","title":"미국 월간 옵션 만기","note":"미국 날짜 기준이에요. 한국 시간으로는 이날 밤부터 다음 날 새벽이에요.","key":0},{"d":"2027-10-28","t":"","cat":"rate","c":"us","title":"FOMC 전략 회의 (금리 결정 없음)","note":"현지 10월 26~27일. 연준이 2026년 11월 일정을 바꾸면서 이 회의에서는 금리를 정하지 않아요.","key":0},{"d":"2027-11-05","t":"21:30","cat":"data","c":"us","title":"미국 고용보고서 10월분","note":"비농업 취업자 수와 실업률이 함께 나와요.","key":1},{"d":"2027-11-08","t":"","cat":"off","c":"us","title":"미국 서머타임 종료","note":"이날부터 미국 정규장이 한국 시간 밤 11시 30분~새벽 6시로 돌아가요.","key":0},{"d":"2027-11-10","t":"22:30","cat":"data","c":"us","title":"미국 소비자물가 (CPI) 10월분","note":"물가가 예상과 다르면 금리 전망과 환율이 함께 움직이기 쉬워요.","key":1},{"d":"2027-11-11","t":"","cat":"exp","c":"kr","title":"한국 옵션 만기","note":"장 마감 무렵 거래가 몰려 변동이 커질 수 있어요.","key":0},{"d":"2027-11-18","t":"04:00","cat":"rate","c":"us","title":"미국 기준금리 발표 (FOMC)","note":"현지 11월 17일 오후 2시 발표. 30분 뒤 의장 기자회견이 있어요.","key":1},{"d":"2027-11-19","t":"","cat":"exp","c":"us","title":"미국 월간 옵션 만기","note":"미국 날짜 기준이에요. 한국 시간으로는 이날 밤부터 다음 날 새벽이에요.","key":0},{"d":"2027-11-25","t":"","cat":"rate","c":"kr","title":"한국은행 기준금리 결정","note":"금융통화위원회 통화정책방향 결정회의. 결과는 보통 오전에 나와요.","key":1},{"d":"2027-11-25","t":"","cat":"off","c":"us","title":"미국 증시 휴장 · 추수감사절","note":"미국 날짜 기준이에요. 한국 시간으로 이날 밤에 장이 열리지 않아요.","key":0},{"d":"2027-11-26","t":"","cat":"off","c":"us","title":"미국 증시 조기 마감","note":"한국 시간 27일 새벽 3시에 끝나요. 평소보다 3시간 빨라요.","key":0},{"d":"2027-12-03","t":"22:30","cat":"data","c":"us","title":"미국 고용보고서 11월분","note":"비농업 취업자 수와 실업률이 함께 나와요.","key":1},{"d":"2027-12-09","t":"","cat":"exp","c":"kr","title":"한국 선물·옵션 동시만기","note":"장 마감 무렵 거래가 몰려 변동이 커질 수 있어요.","key":0},{"d":"2027-12-10","t":"22:30","cat":"data","c":"us","title":"미국 소비자물가 (CPI) 11월분","note":"물가가 예상과 다르면 금리 전망과 환율이 함께 움직이기 쉬워요.","key":1},{"d":"2027-12-17","t":"","cat":"exp","c":"us","title":"미국 선물·옵션 동시만기","note":"미국 날짜 기준이에요. 한국 시간으로는 이날 밤부터 다음 날 새벽이에요.","key":0},{"d":"2027-12-24","t":"","cat":"off","c":"us","title":"미국 증시 휴장 · 성탄절 대체휴일","note":"미국 날짜 기준이에요. 한국 시간으로 이날 밤에 장이 열리지 않아요.","key":0},{"d":"2027-12-27","t":"","cat":"off","c":"kr","title":"한국 증시 휴장 · 성탄절 대체공휴일","note":"코스피·코스닥 모두 쉬어요.","key":0},{"d":"2027-12-31","t":"","cat":"off","c":"kr","title":"한국 증시 휴장 · 연말 휴장","note":"코스피·코스닥 모두 쉬어요.","key":0}];
+</script>
+<script>
+(function () {
+  'use strict';
+  var EV = window.__STOCK__, $ = function (id) { return document.getElementById(id); }, DAY = 86400000;
+  var WD = ['일', '월', '화', '수', '목', '금', '토'], FLAG = { kr: '🇰🇷', us: '🇺🇸' };
+  var CATS = [['all', '전체'], ['rate', '금리'], ['data', '물가·고용'], ['off', '휴장·시간'], ['exp', '만기']];
+  var iso = function (ms) { return new Date(ms).toISOString().slice(0, 10); };
+  var ms = function (d) { return Date.parse(d + 'T00:00:00Z'); };
+  var nowK = new Date(Date.now() + 9 * 3600000), today = iso(nowK.getTime()), nowT = nowK.toISOString().slice(11, 16);
+  var tomorrow = iso(ms(today) + DAY);
+  var md = function (d) { var x = new Date(ms(d)); return (x.getUTCMonth() + 1) + '.' + x.getUTCDate() + '(' + WD[x.getUTCDay()] + ')'; };
+  var dd = function (d) { var n = Math.round((ms(d) - ms(today)) / DAY); return n === 0 ? '오늘' : n === 1 ? '내일' : n > 0 ? 'D-' + n : '지남'; };
+  function row(e, add) {
+    var i = EV.indexOf(e);
+    return '<div class="ev"><div class="ev-when"><b>' + md(e.d) + '</b>' + (e.t || '') + ' ' + dd(e.d) + '</div><div class="ev-body"><b>' + FLAG[e.c] + ' ' + e.title + '</b><span>' + e.note + '</span></div>' +
+      (add ? '<button type="button" class="ev-add" data-i="' + i + '" aria-label="' + e.title + ' 캘린더에 추가">📅</button>' : '') + '</div>';
+  }
+
+  // 오늘 남은 일정 + 내일 새벽 7시 이전 일정
+  var tonight = EV.filter(function (e) { return (e.d === today && (!e.t || e.t >= nowT)) || (e.d === tomorrow && e.t && e.t < '07:00'); });
+  var after = EV.filter(function (e) { return e.key && e.d > today && tonight.indexOf(e) < 0; });
+  if (tonight.length) $('todayList').innerHTML = tonight.map(function (e) { return row(e); }).join('');
+  else {
+    $('todayTitle').textContent = after.length ? '오늘은 큰 일정이 없어요' : '올해 남은 일정이 없어요';
+    $('todayList').innerHTML = after.length ? '<p>다음으로 볼 일정이에요.</p>' + row(after[0]) : '<p>새해 일정이 공개되면 추가할게요.</p>';
+  }
+
+  // 장 운영: 날짜 기준 개장 여부
+  var closed = { kr: {}, us: {} };
+  EV.forEach(function (e) { if (e.cat === 'off' && e.title.indexOf('휴장') > -1) closed[e.c][e.d] = e.title.split(' · ')[1]; });
+  function shut(c, d) { var w = new Date(ms(d)).getUTCDay(); return w === 0 || w === 6 ? '주말' : closed[c][d] || ''; }
+  function nextOpen(c) { var t = ms(today) + DAY; while (shut(c, iso(t))) t += DAY; return md(iso(t)); }
+  var dst = today >= '2027-03-15' && today < '2027-11-08';
+  function mk(c, name, hours) {
+    var s = shut(c, today);
+    return '<div><b>' + FLAG[c] + ' ' + name + (s ? ' 쉬는 날' : ' 여는 날') + '</b>' + (s ? s + ' · 다음 개장 ' + nextOpen(c) : hours) + '</div>';
+  }
+  $('market').innerHTML = mk('kr', '한국', (today === '2027-01-04' ? '오전 10시' : '오전 9시') + '~오후 3시 30분') + mk('us', '미국', dst ? '밤 10시 30분~새벽 5시' : '밤 11시 30분~새벽 6시');
+
+  // 월간 달력
+  var curY = 2027, curM = today.slice(0, 4) === '2027' ? +today.slice(5, 7) - 1 : 0, sel = '', cat = 'all', limit = 6;
+  function grid() {
+    $('mTitle').textContent = curY + '년 ' + (curM + 1) + '월';
+    $('prev').disabled = curM === 0; $('next').disabled = curM === 11;
+    var first = new Date(Date.UTC(curY, curM, 1)).getUTCDay(), n = new Date(Date.UTC(curY, curM + 1, 0)).getUTCDate(), h = '';
+    for (var b = 0; b < first; b++) h += '<span class="day blank"></span>';
+    for (var i = 1; i <= n; i++) {
+      var d = iso(Date.UTC(curY, curM, i)), w = (first + i - 1) % 7, es = EV.filter(function (e) { return e.d === d; });
+      var cs = es.map(function (e) { return e.cat; }).filter(function (x, j, a) { return a.indexOf(x) === j; });
+      h += '<button type="button" class="day' + (w === 0 || closed.kr[d] ? ' is-sun' : w === 6 ? ' is-sat' : '') + (d === today ? ' is-today' : '') + (d === sel ? ' is-sel' : '') + '" data-d="' + d + '" aria-label="' + (curM + 1) + '월 ' + i + '일, 일정 ' + es.length + '건"><span class="num">' + i + '</span><span class="dots">' + cs.map(function (c) { return '<i class="' + c + '"></i>'; }).join('') + '</span></button>';
+    }
+    $('grid').innerHTML = h;
+  }
+  function list() {
+    $('chips').innerHTML = CATS.map(function (c) { return '<button type="button" class="chip" data-c="' + c[0] + '" aria-pressed="' + (!sel && cat === c[0]) + '">' + c[1] + '</button>'; }).join('');
+    var a = EV.filter(function (e) { return sel ? e.d === sel : e.d >= today && (cat === 'all' || e.cat === cat); });
+    $('listTitle').textContent = sel ? md(sel) + ' 일정' : '다가오는 일정';
+    $('list').innerHTML = a.length ? a.slice(0, sel ? 99 : limit).map(function (e) { return row(e, true); }).join('') : '<p>' + (sel ? '이날은 등록된 일정이 없어요.' : '남은 일정이 없어요.') + '</p>';
+    $('more').hidden = !sel && a.length <= limit;
+    $('more').textContent = sel ? '다가오는 일정 모두 보기' : '더 보기 (' + (a.length - limit) + '건 남음)';
+  }
+  function move(k) { curM = Math.max(0, Math.min(11, curM + k)); sel = ''; grid(); list(); }
+  $('prev').onclick = function () { move(-1); };
+  $('next').onclick = function () { move(1); };
+  $('jump').onclick = function () { curM = today.slice(0, 4) === '2027' ? +today.slice(5, 7) - 1 : 0; sel = ''; grid(); list(); };
+  $('grid').onclick = function (v) { var b = v.target.closest('[data-d]'); if (!b) return; sel = sel === b.dataset.d ? '' : b.dataset.d; grid(); list(); };
+  $('chips').onclick = function (v) { var b = v.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; sel = ''; limit = 6; grid(); list(); };
+  $('more').onclick = function () { if (sel) { sel = ''; grid(); } else limit += 10; list(); };
+
+  // .ics
+  var toastT;
+  function toast(t) { $('toast').textContent = t; $('toast').classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { $('toast').classList.remove('show'); }, 2200); }
+  function ics(a, name) {
+    var z = function (t) { return new Date(t).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; }, L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//dondal//stock//KO'];
+    a.forEach(function (e) {
+      L.push('BEGIN:VEVENT', 'UID:stock-' + e.d + '-' + e.cat + '-' + e.c + '-' + EV.filter(function (x) { return x.d === e.d && x.cat === e.cat && x.c === e.c; }).indexOf(e) + '@don-dal.github.io', 'DTSTAMP:20270102T000000Z');
+      if (e.t) { var s = Date.parse(e.d + 'T' + e.t + ':00+09:00'); L.push('DTSTART:' + z(s), 'DTEND:' + z(s + 1800000)); }
+      else L.push('DTSTART;VALUE=DATE:' + e.d.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + iso(ms(e.d) + DAY).replace(/-/g, ''));
+      L.push('SUMMARY:' + e.title, 'DESCRIPTION:' + e.note.replace(/,/g, '\\,'), 'URL:https://don-dal.github.io/stock/', 'END:VEVENT');
+    });
+    L.push('END:VCALENDAR', '');
+    var l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([L.join('\r\n')], { type: 'text/calendar;charset=utf-8' })); l.download = name;
+    document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(l.href); }, 2000);
+    toast('캘린더 파일을 받았어요. 열어서 추가하세요.');
+  }
+  $('list').onclick = function (v) { var b = v.target.closest('[data-i]'); if (b) { var e = EV[+b.dataset.i]; ics([e], 'stock-' + e.d + '.ics'); } };
+  var rates = EV.filter(function (e) { return e.cat === 'rate' && e.key && e.d >= today; });
+  if (rates.length) $('addAll').onclick = function () { ics(rates, 'rate-2027.ics'); }; else $('addAll').hidden = true;
+  grid(); list();
+})();
+</script>
+<!-- ══════════ 홈 화면에 추가 안내 시트 ══════════ -->
+<div class="ig-backdrop" id="installBackdrop" hidden>
+  <div class="ig-sheet" id="installSheet" role="dialog" aria-modal="true" aria-labelledby="igTitle">
+    <div class="ig-handle" aria-hidden="true"></div>
+    <div class="ig-head">
+      <h2 id="igTitle">홈 화면에 추가하고 앱처럼 쓰기</h2>
+      <button type="button" class="ig-close" id="installClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="ig-lead">주소창 없이 전체 화면으로 열려요. 아래 3단계만 누르면 홈 화면에 아이콘이 생겨요.</p>
+
+    <div class="ig-quick" id="igQuick" hidden>
+      <button type="button" class="ig-now" id="installNow">📲 바로 설치하기 (1초 완료)</button>
+      <p class="ig-quick-cap">버튼이 안 보이면 아래 3단계로 추가해 주세요</p>
+    </div>
+
+    <div class="ig-os" role="tablist" aria-label="휴대폰 종류 선택">
+      <button type="button" class="ig-os-tab" id="igTabAndroid" role="tab" aria-selected="true" aria-controls="igPanelAndroid" data-os="android">안드로이드 (크롬)</button>
+      <button type="button" class="ig-os-tab" id="igTabIos" role="tab" aria-selected="false" aria-controls="igPanelIos" data-os="ios" tabindex="-1">아이폰 (Safari)</button>
+    </div>
+
+    <!-- 안드로이드 (크롬) -->
+    <div class="ig-panel" id="igPanelAndroid" role="tabpanel" aria-labelledby="igTabAndroid">
+      <ol class="ig-steps">
+        <li class="ig-step">
+          <div class="ig-ill">
+            <svg class="ig-svg" viewBox="0 0 300 104" role="img" aria-label="크롬 오른쪽 위 점 세 개 메뉴를 누르는 그림">
+              <rect x="8" y="6" width="284" height="92" rx="14" class="sv-frame"/>
+              <rect x="20" y="14" width="212" height="22" rx="11" class="sv-bar"/>
+              <rect x="29" y="23" width="6" height="5" rx="1.5" fill="#A9B1BC"/>
+              <path d="M30.3 23v-1.6a1.7 1.7 0 0 1 3.4 0V23" fill="none" stroke="#A9B1BC" stroke-width="1.2"/>
+              <text x="41" y="29.5" font-size="8.5" class="sv-txt">don-dal.github.io</text>
+              <rect x="20" y="46" width="112" height="10" rx="5" class="sv-acc-soft"/>
+              <rect x="20" y="63" width="178" height="7" rx="3.5" class="sv-line"/>
+              <rect x="20" y="75" width="140" height="7" rx="3.5" class="sv-line"/>
+              <circle cx="266" cy="25" r="22" class="sv-ripple"/>
+              <circle cx="266" cy="25" r="16" class="sv-ring"/>
+              <circle cx="266" cy="18.6" r="1.9" class="sv-acc"/>
+              <circle cx="266" cy="25" r="1.9" class="sv-acc"/>
+              <circle cx="266" cy="31.4" r="1.9" class="sv-acc"/>
+            </svg>
+          </div>
+          <div class="ig-cap"><span class="ig-num" aria-hidden="true">1</span><p>오른쪽 위 <b>⋮ (점 3개) 메뉴</b> 누르기</p></div>
+        </li>
+        <li class="ig-step">
+          <div class="ig-ill">
+            <svg class="ig-svg" viewBox="0 0 300 104" role="img" aria-label="크롬 메뉴에서 설치 및 바로가기 만들기를 누르는 그림">
+              <rect x="8" y="6" width="284" height="92" rx="14" class="sv-frame"/>
+              <rect x="20" y="14" width="66" height="22" rx="11" class="sv-bar"/>
+              <rect x="116" y="4" width="180" height="96" rx="12" fill="#fff" stroke="#D6DBE2" stroke-width="1.3"/>
+              <text x="128" y="22" font-size="8.5" class="sv-txt">새 탭</text>
+              <text x="128" y="38" font-size="8.5" class="sv-txt">방문 기록</text>
+              <text x="128" y="54" font-size="8.5" class="sv-txt">공유</text>
+              <rect x="122" y="60" width="168" height="24" rx="8" class="sv-ring"/>
+              <rect x="130" y="66.5" width="11" height="11" rx="3" class="sv-acc-stroke"/>
+              <path d="M135.5 69.2v5.6M132.7 72h5.6" class="sv-acc-stroke"/>
+              <text x="147" y="76" font-size="9.5" class="sv-acc-txt">설치 및 바로가기 만들기</text>
+              <text x="128" y="96" font-size="8.5" class="sv-txt">설정</text>
+            </svg>
+          </div>
+          <div class="ig-cap"><span class="ig-num" aria-hidden="true">2</span><p><b>설치 및 바로가기 만들기</b> 누르기</p></div>
+        </li>
+        <li class="ig-step">
+          <div class="ig-ill">
+            <svg class="ig-svg" viewBox="0 0 300 104" role="img" aria-label="설치 버튼을 눌러 홈 화면에 아이콘을 만드는 그림">
+              <rect x="8" y="6" width="284" height="92" rx="14" class="sv-dim"/>
+              <rect x="44" y="8" width="212" height="84" rx="16" fill="#fff" stroke="#D9DEE5" stroke-width="1.3"/>
+              <rect x="58" y="20" width="30" height="30" rx="9" class="sv-acc"/>
+              <rect x="65" y="27" width="16" height="15" rx="3" fill="#fff"/>
+              <rect x="68" y="24.5" width="3.4" height="6" rx="1.7" fill="#fff"/>
+              <rect x="74.6" y="24.5" width="3.4" height="6" rx="1.7" fill="#fff"/>
+              <rect x="65" y="33" width="16" height="1.4" class="sv-acc"/>
+              <text x="96" y="32" font-size="10.5" class="sv-dark">개미달력</text>
+              <text x="96" y="45.5" font-size="7.8" class="sv-mute">홈 화면에 바로가기가 생겨요</text>
+              <rect x="58" y="62" width="80" height="22" rx="11" class="sv-bar"/>
+              <text x="98" y="76.5" font-size="9" class="sv-txt" text-anchor="middle">취소</text>
+              <rect x="153" y="54" width="98" height="38" rx="19" class="sv-ripple"/>
+              <rect x="162" y="62" width="80" height="22" rx="11" class="sv-acc"/>
+              <text x="202" y="76.5" font-size="9.5" fill="#fff" font-weight="800" text-anchor="middle">설치</text>
+              <rect x="157" y="58" width="90" height="30" rx="15" class="sv-ring-open"/>
+              <circle cx="244" cy="20" r="8.5" class="sv-acc"/>
+              <path d="M240.2 20.2l2.6 2.6 4.6-5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="ig-cap"><span class="ig-num" aria-hidden="true">3</span><p><b>설치</b> 누르기 → 홈 화면에 아이콘 생성 완료!</p></div>
+        </li>
+      </ol>
+    </div>
+
+    <!-- 아이폰 (Safari) -->
+    <div class="ig-panel" id="igPanelIos" role="tabpanel" aria-labelledby="igTabIos" hidden>
+      <ol class="ig-steps">
+        <li class="ig-step">
+          <div class="ig-ill">
+            <svg class="ig-svg" viewBox="0 0 300 104" role="img" aria-label="사파리 아래쪽 가운데 공유 버튼을 누르는 그림">
+              <rect x="8" y="6" width="284" height="92" rx="14" class="sv-frame"/>
+              <rect x="24" y="18" width="118" height="10" rx="5" class="sv-acc-soft"/>
+              <rect x="24" y="36" width="170" height="7" rx="3.5" class="sv-line"/>
+              <rect x="24" y="47" width="130" height="7" rx="3.5" class="sv-line"/>
+              <rect x="22" y="64" width="256" height="24" rx="12" class="sv-bar"/>
+              <path d="M44 71.5l-4.2 4.5 4.2 4.5" class="sv-ic"/>
+              <path d="M78 71.5l4.2 4.5-4.2 4.5" class="sv-ic"/>
+              <path d="M221 70.5h9v11.5l-4.5-3-4.5 3z" class="sv-ic"/>
+              <rect x="257.5" y="72" width="9" height="9" rx="2" class="sv-ic"/>
+              <rect x="261" y="75.5" width="9" height="9" rx="2" class="sv-ic"/>
+              <circle cx="150" cy="76" r="22" class="sv-ripple"/>
+              <circle cx="150" cy="76" r="15" class="sv-ring"/>
+              <rect x="144.6" y="74.4" width="10.8" height="9.6" rx="2.2" class="sv-acc-stroke"/>
+              <path d="M150 79.5V66.4M146.7 69.6L150 66.3l3.3 3.3" class="sv-acc-stroke"/>
+            </svg>
+          </div>
+          <div class="ig-cap"><span class="ig-num" aria-hidden="true">1</span><p>아래 가운데 <b>공유 버튼</b>(↑ 박스) 누르기</p></div>
+        </li>
+        <li class="ig-step">
+          <div class="ig-ill">
+            <svg class="ig-svg" viewBox="0 0 300 104" role="img" aria-label="공유 시트에서 홈 화면에 추가를 누르는 그림">
+              <rect x="8" y="6" width="284" height="92" rx="14" fill="#fff" stroke="#D9DEE5" stroke-width="1.3"/>
+              <rect x="20" y="12" width="15" height="15" rx="4" class="sv-acc"/>
+              <text x="41" y="23.5" font-size="8.5" fill="#374151" font-weight="700">개미달력</text>
+              <circle cx="272" cy="19.5" r="9" fill="#E9ECF1"/>
+              <path d="M269.4 16.9l5.2 5.2M274.6 16.9l-5.2 5.2" fill="none" stroke="#8B95A1" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="20" y1="34" x2="280" y2="34" stroke="#EEF0F3" stroke-width="1"/>
+              <text x="24" y="48" font-size="8.5" class="sv-txt">복사</text>
+              <rect x="16" y="54" width="268" height="24" rx="9" class="sv-ring"/>
+              <rect x="25.5" y="60.5" width="11" height="11" rx="3" class="sv-acc-stroke"/>
+              <path d="M31 63.2v5.6M28.2 66h5.6" class="sv-acc-stroke"/>
+              <text x="43" y="70.5" font-size="9.5" class="sv-acc-txt">홈 화면에 추가</text>
+              <text x="24" y="91" font-size="8.5" class="sv-txt">즐겨찾기에 추가</text>
+            </svg>
+          </div>
+          <div class="ig-cap"><span class="ig-num" aria-hidden="true">2</span><p>메뉴 내려서 <b>홈 화면에 추가</b> 누르기</p></div>
+        </li>
+        <li class="ig-step">
+          <div class="ig-ill">
+            <svg class="ig-svg" viewBox="0 0 300 104" role="img" aria-label="오른쪽 위 추가 버튼을 누르는 그림">
+              <rect x="8" y="6" width="284" height="92" rx="14" class="sv-dim"/>
+              <rect x="22" y="11" width="256" height="82" rx="16" fill="#fff" stroke="#D9DEE5" stroke-width="1.3"/>
+              <text x="36" y="31" font-size="9.5" fill="#8B95A1" font-weight="600">취소</text>
+              <text x="150" y="31" font-size="9.5" class="sv-dark" text-anchor="middle">홈 화면에 추가</text>
+              <rect x="232" y="16" width="40" height="22" rx="11" class="sv-ring"/>
+              <text x="252" y="31.5" font-size="10" class="sv-acc-txt" text-anchor="middle">추가</text>
+              <line x1="22" y1="42" x2="278" y2="42" stroke="#EEF0F3" stroke-width="1"/>
+              <rect x="60" y="52" width="34" height="34" rx="9" class="sv-acc"/>
+              <rect x="68" y="59" width="18" height="17" rx="3.5" fill="#fff"/>
+              <rect x="71.4" y="56" width="3.6" height="7" rx="1.8" fill="#fff"/>
+              <rect x="78.9" y="56" width="3.6" height="7" rx="1.8" fill="#fff"/>
+              <rect x="68" y="65.5" width="18" height="1.6" class="sv-acc"/>
+              <rect x="104" y="54" width="146" height="20" rx="7" fill="#F5F6F8" stroke="#E3E7ED" stroke-width="1"/>
+              <text x="112" y="67.5" font-size="8.8" fill="#374151" font-weight="700">개미달력</text>
+              <text x="104" y="87" font-size="7.8" fill="#9CA3AF">don-dal.github.io</text>
+            </svg>
+          </div>
+          <div class="ig-cap"><span class="ig-num" aria-hidden="true">3</span><p>오른쪽 위 <b>추가</b> 누르기 → 홈 화면에 아이콘 생성 완료!</p></div>
+        </li>
+      </ol>
+    </div>
+
+    <p class="ig-inapp" id="igInapp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.8v5"/><path d="M12 16.1h.01"/></svg>
+      <span>카카오톡·네이버·인스타 안에서 열었다면, 메뉴(⋮) → '다른 브라우저로 열기'로 크롬·Safari에서 열어 주세요.</span>
+    </p>
+    <p class="ig-note">※ 크롬·Safari 주소창에서 https 주소로 연 뒤 추가해 주세요. 홈 화면 아이콘을 누르면 주소창 없는 전체 화면으로 열려요.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var backdrop = document.getElementById('installBackdrop');
+  if (!backdrop) return;
+  var sheet = document.getElementById('installSheet');
+  var openBtn = document.getElementById('installOpen');
+  var closeBtn = document.getElementById('installClose');
+  var tabs = backdrop.querySelectorAll('.ig-os-tab');
+  var panels = { android: document.getElementById('igPanelAndroid'), ios: document.getElementById('igPanelIos') };
+  var installNow = document.getElementById('installNow');
+  var igQuick = document.getElementById('igQuick');
+  var deferredPrompt = null;
+  var lastFocus = null;
+  var historyPushed = false;
+  var drag = null;
+  var DRAG_CLOSE_PX = 75;
+
+  function detectOS() {
+    var ua = navigator.userAgent || '';
+    if (/android/i.test(ua)) return 'android';
+    if (/iphone|ipad|ipod/i.test(ua)) return 'ios';
+    if (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) return 'ios';
+    return 'android';
+  }
+  function selectOS(os) {
+    os = (os === 'ios') ? 'ios' : 'android';
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-os') === os;
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[i].tabIndex = on ? 0 : -1;
+    }
+    panels.android.hidden = os !== 'android';
+    panels.ios.hidden = os !== 'ios';
+    backdrop.setAttribute('data-os', os);
+  }
+  function openSheet() {
+    lastFocus = document.activeElement;
+    selectOS(detectOS());
+    backdrop.hidden = false;
+    void backdrop.offsetWidth;
+    backdrop.classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+    resetDrag();
+    if (!historyPushed) {
+      try { history.pushState({ installSheetOpen: true }, ''); historyPushed = true; } catch (e) {}
+    }
+    try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
+  }
+  function closeSheet(fromPop) {
+    if (backdrop.hidden) return;
+    var popped = fromPop === true;
+    if (!popped && historyPushed) {
+      historyPushed = false;
+      try { if (history.state && history.state.installSheetOpen) history.back(); } catch (e) {}
+    }
+    if (popped) historyPushed = false;
+    resetDrag();
+    backdrop.classList.remove('open');
+    document.documentElement.style.overflow = '';
+    window.setTimeout(function () {
+      if (!backdrop.classList.contains('open')) backdrop.hidden = true;
+    }, 190);
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  window.addEventListener('popstate', function () {
+    if (backdrop.hidden || !backdrop.classList.contains('open')) { historyPushed = false; return; }
+    if (history.state && history.state.installSheetOpen) return;
+    closeSheet(true);
+  });
+  /* ── 시트 손잡이·헤더를 아래로 스와이프해서 닫기 ── */
+  function resetDrag() {
+    drag = null;
+    sheet.classList.remove('dragging');
+    sheet.style.transform = '';
+  }
+  function touchById(list, id) {
+    for (var i = 0; i < list.length; i++) { if (list[i].identifier === id) return list[i]; }
+    return null;
+  }
+  sheet.addEventListener('touchstart', function (e) {
+    if (backdrop.hidden || !backdrop.classList.contains('open')) return;
+    if (e.touches.length !== 1) return;
+    var t = e.touches[0];
+    var tgt = e.target;
+    var inGrab = tgt && tgt.closest && tgt.closest('.ig-handle, .ig-head');
+    if (!inGrab || sheet.scrollTop > 0) return;
+    drag = { id: t.identifier, startY: t.clientY, lastY: t.clientY, startT: Date.now(), dragging: false };
+  }, { passive: true });
+  sheet.addEventListener('touchmove', function (e) {
+    if (!drag) return;
+    var t = touchById(e.touches, drag.id);
+    if (!t) return;
+    var dy = t.clientY - drag.startY;
+    if (dy <= 0) { if (drag.dragging) resetDrag(); return; }
+    if (!drag.dragging) {
+      if (dy < 6) return;
+      drag.dragging = true;
+      sheet.classList.add('dragging');
+    }
+    if (e.cancelable) e.preventDefault();
+    drag.lastY = t.clientY;
+    sheet.style.transform = 'translateY(' + dy + 'px)';
+  }, { passive: false });
+  sheet.addEventListener('touchend', function (e) {
+    if (!drag) return;
+    var d = drag;
+    var t = touchById(e.changedTouches || [], d.id);
+    var endY = t ? t.clientY : d.lastY;
+    var dy = endY - d.startY;
+    var elapsed = Math.max(1, Date.now() - d.startT);
+    var velocity = dy / elapsed;
+    var wasDragging = d.dragging;
+    resetDrag();
+    if (!wasDragging) return;
+    var quickFlick = dy >= 28 && velocity >= 0.45;
+    if (dy > DRAG_CLOSE_PX || quickFlick) closeSheet();
+  });
+  sheet.addEventListener('touchcancel', function () { resetDrag(); });
+  openBtn.addEventListener('click', openSheet);
+  closeBtn.addEventListener('click', closeSheet);
+  backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeSheet(); });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.key === 'Esc') && !backdrop.hidden) closeSheet();
+  });
+  for (var ti = 0; ti < tabs.length; ti++) {
+    tabs[ti].addEventListener('click', function () { selectOS(this.getAttribute('data-os')); });
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (igQuick) igQuick.hidden = false;
+  });
+  if (installNow) {
+    installNow.addEventListener('click', function () {
+      if (!deferredPrompt) { if (igQuick) igQuick.hidden = true; return; }
+      var p = deferredPrompt;
+      deferredPrompt = null;
+      if (igQuick) igQuick.hidden = true;
+      try { p.prompt(); } catch (e) {}
+      if (p.userChoice && p.userChoice.then) { p.userChoice.then(function () {}, function () {}); }
+    });
+  }
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    if (igQuick) igQuick.hidden = true;
+  });
+  // 실제 설치(PWA)용 서비스워커 — network-first pass-through, 캐시 저장 없음
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a.fam-pill, .foot-links a'):null;
+  if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+  if(a.classList.contains('is-active')){e.preventDefault();return;}
+  e.preventDefault();
+  window.location.replace(a.href);
+});
+</script>
+</body>
+</html>
