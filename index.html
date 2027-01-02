@@ -145,8 +145,9 @@
       border: 1px solid var(--c-line); background: #fff; color: var(--c-dark);
       font-size: 10.5px; font-weight: 800; letter-spacing: 0; white-space: nowrap; line-height: 1;
     }
-    .cal-arrow { font-size: 16px; color: var(--muted); text-align: right; line-height: 1; }
-    .cal:hover .cal-arrow { color: var(--c-dark); }
+    .cal-arrow { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; color: #9CA3AF; transition: transform .15s ease, color .15s ease; }
+    .cal-arrow svg { width: 18px; height: 18px; display: block; }
+    .cal:hover .cal-arrow { color: var(--c-dark); transform: translateX(2px); }
     .tb { padding: 18px 0 0; }
     .tb p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
     .tb p strong { color: var(--sub); font-weight: 700; }
@@ -295,7 +296,7 @@
             <span class="cal-sum">소상공인 지원금 · 세무 · 4대보험 일정</span>
             <span class="cal-hls"><span class="cal-hl">부가세 75% 감면</span><span class="cal-hl">고용보험 50~80% 환급</span></span>
           </span>
-          <span class="cal-arrow" aria-hidden="true">→</span>
+          <span class="cal-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </a>
 
         <a class="cal" href="https://don-dal.github.io/work/" data-cal="work" style="--c-soft:#EAF1FF;--c-dark:#1D4ED8;--c-line:#C9DAFB">
@@ -305,7 +306,7 @@
             <span class="cal-sum">연말정산 · 청년 지원금 · 교통비 환급</span>
             <span class="cal-hls"><span class="cal-hl">적금 25% 소급</span><span class="cal-hl">시급 10,700원</span><span class="cal-hl">K-패스 30%</span></span>
           </span>
-          <span class="cal-arrow" aria-hidden="true">→</span>
+          <span class="cal-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </a>
 
         <a class="cal" href="https://don-dal.github.io/life/" data-cal="life" style="--c-soft:#FEF3E2;--c-dark:#B45309;--c-line:#F6DCB4">
@@ -315,7 +316,7 @@
             <span class="cal-sum">자동차세 · 재산세 · 건강검진 · 종합소득세</span>
             <span class="cal-hls"><span class="cal-hl">자동차세 연납 약 4.58% 절약</span></span>
           </span>
-          <span class="cal-arrow" aria-hidden="true">→</span>
+          <span class="cal-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </a>
 
         <a class="cal" href="https://don-dal.github.io/baby/" data-cal="baby" style="--c-soft:#FFE9EE;--c-dark:#BE123C;--c-line:#FBCBD7">
@@ -325,7 +326,7 @@
             <span class="cal-sum">부모급여 · 첫만남이용권 · 육아휴직 · 주거 지원</span>
             <span class="cal-hls"><span class="cal-hl">부모급여 0세 월 100만</span><span class="cal-hl">첫만남이용권 첫째 200만</span></span>
           </span>
-          <span class="cal-arrow" aria-hidden="true">→</span>
+          <span class="cal-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </a>
 
         <a class="cal" href="https://don-dal.github.io/stock/" data-cal="stock" style="--c-soft:#E6F6FA;--c-dark:#155E75;--c-line:#BEE3EC">
@@ -335,7 +336,7 @@
             <span class="cal-sum">금리 결정 · CPI · 휴장일 · 만기일 · 환율</span>
             <span class="cal-hls"><span class="cal-hl">미국 CPI 1.13</span><span class="cal-hl">한은 금리 1.14</span><span class="cal-hl">FOMC 1.28</span></span>
           </span>
-          <span class="cal-arrow" aria-hidden="true">→</span>
+          <span class="cal-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </a>
       </div>
 
@@ -348,7 +349,7 @@
             <span class="cal-top"><span class="cal-name">청년미래적금</span><span class="cal-count">지방 중소기업 청년</span></span>
             <span class="cal-sum">기존 우대형 <b class="hl-num">25%</b> 소급 · 1.8(금) 18시 마감</span>
           </span>
-          <span class="cal-arrow" aria-hidden="true">→</span>
+          <span class="cal-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </a>
         <a class="cal" data-until="2027-02-28" href="https://don-dal.github.io/work/year-end-tax/" style="--c-soft:#EAF1FF;--c-dark:#1D4ED8;--c-line:#C9DAFB">
           <span class="cal-ico" aria-hidden="true">📄</span>
@@ -356,7 +357,7 @@
             <span class="cal-top"><span class="cal-name">연말정산 간소화</span><span class="cal-count">직장인</span></span>
             <span class="cal-sum"><b class="hl-num">1.15</b> 개통 예정 · 회사에 낼 공제 서류 챙기기</span>
           </span>
-          <span class="cal-arrow" aria-hidden="true">→</span>
+          <span class="cal-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </a>
         <a class="cal" data-until="2027-01-25" href="https://don-dal.github.io/sbiz-radar/vat/" style="--c-soft:#E8F7F1;--c-dark:#047857;--c-line:#C6EBDD">
           <span class="cal-ico" aria-hidden="true">🧮</span>
@@ -364,7 +365,7 @@
             <span class="cal-top"><span class="cal-name">부가세 확정신고</span><span class="cal-count">사장님</span></span>
             <span class="cal-sum"><b class="hl-num">1.25</b>까지 신고·납부 · 준비자료 확인</span>
           </span>
-          <span class="cal-arrow" aria-hidden="true">→</span>
+          <span class="cal-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </a>
         <a class="cal" data-until="2027-02-01" href="https://don-dal.github.io/life/car-tax/" style="--c-soft:#FEF3E2;--c-dark:#B45309;--c-line:#F6DCB4">
           <span class="cal-ico" aria-hidden="true">🚗</span>
@@ -372,7 +373,7 @@
             <span class="cal-top"><span class="cal-name">자동차세 연납</span><span class="cal-count">차 있는 분</span></span>
             <span class="cal-sum">1.16~2.1 · 미리 내면 약 <b class="hl-num">4.58%</b> 절약</span>
           </span>
-          <span class="cal-arrow" aria-hidden="true">→</span>
+          <span class="cal-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </a>
       </div>
       </section>
