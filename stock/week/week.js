@@ -95,7 +95,7 @@
       });
     });
     g.fillStyle = '#155E75'; font(800, 32); g.fillText('개미달력', P, cv.height - 46);
-    g.fillStyle = '#6B7684'; font(500, 28); g.fillText('don-dal.github.io/stock', P + 142, cv.height - 47);
+    g.fillStyle = '#6B7684'; font(500, 28); g.fillText('dondal.kr/stock', P + 142, cv.height - 47);
     g.textAlign = 'right'; g.fillText('투자 권유 아님', W - P, cv.height - 47); g.textAlign = 'left';
   }
   root.StockWeek = { parse: parse, build: build, lead: lead, html: html, text: text, draw: draw, pick: pick, label: label, today: today, monday: monday, add: add, clamp: clamp, MIN: MIN, MAX: MAX };

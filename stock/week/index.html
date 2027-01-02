@@ -6,14 +6,14 @@
 <title>이번 주 증시 일정 (FOMC·CPI·고용·휴장·만기) · 개미달력</title>
 <meta name="description" content="1월 4일~8일 한국·미국 증시 일정입니다. 꼭 볼 것은 1월 4일(월) 새해 첫 거래일 · 오전 10시 개장, 1월 8일(금) 미국 고용보고서 12월분입니다. 모두 한국 시간 기준이에요.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://don-dal.github.io/stock/week/">
+<link rel="canonical" href="https://dondal.kr/stock/week/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="개미달력">
 <meta property="og:title" content="이번 주 증시 일정 · 개미달력">
 <meta property="og:description" content="금리 결정, 물가·고용 발표, 휴장일, 만기일을 한국 시간으로 정리했어요.">
-<meta property="og:url" content="https://don-dal.github.io/stock/week/">
-<meta property="og:image" content="https://don-dal.github.io/stock/week/og.png">
+<meta property="og:url" content="https://dondal.kr/stock/week/">
+<meta property="og:image" content="https://dondal.kr/stock/week/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -97,7 +97,7 @@
 <script>
 (function () {
   'use strict';
-  var W = window.StockWeek, $ = function (i) { return document.getElementById(i); }, today = W.today(), BASE = 'https://don-dal.github.io/stock/week/';
+  var W = window.StockWeek, $ = function (i) { return document.getElementById(i); }, today = W.today(), BASE = 'https://dondal.kr/stock/week/';
   var q = (location.search.match(/[?&]w=(\d{4}-\d\d-\d\d)(?:&|$)/) || [])[1];
   var cur = q && !isNaN(Date.parse(q)) ? W.clamp(W.monday(q)) : W.pick(today), data, k, blob, run = 0, tt;
   function toast(t) { $('toast').textContent = t; $('toast').classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { $('toast').classList.remove('show'); }, 2400); }

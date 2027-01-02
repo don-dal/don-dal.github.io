@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://don-dal.github.io/sitemap.xml
-Sitemap: https://don-dal.github.io/sbiz-radar/sitemap.xml
+Sitemap: https://dondal.kr/sitemap.xml
+Sitemap: https://dondal.kr/sbiz-radar/sitemap.xml
