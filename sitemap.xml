@@ -1,61 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://don-dal.github.io/</loc>
+    <loc>https://dondal.kr/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://don-dal.github.io/work/</loc>
+    <loc>https://dondal.kr/work/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://don-dal.github.io/work/year-end-tax/</loc>
+    <loc>https://dondal.kr/work/year-end-tax/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://don-dal.github.io/life/</loc>
+    <loc>https://dondal.kr/life/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://don-dal.github.io/life/car-tax/</loc>
+    <loc>https://dondal.kr/life/car-tax/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://don-dal.github.io/baby/</loc>
+    <loc>https://dondal.kr/baby/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://don-dal.github.io/sbiz-radar/</loc>
+    <loc>https://dondal.kr/sbiz-radar/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://don-dal.github.io/sbiz-radar/vat/</loc>
+    <loc>https://dondal.kr/sbiz-radar/vat/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://don-dal.github.io/stock/</loc>
+    <loc>https://dondal.kr/stock/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://don-dal.github.io/stock/week/</loc>
+    <loc>https://dondal.kr/stock/week/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
