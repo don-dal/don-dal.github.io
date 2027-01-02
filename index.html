@@ -132,7 +132,7 @@
       background: var(--c-soft); font-size: 21px; line-height: 1;
     }
     .cal-body { min-width: 0; }
-    .cal-top { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .cal-top { display: flex; align-items: center; gap: 7px; min-width: 0; flex-wrap: wrap; row-gap: 4px; }
     .cal-name { font-size: 16px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
     .cal-count {
       display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 999px;
@@ -244,6 +244,52 @@
     .sv-ripple { fill: none; stroke: var(--accent); stroke-opacity: .24; stroke-width: 1.6; }
     .sv-ic { fill: none; stroke: #8B95A1; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .sv-acc-stroke { fill: none; stroke: var(--accent-dark); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ── ⑤ 살아 있는 이번 주 한 줄 (티커) ───────── */
+    .week-ticker{
+      display:flex;align-items:center;gap:8px;margin:16px 0 0;padding:10px 12px;border-radius:14px;
+      background:var(--accent-tint);border:1px solid var(--accent-line);
+      font-size:12px;font-weight:700;color:var(--accent-dark);line-height:1.45;letter-spacing:-.02em;
+    }
+    .week-ticker[hidden]{display:none !important}
+    .week-ticker .wk-dot{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(109,40,217,.14)}
+    .week-ticker .wk-view{
+      flex:1 1 auto;min-width:0;overflow:hidden;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);
+      mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);
+    }
+    .week-ticker .wk-track{display:inline-flex;align-items:center;white-space:nowrap}
+    .week-ticker .wk-track.is-scroll{animation:wkScroll var(--wk-dur,16s) linear infinite}
+    .week-ticker .wk-track b{font-weight:800}
+    .week-ticker .wk-gap{display:inline-block;width:26px;flex:0 0 26px}
+    .week-ticker .wk-sep{margin:0 6px;color:#B7A5F5;font-weight:800}
+    @keyframes wkScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @media (prefers-reduced-motion:reduce){.week-ticker .wk-track.is-scroll{animation:none;transform:none}}
+
+    /* ── ④ 내 상황 3초 맞춤 ─────────────────────── */
+    .me{margin:16px 0 12px}
+    .me-title{margin:0 0 8px;font-size:14px;font-weight:800;letter-spacing:-.03em;color:var(--ink);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+    .me-title small{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
+    .me-chips{display:flex;flex-wrap:wrap;gap:6px}
+    .me-chip{
+      display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border-radius:999px;
+      border:1px solid var(--line);background:#fff;color:var(--ink-2);font-family:var(--sans);
+      font-size:12.5px;font-weight:700;letter-spacing:-.02em;line-height:1;cursor:pointer;white-space:nowrap;
+      transition:background .15s ease,border-color .15s ease,color .15s ease;
+    }
+    .me-chip:hover{border-color:var(--accent-line);color:var(--accent-dark)}
+    .me-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800}
+    .me-hint{margin:8px 0 0;font-size:11.5px;color:var(--sub);font-weight:600;line-height:1.5;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .me-reset{border:1px solid var(--line);background:#fff;color:var(--sub);font-family:var(--sans);font-size:11px;font-weight:700;height:26px;padding:0 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+    .me-reset:hover{border-color:var(--accent-line);color:var(--accent-dark)}
+    .cards .cal.is-match{border-color:var(--c-line);box-shadow:0 0 0 2px var(--c-soft),0 10px 24px -18px rgba(17,24,39,.35);order:-1}
+    .cards .cal.is-dim{opacity:.42}
+    .cards .cal.is-dim:hover{opacity:.82}
+    .cal-match{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:999px;background:var(--c-dark);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:0;white-space:nowrap;line-height:1}
+    .cal-match::before{content:'✓ ';font-size:9px}
+    .cal-hls{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+    .cal-hl{display:inline-flex;align-items:center;padding:1px 7px;border-radius:6px;background:var(--c-soft);color:var(--c-dark);font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1.55;font-variant-numeric:tabular-nums}
+    .hl-num{font-weight:800;color:var(--c-dark,var(--accent-dark));font-variant-numeric:tabular-nums}
   </style>
   <script type="application/ld+json">
   {
@@ -284,44 +330,67 @@
     </header>
 
     <main>
+      <!-- ⑤ 살아 있는 이번 주 한 줄 -->
+      <div class="week-ticker" id="weekTicker" hidden role="status" aria-label="이번 주 가까운 일정">
+        <span class="wk-dot" aria-hidden="true"></span>
+        <span class="wk-view"><span class="wk-track" id="weekTickerBody"></span></span>
+      </div>
+
+      <!-- ④ 내 상황 3초 맞춤 -->
+      <section class="me" id="meBox" aria-label="내 상황 고르기">
+        <p class="me-title">내 상황 3초 맞춤 <small>고르면 맞는 달력을 위로 모아요</small></p>
+        <div class="me-chips" id="meChips" role="group" aria-label="내 상황 선택">
+          <button type="button" class="me-chip" data-profile="sbiz" aria-pressed="false">🏪 사장님</button>
+          <button type="button" class="me-chip" data-profile="work" aria-pressed="false">💼 직장인·청년</button>
+          <button type="button" class="me-chip" data-profile="life" aria-pressed="false">🧾 자차·세금</button>
+          <button type="button" class="me-chip" data-profile="baby" aria-pressed="false">👶 신혼·육아</button>
+          <button type="button" class="me-chip" data-profile="stock" aria-pressed="false">📈 주식·환율</button>
+        </div>
+        <p class="me-hint" id="meHint" hidden><span id="meHintText"></span><button type="button" class="me-reset" id="meReset">전체 보기</button></p>
+      </section>
+
       <div class="cards">
-        <a class="cal" href="https://don-dal.github.io/sbiz-radar/" style="--c-soft:#E8F7F1;--c-dark:#047857;--c-line:#C6EBDD">
+        <a class="cal" href="https://don-dal.github.io/sbiz-radar/" data-cal="sbiz" style="--c-soft:#E8F7F1;--c-dark:#047857;--c-line:#C6EBDD">
           <span class="cal-ico" aria-hidden="true">🏪</span>
           <span class="cal-body">
             <span class="cal-top"><span class="cal-name">사장님달력</span><span class="cal-count">8건</span><span class="cal-ai">꿀팁·툴</span></span>
             <span class="cal-sum">소상공인 지원금 · 세무 · 4대보험 일정</span>
+            <span class="cal-hls"><span class="cal-hl">부가세 기한후 75% 감면</span><span class="cal-hl">고용보험료 50~80% 환급</span></span>
           </span>
           <span class="cal-arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="cal" href="https://don-dal.github.io/work/" style="--c-soft:#EAF1FF;--c-dark:#1D4ED8;--c-line:#C9DAFB">
+        <a class="cal" href="https://don-dal.github.io/work/" data-cal="work" style="--c-soft:#EAF1FF;--c-dark:#1D4ED8;--c-line:#C9DAFB">
           <span class="cal-ico" aria-hidden="true">💼</span>
           <span class="cal-body">
             <span class="cal-top"><span class="cal-name">직장인·청년 돈달력</span><span class="cal-count">9건</span><span class="cal-ai">꿀팁·툴</span></span>
             <span class="cal-sum">연말정산 · 청년 지원금 · 교통비 환급</span>
+            <span class="cal-hls"><span class="cal-hl">청년미래적금 25% 소급</span><span class="cal-hl">최저임금 10,700원</span><span class="cal-hl">K-패스 20%→30%</span></span>
           </span>
           <span class="cal-arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="cal" href="https://don-dal.github.io/life/" style="--c-soft:#FEF3E2;--c-dark:#B45309;--c-line:#F6DCB4">
+        <a class="cal" href="https://don-dal.github.io/life/" data-cal="life" style="--c-soft:#FEF3E2;--c-dark:#B45309;--c-line:#F6DCB4">
           <span class="cal-ico" aria-hidden="true">🧾</span>
           <span class="cal-body">
             <span class="cal-top"><span class="cal-name">생활·세금 달력</span><span class="cal-count">8건</span><span class="cal-ai">꿀팁·툴</span></span>
             <span class="cal-sum">자동차세 · 재산세 · 건강검진 · 종합소득세</span>
+            <span class="cal-hls"><span class="cal-hl">자동차세 연납 약 4.58% 절약</span></span>
           </span>
           <span class="cal-arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="cal" href="https://don-dal.github.io/baby/" style="--c-soft:#FFE9EE;--c-dark:#BE123C;--c-line:#FBCBD7">
+        <a class="cal" href="https://don-dal.github.io/baby/" data-cal="baby" style="--c-soft:#FFE9EE;--c-dark:#BE123C;--c-line:#FBCBD7">
           <span class="cal-ico" aria-hidden="true">👶</span>
           <span class="cal-body">
             <span class="cal-top"><span class="cal-name">신혼·육아 지원 달력</span><span class="cal-count">8건</span><span class="cal-ai">꿀팁·툴</span></span>
             <span class="cal-sum">부모급여 · 첫만남이용권 · 육아휴직 · 주거 지원</span>
+            <span class="cal-hls"><span class="cal-hl">부모급여 0세 월 100만</span><span class="cal-hl">첫만남이용권 첫째 200만</span></span>
           </span>
           <span class="cal-arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="cal" href="https://don-dal.github.io/stock/" style="--c-soft:#E6F6FA;--c-dark:#155E75;--c-line:#BEE3EC">
+        <a class="cal" href="https://don-dal.github.io/stock/" data-cal="stock" style="--c-soft:#E6F6FA;--c-dark:#155E75;--c-line:#BEE3EC">
           <span class="cal-ico" aria-hidden="true">🐜</span>
           <span class="cal-body">
             <span class="cal-top"><span class="cal-name">개미달력</span><span class="cal-count">주식 일정</span></span>
@@ -338,7 +407,7 @@
           <span class="cal-ico" aria-hidden="true">🌱</span>
           <span class="cal-body">
             <span class="cal-top"><span class="cal-name">청년미래적금</span><span class="cal-count">지방 중소기업 청년</span></span>
-            <span class="cal-sum">기존 우대형 25% 소급 · 1.8(금) 18시 마감</span>
+            <span class="cal-sum">기존 우대형 <b class="hl-num">25%</b> 소급 · 1.8(금) 18시 마감</span>
           </span>
           <span class="cal-arrow" aria-hidden="true">→</span>
         </a>
@@ -346,7 +415,7 @@
           <span class="cal-ico" aria-hidden="true">📄</span>
           <span class="cal-body">
             <span class="cal-top"><span class="cal-name">연말정산 간소화</span><span class="cal-count">직장인</span></span>
-            <span class="cal-sum">1.15 개통 예정 · 회사에 낼 공제 서류 챙기기</span>
+            <span class="cal-sum"><b class="hl-num">1.15</b> 개통 예정 · 회사에 낼 공제 서류 챙기기</span>
           </span>
           <span class="cal-arrow" aria-hidden="true">→</span>
         </a>
@@ -354,7 +423,7 @@
           <span class="cal-ico" aria-hidden="true">🧮</span>
           <span class="cal-body">
             <span class="cal-top"><span class="cal-name">부가세 확정신고</span><span class="cal-count">사장님</span></span>
-            <span class="cal-sum">1.25까지 신고·납부 · 준비자료 확인</span>
+            <span class="cal-sum"><b class="hl-num">1.25</b>까지 신고·납부 · 준비자료 확인</span>
           </span>
           <span class="cal-arrow" aria-hidden="true">→</span>
         </a>
@@ -362,7 +431,7 @@
           <span class="cal-ico" aria-hidden="true">🚗</span>
           <span class="cal-body">
             <span class="cal-top"><span class="cal-name">자동차세 연납</span><span class="cal-count">차 있는 분</span></span>
-            <span class="cal-sum">1.16~2.1 · 미리 내면 약 4.58% 절약</span>
+            <span class="cal-sum">1.16~2.1 · 미리 내면 약 <b class="hl-num">4.58%</b> 절약</span>
           </span>
           <span class="cal-arrow" aria-hidden="true">→</span>
         </a>
@@ -707,6 +776,128 @@
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     navigator.serviceWorker.register('./sw.js').catch(function () {});
   }
+})();
+</script>
+<script>
+/* ④ 내 상황 3초 맞춤 (dondal_profile_v1) + ⑤ 살아 있는 이번 주 한 줄 */
+(function () {
+  'use strict';
+  var PROFILE_KEY = 'dondal_profile_v1';
+  var CALS = ['sbiz', 'work', 'life', 'baby', 'stock'];
+  var NAME = { sbiz: '사장님달력', work: '직장인·청년 돈달력', life: '생활·세금 달력', baby: '신혼·육아 지원 달력', stock: '개미달력' };
+  var chipBox = document.getElementById('meChips');
+  var hint = document.getElementById('meHint');
+  var hintText = document.getElementById('meHintText');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('a.cal[data-cal]'));
+
+  function loadProfile() {
+    try {
+      var a = JSON.parse(localStorage.getItem(PROFILE_KEY) || '[]');
+      return Array.isArray(a) ? a.filter(function (id) { return CALS.indexOf(id) !== -1; }) : [];
+    } catch (e) { return []; }
+  }
+  function saveProfile(list) {
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  var picked = loadProfile();
+
+  function applyProfile() {
+    var any = picked.length > 0;
+    var hitCount = 0;
+    cards.forEach(function (c) {
+      var id = c.getAttribute('data-cal');
+      var hit = any && picked.indexOf(id) !== -1;
+      c.classList.toggle('is-match', hit);
+      c.classList.toggle('is-dim', any && !hit);
+      var old = c.querySelector('.cal-match');
+      if (old) old.parentNode.removeChild(old);
+      if (hit) {
+        hitCount++;
+        var top = c.querySelector('.cal-top');
+        if (top) {
+          var b = document.createElement('span');
+          b.className = 'cal-match';
+          b.textContent = '나한테 맞는 달력';
+          top.appendChild(b);
+        }
+      }
+    });
+    Array.prototype.forEach.call(chipBox.querySelectorAll('.me-chip'), function (b) {
+      b.setAttribute('aria-pressed', picked.indexOf(b.getAttribute('data-profile')) !== -1 ? 'true' : 'false');
+    });
+    if (any) {
+      hint.hidden = false;
+      hintText.textContent = '고른 상황에 맞는 달력 ' + hitCount + '개를 위로 모았어요';
+    } else {
+      hint.hidden = true;
+    }
+  }
+
+  chipBox.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.me-chip') : null;
+    if (!b) return;
+    var id = b.getAttribute('data-profile');
+    var i = picked.indexOf(id);
+    if (i === -1) picked.push(id); else picked.splice(i, 1);
+    saveProfile(picked);
+    applyProfile();
+  });
+  document.getElementById('meReset').addEventListener('click', function () {
+    picked = [];
+    saveProfile(picked);
+    applyProfile();
+  });
+  applyProfile();
+
+  /* ⑤ 이번 주 한 줄 — 기존 페이지에 이미 확인된 자동 확인 일정만 */
+  var EVENTS = [
+    { date: '2027-01-08', kind: 'due',   label: '청년미래적금 비수도권 25% 소급', verb: '마감' },
+    { date: '2027-01-11', kind: 'due',   label: '원천세 신고·납부', verb: '마감' },
+    { date: '2027-01-15', kind: 'start', label: '연말정산 간소화', verb: '개통' },
+    { date: '2027-01-16', kind: 'start', label: '자동차세 연납', verb: '시작' },
+    { date: '2027-01-19', kind: 'due',   label: '연말정산 일괄제공 동의', verb: '마감' },
+    { date: '2027-01-25', kind: 'due',   label: '부가세 확정신고', verb: '마감' },
+    { date: '2027-02-01', kind: 'due',   label: '자동차세 연납', verb: '마감' }
+  ];
+  var tick = document.getElementById('weekTicker');
+  var tickBody = document.getElementById('weekTickerBody');
+  function todayKst() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+  function dnum(s) { return Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)); }
+  function fmtMd(s) { return (+s.slice(5, 7)) + '/' + (+s.slice(8, 10)); }
+  function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function itemText(e, today) {
+    var d = Math.round((dnum(e.date) - dnum(today)) / 86400000);
+    if (e.kind === 'due') {
+      var dl = d === 0 ? '오늘 ' + fmtMd(e.date) + ' ' + e.verb : 'D-' + d + ' (' + fmtMd(e.date) + ' ' + e.verb + ')';
+      return e.label + ' ' + dl;
+    }
+    return e.label + ' ' + fmtMd(e.date) + ' ' + e.verb;
+  }
+  function renderTicker() {
+    if (!tick || !tickBody) return;
+    var today = todayKst();
+    var up = EVENTS.filter(function (e) { return e.date >= today; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    if (!up.length) { tick.hidden = true; return; }
+    var d0 = Math.round((dnum(up[0].date) - dnum(today)) / 86400000);
+    var head = d0 <= 7 ? '이번 주 · ' : '다음 일정 · ';
+    var items = [itemText(up[0], today)];
+    var list = [up[0]];
+    for (var i = 1; i < up.length && list.length < 2; i++) {
+      if (dnum(up[i].date) - dnum(today) <= 21 * 86400000) { list.push(up[i]); items.push(itemText(up[i], today)); }
+    }
+    var html = '<b>' + escHtml(head) + '</b>' + items.map(escHtml).join('<span class="wk-sep" aria-hidden="true">·</span>');
+    tick.hidden = false;
+    tickBody.classList.remove('is-scroll');
+    tickBody.innerHTML = html;
+    var view = tickBody.parentNode;
+    if (tickBody.scrollWidth > view.clientWidth + 2) {
+      tickBody.innerHTML = html + '<span class="wk-gap" aria-hidden="true"></span>' + html + '<span class="wk-gap" aria-hidden="true"></span>';
+      var dur = Math.max(9, Math.round((tickBody.scrollWidth / 2) / 36));
+      tickBody.style.setProperty('--wk-dur', dur + 's');
+      tickBody.classList.add('is-scroll');
+    }
+  }
+  renderTicker();
 })();
 </script>
 <script>

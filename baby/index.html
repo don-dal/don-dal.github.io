@@ -167,6 +167,29 @@
   .card-line{font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.55;margin:0;letter-spacing:-.02em}
   .card-period{font-size:12px;color:var(--sub);margin:7px 0 0;line-height:1.55;font-weight:500}
   .card-period span{display:inline-block;font-size:10.5px;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px;letter-spacing:0}
+  /* ── 캘린더(.ics) 버튼 · 내가 챙긴 돈(완료 체크·진행률) ── */
+  .quick-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .qa-btn{
+    display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 11px;border-radius:999px;
+    border:1px solid var(--line);background:var(--paper);color:var(--ink-2);
+    font-size:12px;font-weight:700;letter-spacing:-.02em;line-height:1;cursor:pointer;white-space:nowrap;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .qa-btn:hover{border-color:var(--accent-line);color:var(--accent-dark)}
+  .qa-ics{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-dark)}
+  .qa-ics:hover{background:#fff}
+  .qa-done[aria-pressed="true"]{background:var(--green-soft);border-color:#B7E4D2;color:var(--green)}
+  .badge.chk{background:var(--green-soft);color:var(--green);box-shadow:inset 0 0 0 1px #B7E4D2}
+  .card.is-done{border-color:#B7E4D2;background:#F6FBF9}
+  .card.is-done .card-title{color:var(--sub);text-decoration:line-through;text-decoration-color:rgba(4,120,87,.45);text-decoration-thickness:1.5px}
+  .card.is-done .card-line{color:var(--sub)}
+  .done-prog{margin-top:13px;padding-top:11px;border-top:1px solid var(--line-2)}
+  .done-prog-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .done-prog-label{font-size:12px;font-weight:800;color:var(--ink-2);letter-spacing:-.02em}
+  .done-prog-count{font-size:11.5px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
+  .done-prog-count b{color:var(--green);font-weight:800;font-size:12.5px}
+  .done-track{height:7px;border-radius:999px;background:var(--fill);overflow:hidden}
+  .done-track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#34D399,#047857);transition:width .25s ease}
 
   details.more{margin-top:12px;border-top:1px solid var(--line-2);padding-top:10px}
   details.more > summary{
@@ -197,6 +220,7 @@
   .btn-ics:hover{background:var(--accent-dark)}
   .btn-ghost{border:1px solid var(--line);background:var(--paper);color:var(--ink-2);flex:0 0 auto;padding:0 14px}
   .btn-ghost:hover{border-color:var(--accent-line);color:var(--accent-dark)}
+  .card-actions .btn-ghost:only-child{margin-left:auto}
 
   /* ── Calendar tab ──────────────────────────── */
   .page-head{padding:24px 2px 2px}
@@ -458,6 +482,10 @@
       <section class="summary" aria-label="오늘 기준 요약">
         <p class="sum-main" id="sumMain"></p>
         <p class="sum-sub" id="sumSub"></p>
+        <div class="done-prog" aria-label="내가 챙긴 일정 진행률">
+          <div class="done-prog-top"><span class="done-prog-label">내가 챙긴 일정</span><span class="done-prog-count"><b id="doneNum">0</b> / <span id="doneTot">0</span></span></div>
+          <div class="done-track" id="doneTrack" role="progressbar" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i id="doneFill"></i></div>
+        </div>
       </section>
 
       <div class="chips" id="chips" role="group" aria-label="분류 필터"></div>
@@ -570,7 +598,8 @@ window.__CAL__ = {"id": "baby", "name": "신혼·육아 지원 달력", "asOf": 
   var DAY = 86400000;
   var AS_OF = CAL.asOf; // '2027-01-01'
   var STORE_KEY = 'cal.' + CAL.id + '.saved.v1';
-  var state = { tab: 'home', filter: '전체', saved: loadSaved(), cvY: 0, cvM: 0, selDay: null };
+  var DONE_KEY = 'dondal_done_' + CAL.id + '_v1';
+  var state = { tab: 'home', filter: '전체', saved: loadSaved(), done: loadDone(), cvY: 0, cvM: 0, selDay: null };
 
   function $(id) { return document.getElementById(id); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -629,21 +658,61 @@ window.__CAL__ = {"id": "baby", "name": "신혼·육아 지원 달력", "asOf": 
   }
   function isSaved(id) { return state.saved.indexOf(id) !== -1; }
 
+  /* ── 내가 챙긴 돈 (localStorage: dondal_done_<calId>_v1) ── */
+  function loadDone() {
+    try {
+      var a = JSON.parse(localStorage.getItem(DONE_KEY) || '[]');
+      return Array.isArray(a) ? a.filter(function (id) { return !!byId(id); }) : [];
+    } catch (e) { return []; }
+  }
+  function saveDone() {
+    try { localStorage.setItem(DONE_KEY, JSON.stringify(state.done)); } catch (e) {}
+  }
+  function isDone(id) { return state.done.indexOf(id) !== -1; }
+  function toggleDone(id) {
+    var it = byId(id);
+    if (!it) return;
+    var i = state.done.indexOf(id);
+    if (i === -1) { state.done.push(id); toast('챙겼어요 ✓ 내가 챙긴 일정에 반영했어요'); }
+    else { state.done.splice(i, 1); toast('챙김을 취소했어요'); }
+    saveDone();
+    renderHome();
+    renderSaved();
+    renderProgress();
+  }
+  function renderProgress() {
+    var total = ITEMS.length;
+    var n = ITEMS.filter(function (it) { return isDone(it.id); }).length;
+    var num = $('doneNum'), tot = $('doneTot'), track = $('doneTrack'), fill = $('doneFill');
+    if (!num || !tot || !track || !fill) return;
+    num.textContent = String(n);
+    tot.textContent = String(total);
+    track.setAttribute('aria-valuemax', String(total));
+    track.setAttribute('aria-valuenow', String(n));
+    fill.style.width = total ? Math.round((n / total) * 100) + '%' : '0%';
+  }
+
   /* ── Render: cards ─────────────────────────── */
   function cardHtml(it) {
     var st = statusOf(it);
     var saved = isSaved(it.id);
+    var done = isDone(it.id);
     var h = '';
-    h += '<article class="card' + (st.key === 'done' ? ' is-closed' : '') + '" data-id="' + esc(it.id) + '">';
+    h += '<article class="card' + (st.key === 'done' ? ' is-closed' : '') + (done ? ' is-done' : '') + '" data-id="' + esc(it.id) + '">';
     h += '<div class="card-top">';
     h += '<span class="badge dday tone-' + st.tone + '" data-dday>' + esc(st.badge) + '</span>';
     if (it.loan) h += '<span class="badge loan" title="대출 상품 — 갚아야 하는 돈">대출</span>';
     h += '<span class="badge cat">' + esc(it.cat) + '</span>';
+    if (done) h += '<span class="badge chk">챙김 완료</span>';
     h += '<button type="button" class="star' + (saved ? ' is-on' : '') + '" data-save="' + esc(it.id) + '" aria-pressed="' + (saved ? 'true' : 'false') + '" aria-label="저장: ' + esc(it.title) + '">' + (saved ? '★' : '☆') + '</button>';
     h += '</div>';
     h += '<h2 class="card-title">' + esc(it.title) + '</h2>';
     h += '<p class="card-line">' + (it.loan ? '<b>대출 · </b>' : '') + esc(it.line) + '</p>';
     h += '<p class="card-period"><span>기간</span>' + esc(it.period) + '</p>';
+    h += '<div class="quick-acts">';
+    if (it.start) h += '<button type="button" class="qa-btn qa-ics" data-ics="' + esc(it.id) + '" aria-label="' + esc(it.title) + ' 캘린더에 추가">📅 캘린더</button>';
+    h += '<button type="button" class="qa-btn qa-done" data-done="' + esc(it.id) + '" aria-pressed="' + (done ? 'true' : 'false') + '">' + (done ? '챙김 완료 ✓' : '완료 ✓') + '</button>';
+    h += '</div>';
     h += '<details class="more">';
     h += '<summary>자세히</summary>';
     h += '<dl class="facts">';
@@ -654,7 +723,7 @@ window.__CAL__ = {"id": "baby", "name": "신혼·육아 지원 달력", "asOf": 
     h += '<p class="meta"><span class="cm ' + it.checkMode + '">' + (it.checkMode === 'auto' ? '자동 확인' : '수동 확인 필요') + '</span>마지막 확인 2027.01.01</p>';
     h += '<p class="note' + (it.checkMode === 'manual' ? ' manual' : '') + '">' + esc(it.statusNote) + '</p>';
     h += '<div class="card-actions">';
-    h += '<button type="button" class="btn-ics" data-ics="' + esc(it.id) + '">캘린더에 추가 (.ics)</button>';
+    if (it.start) h += '<button type="button" class="btn-ics" data-ics="' + esc(it.id) + '">📅 캘린더에 추가 (.ics)</button>';
     h += '<a class="btn-ghost" href="' + esc(it.url) + '" target="_blank" rel="noopener">원문 보기</a>';
     h += '</div>';
     h += '</details>';
@@ -965,7 +1034,7 @@ window.__CAL__ = {"id": "baby", "name": "신혼·육아 지원 달력", "asOf": 
 
   /* ── Events ────────────────────────────────── */
   document.addEventListener('click', function (e) {
-    var el = e.target.closest ? e.target.closest('[data-save],[data-ics],[data-cat],[data-goto],[data-day],[data-copy-prompt]') : null;
+    var el = e.target.closest ? e.target.closest('[data-save],[data-done],[data-ics],[data-cat],[data-goto],[data-day],[data-copy-prompt]') : null;
     if (!el) return;
     if (el.hasAttribute('data-copy-prompt')) {
       var tid = el.getAttribute('data-copy-prompt');
@@ -990,9 +1059,13 @@ window.__CAL__ = {"id": "baby", "name": "신혼·육아 지원 달력", "asOf": 
       renderSaved();
       return;
     }
+    if (el.hasAttribute('data-done')) {
+      toggleDone(el.getAttribute('data-done'));
+      return;
+    }
     if (el.hasAttribute('data-ics')) {
       var it = byId(el.getAttribute('data-ics'));
-      if (it) downloadIcs(it);
+      if (it && it.start) downloadIcs(it);
       return;
     }
     if (el.hasAttribute('data-cat')) {
@@ -1067,6 +1140,7 @@ window.__CAL__ = {"id": "baby", "name": "신혼·육아 지원 달력", "asOf": 
   renderHome();
   renderTools();
   renderSaved();
+  renderProgress();
 })();
 </script>
 
