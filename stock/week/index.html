@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이번 주 증시 일정 (FOMC·CPI·고용·휴장·만기) · 개미달력</title>
+<meta name="description" content="1월 4일~8일 한국·미국 증시 일정입니다. 꼭 볼 것은 1월 4일(월) 새해 첫 거래일 · 오전 10시 개장, 1월 8일(금) 미국 고용보고서 12월분입니다. 모두 한국 시간 기준이에요.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://don-dal.github.io/stock/week/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="개미달력">
+<meta property="og:title" content="이번 주 증시 일정 · 개미달력">
+<meta property="og:description" content="금리 결정, 물가·고용 발표, 휴장일, 만기일을 한국 시간으로 정리했어요.">
+<meta property="og:url" content="https://don-dal.github.io/stock/week/">
+<meta property="og:image" content="https://don-dal.github.io/stock/week/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#F5F6F8;color:#191F28;font:400 14px/1.6 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+  main{max-width:480px;margin:0 auto;padding:18px 16px 40px}
+  a{color:#155E75}
+  .back{display:inline-flex;align-items:center;min-height:36px;font-size:13px;font-weight:700;text-decoration:none}
+  .tag{display:inline-block;min-height:24px;margin:8px 0 0;font-size:12px;font-weight:700;color:#155E75;background:#E6F6FA;border-radius:999px;padding:2px 10px}
+  h1{margin:6px 0 0;font-size:25px;font-weight:900;letter-spacing:-.045em;line-height:1.3}
+  .desc{margin:6px 0 0;color:#4E5968;font-size:14px}
+  .nav{display:flex;gap:8px;margin:14px 0 0}
+  button,.btn{font-family:inherit;font-size:14px;font-weight:700;line-height:1.2;min-height:46px;border-radius:12px;border:1px solid #D5D9DF;background:#fff;color:#4E5968;padding:0 12px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;flex:1}
+  button:disabled{opacity:.45;cursor:default}
+  button:focus-visible,a:focus-visible{outline:3px solid #7CC4D8;outline-offset:2px}
+  .main{background:#0E7490;border-color:#0E7490;color:#fff}
+  .box{background:#fff;border:1px solid #EAECEF;border-radius:18px;padding:4px 16px;margin-top:12px}
+  .box h2{margin:12px 0 4px;font-size:16px;font-weight:800;letter-spacing:-.03em}
+  .wday{display:flex;gap:12px;padding:13px 0;border-top:1px solid #EAECEF}
+  .wday:first-child{border-top:0}
+  .wdate{flex:0 0 52px;font-size:12.5px;color:#6B7684;font-weight:500}
+  .wdate b{display:block;font-size:16px;font-weight:800;color:#155E75;line-height:1.35}
+  .wdate i{display:inline-block;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#0E7490;border-radius:999px;padding:0 7px}
+  .wev{flex:1;min-width:0}
+  .we{display:flex;gap:8px}.we+.we{margin-top:12px}
+  .dot{flex:0 0 8px;height:8px;border-radius:50%;margin-top:8px}
+  .we b{font-size:14.5px;font-weight:700;line-height:1.5}
+  .we span:not(.dot){display:block;font-size:12.5px;color:#6B7684}
+  .we em{font-style:normal;font-weight:700;color:#155E75}
+  .wr{margin-top:6px;padding:7px 10px;border-radius:10px;background:#E6F6FA;font-size:13px}.wr b{font-size:13px;color:#155E75}
+  .none{margin:1px 0 0;color:#6B7684;font-size:13px}
+  #wImg{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #EAECEF;margin:8px 0 0}
+  .hint{margin:8px 0 12px;font-size:12.5px;color:#6B7684}
+  footer{margin-top:16px;font-size:12px;color:#6B7684}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 32px);background:#191F28;color:#fff;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast.show{opacity:1}
+  [hidden]{display:none !important}
+</style>
+<script data-goatcounter="https://hiokk.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← 개미달력</a>
+  <header>
+    <div><span class="tag" id="wTag" hidden></span></div>
+    <h1 id="wTitle">1월 4일~8일 증시 일정</h1>
+    <p class="desc" id="wLead">꼭 볼 것은 1월 4일(월) 새해 첫 거래일 · 오전 10시 개장, 1월 8일(금) 미국 고용보고서 12월분입니다.</p>
+  </header>
+  <div class="nav" id="wNav" hidden>
+    <button type="button" id="wPrev">‹ 이전 주</button>
+    <button type="button" id="wNext">다음 주 ›</button>
+  </div>
+  <section class="box" aria-label="요일별 일정"><div id="wDays"><div class="wday"><div class="wdate"><b>월</b>1.4</div><div class="wev"><div class="we"><span class="dot" style="background:#8B95A1"></span><div><b>🇰🇷 새해 첫 거래일 · 오전 10시 개장</b><span><em>10:00</em> · 평소보다 1시간 늦게 열고, 마감은 오후 3시 30분으로 같아요.</span></div></div></div></div><div class="wday"><div class="wdate"><b>화</b>1.5</div><div class="wev"><p class="none">큰 일정 없음</p></div></div><div class="wday"><div class="wdate"><b>수</b>1.6</div><div class="wev"><p class="none">큰 일정 없음</p></div></div><div class="wday"><div class="wdate"><b>목</b>1.7</div><div class="wev"><p class="none">큰 일정 없음</p></div></div><div class="wday"><div class="wdate"><b>금</b>1.8</div><div class="wev"><div class="we"><span class="dot" style="background:#0E7490"></span><div><b>🇺🇸 미국 고용보고서 12월분</b><span><em>22:30</em> · 비농업 취업자 수와 실업률이 함께 나와요.</span></div></div></div></div></div><!--/wDays--></section>
+  <div class="nav" id="wShare" hidden>
+    <button type="button" class="main" id="sImg">이미지 공유</button>
+    <button type="button" id="sText">글로 복사</button>
+  </div>
+  <section class="box" id="imgBox" hidden>
+    <h2>공유용 이미지</h2>
+    <img id="wImg" alt="">
+    <p class="hint">공유 버튼이 안 되면 이미지를 길게 눌러 저장하세요.</p>
+  </section>
+  <section class="box" id="lastBox" hidden>
+    <h2 id="lastTitle">지난주 결과</h2>
+    <div id="lastDays"></div>
+  </section>
+  <div class="nav"><a class="btn" href="../">올해 전체 일정 보기</a></div>
+  <footer>시간은 모두 한국 시간이에요. 미국 휴장일과 만기일은 미국 날짜 기준입니다. 투자 권유가 아닌 일정 정리 자료이며, 일정은 바뀔 수 있으니 중요한 날은 공식 발표를 확인하세요.</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="week.js"></script>
+<script>
+(function () {
+  'use strict';
+  var W = window.StockWeek, $ = function (i) { return document.getElementById(i); }, today = W.today(), BASE = 'https://don-dal.github.io/stock/week/';
+  var q = (location.search.match(/[?&]w=(\d{4}-\d\d-\d\d)(?:&|$)/) || [])[1];
+  var cur = q && !isNaN(Date.parse(q)) ? W.clamp(W.monday(q)) : W.pick(today), data, k, blob, run = 0, tt;
+  function toast(t) { $('toast').textContent = t; $('toast').classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { $('toast').classList.remove('show'); }, 2400); }
+  function count(n) { try { window.goatcounter.count({ path: 'stock-week-' + n, title: '이번 주 증시 일정 ' + n, event: true }); } catch (e) {} }
+  var link = function () { return BASE + '?w=' + cur; };
+  function render() {
+    k = W.build(data, cur);
+    var l = W.label(cur, today);
+    $('wTag').textContent = l; $('wTag').hidden = !l;
+    $('wTitle').textContent = k.range + ' 증시 일정'; $('wLead').textContent = W.lead(k);
+    $('wDays').innerHTML = W.html(k, today);
+    $('wPrev').disabled = cur <= W.MIN; $('wNext').disabled = cur >= W.MAX;
+    $('wNav').hidden = $('wShare').hidden = false;
+    var b = W.build(data, W.add(cur, -7));
+    b.days = b.days.map(function (x) { return { d: x.d, w: x.w, es: x.es.filter(function (e) { return e.r; }) }; }).filter(function (x) { return x.es.length; });
+    $('lastBox').hidden = (l !== '이번 주' && l !== '다음 주') || !b.days.length; $('lastTitle').textContent = l === '다음 주' ? '이번 주 결과' : '지난주 결과'; $('lastDays').innerHTML = W.html(b, '');
+    image();
+  }
+  function image() {
+    var me = ++run, now = k; blob = null; $('sImg').disabled = true;
+    var t = W.text(now, '') + '꼭볼발표전체일정건개미달력큰없음투자권유아님결과한국미국시간증시0123456789일월화수목금토';
+    var fonts = document.fonts && document.fonts.load ? Promise.all([500, 700, 800, 900].map(function (w) { return document.fonts.load(w + ' 40px "Noto Sans KR"', t); })) : Promise.resolve();
+    Promise.race([fonts.catch(function () {}), new Promise(function (r) { setTimeout(r, 4000); })]).then(function () {
+      if (me !== run) return;
+      var cv = document.createElement('canvas'); W.draw(cv, now);
+      cv.toBlob(function (b) {
+        if (me !== run || !b) return;
+        blob = b;
+        if ($('wImg').src) URL.revokeObjectURL($('wImg').src);
+        $('wImg').src = URL.createObjectURL(b); $('wImg').alt = now.range + ' 증시 일정 이미지'; $('imgBox').hidden = false; $('sImg').disabled = false;
+      }, 'image/png');
+    });
+  }
+  function go(n) { cur = W.clamp(W.add(cur, n)); history.replaceState(null, '', '?w=' + cur); render(); }
+  $('wPrev').onclick = function () { go(-7); }; $('wNext').onclick = function () { go(7); };
+  $('sImg').onclick = function () {
+    if (!blob) return;
+    count('image');
+    var name = 'stock-week-' + cur + '.png', f = null;
+    try { f = new File([blob], name, { type: 'image/png' }); } catch (e) {}
+    if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: k.range + ' 증시 일정', text: link() }).catch(function (e) { if (e && e.name !== 'AbortError') toast('이미지를 길게 눌러 저장하세요.'); }); return; }
+    var a = document.createElement('a'); a.href = $('wImg').src; a.download = name; document.body.appendChild(a); a.click(); a.remove(); toast('이미지를 저장했어요.');
+  };
+  $('sText').onclick = function () {
+    count('text');
+    var t = W.text(k, link()), ok = function () { toast('복사했어요. 단톡방에 붙여넣으세요.'); };
+    function old() { var x = document.createElement('textarea'); x.value = t; document.body.appendChild(x); x.select(); var r = document.execCommand('copy'); x.remove(); toast(r ? '복사했어요. 단톡방에 붙여넣으세요.' : '복사하지 못했어요.'); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, old); else old();
+  };
+  fetch('../').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { data = W.parse(t); render(); }).catch(function () { toast('최신 일정을 불러오지 못했어요. 새로고침해 주세요.'); });
+})();
+</script>
+</body>
+</html>
